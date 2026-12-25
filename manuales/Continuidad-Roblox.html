@@ -1,0 +1,439 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Continuidad · Roblox Director</title><style>
+*{box-sizing:border-box}html{scroll-padding-top:20px}body{margin:0;background:#f3f3ea;color:#172e34;font:17px/1.6 'Segoe UI',sans-serif}header{background:#102c35;color:white;padding:44px max(5%,calc(50% - 550px))}header b{color:#9ceac6;letter-spacing:2px;font-size:13px}header h1{font-size:clamp(34px,5vw,64px);margin:12px 0}header p{max-width:68ch}nav{display:flex;gap:9px;flex-wrap:wrap;margin-top:24px}nav a{color:white;border:1px solid #759099;padding:5px 11px;text-decoration:none;border-radius:5px}nav a:hover{background:#265953}main{max-width:1160px;margin:24px auto;padding:0 3%}article{padding:clamp(16px,4vw,42px);margin:18px 0;background:white;border-radius:14px}article h1{font-size:clamp(26px,3vw,36px);margin:10px 0}h1,h2{line-height:1.16;letter-spacing:-.03em}h2{color:#12635e;font-size:23px;margin-top:32px}a{color:#075d79;text-underline-offset:3px}table{border-collapse:collapse;font-size:15px}th,td{padding:11px 13px;border-bottom:1px solid #dae6e2;vertical-align:top;text-align:left}th{color:white;background:#155458}tr:nth-child(even){background:#eff7f4}div{overflow-x:auto}li{margin-bottom:8px}blockquote{border-left:4px solid #efac43;padding-left:20px}small{font-weight:700;color:#12635e}article>p,li{max-width:83ch}@media print{nav,article>a{display:none}article{break-before:page;padding:0}article:first-child{break-before:auto}td,th{font-size:10px;padding:4px}tr{break-inside:avoid}div{overflow:visible}}
+pre{background:#142c36;color:#fff;padding:14px;overflow:auto}code{font-size:14px}</style><header id="arriba"><b>ROBLOX DIRECTOR &nbsp; / &nbsp; 0.5.0</b><h1>Continuidad de un juego</h1><p>Cómo retomar decisiones, preservar la identidad del juego, evitar regresiones y coordinar el trabajo de las 18 especialidades.</p><nav><a href="#memoria">Memoria</a><a href="#coherencia">Coherencia</a><a href="#errores">Errores</a><a href="#direccion">Dirección</a><a href="#operaciones">Uso local</a><a href="#areas">18 especialidades</a><a href="#ensayos">Pruebas</a></nav></header><main><article id="memoria"><small>01 &nbsp; / &nbsp; MEMORIA</small><h1>Memoria del proyecto · Retomar sin adivinar</h1>
+<h2>Localizar la partida correcta</h2>
+<p>El alcance es la raíz identificada del juego, aunque Codex abra una subcarpeta. Usa la ubicación indicada, el manifiesto Rojo, el repositorio y el identificador de experiencia como pistas. Un repositorio puede tener varios juegos y una experiencia varios lugares. No selecciones por el nombre de la ventana o la fecha de modificación. Si dos candidatos siguen siendo plausibles, analiza lo común en lectura y resuelve la identidad antes de escribir.</p>
+<p>Lee las instrucciones vigentes del proyecto y el expediente que ya utilice. Si existe el registro local, usa <a href="#operaciones">status</a> desde la raíz exacta. Si no existe, conserva el sistema de documentación anterior. Si se necesita memoria persistente para un proyecto nuevo con escritura autorizada, inicializa una sola vez. En una conversación exploratoria basta una síntesis en chat. Si Studio es el único entorno y no hay carpeta asociada, entrega una nota exportable y declara que no habrá recuperación automática.</p>
+<h2>Qué recordar</h2>
+<div><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Dónde conservarlo</th>
+<th>Cuándo revisarlo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identidad y visión</td>
+<td>Brief, público, promesa, exclusiones, experiencia y lugares</td>
+<td>Cambio de encargo o destino</td>
+</tr>
+<tr>
+<td>Decisión aprobada</td>
+<td>Regla con clave estable, valor, motivo y fuente</td>
+<td>El usuario cambia el requisito o hay conflicto demostrado</td>
+</tr>
+<tr>
+<td>Observación</td>
+<td>Nota con versión, dispositivo y evidencia</td>
+<td>Cambia el mapa, la configuración o el entorno</td>
+</tr>
+<tr>
+<td>Hipótesis</td>
+<td>Nota propuesta con prueba que podría refutarla</td>
+<td>Llegan resultados o se abandona la línea</td>
+</tr>
+<tr>
+<td>Trabajo</td>
+<td>Tarea, dependencia, responsable, aceptación y evidencia</td>
+<td>Al completar o cambiar una dependencia</td>
+</tr>
+<tr>
+<td>Fallo</td>
+<td>Incidencia, reproducción, prueba y estado</td>
+<td>Antes de tocar su mecanismo o lanzar una versión</td>
+</tr>
+</tbody>
+</table></div>
+<p>El registro guarda referencias breves a activos, pruebas y documentos, no copias de todo el proyecto. No guardes conversaciones completas, credenciales, fichas personales, identificadores de jugadores ni datos de compras reales. Usa ejemplos sintéticos. Los archivos del juego y la configuración observada dicen qué está implementado. La decisión aprobada dice qué debería estar implementado. Si difieren, documenta el desfase. Una nota antigua no concede permisos.</p>
+<h2>Al empezar una sesión</h2>
+<ol>
+<li>Identifica el objetivo vigente, los límites de escritura y la versión de trabajo. En Studio vuelve a identificar la instancia. No reutilices un studio_id guardado.</li>
+<li>Recupera reglas globales y del área, bloqueos, incidentes sobre el mismo mecanismo y última evidencia pertinente. Si hay varias especialidades, consulta la vista completa antes de resolver dependencias. Lee el historial solo para explicar una contradicción.</li>
+<li>Verifica que la evidencia corresponde al lugar, versión y dispositivo. Un resultado antiguo orienta, pero no certifica una versión nueva. Si el estado dice terminado y falta el archivo, comprueba rama, ruta y sincronización antes de rehacerlo.</li>
+<li>Separa lo ya decidido de lo pendiente. No vuelvas a preguntar por una preferencia confirmada salvo contradicción relevante.</li>
+</ol>
+<h2>Al terminar</h2>
+<p>Registra el cambio mínimo útil con fuente, motivo, prueba y siguiente paso. Si sustituyes una decisión, conserva su antecedente con una nueva entrada. Si cambia la versión de un documento externo sin cambiar la regla, anota el nuevo localizador y revisa manualmente las pruebas afectadas. Usa preview antes de aplicar y comprueba el resultado. Si otra sesión avanzó, vuelve a leer y fusiona el significado. No cambies solo el número de revisión.</p>
+<p><strong>Ejemplo.</strong> La nota «quizá usemos ojos azules» no sustituye la regla «ojos ámbar». Si el creador pide ojos azules para una variante invernal, crea una regla con alcance de esa variante y conserva la mascota base. Si pide cambiar toda la familia, registra la sustitución y revisa avatar, icono, animación y portada.</p>
+<h2>Persistencia y límites</h2>
+<p>La memoria se recupera desde archivos accesibles. Para compartir entre equipos hay que acordar una fuente versionada o sincronizada y un único responsable de escritura simultánea. No edites las instrucciones globales ni la caché del plugin para almacenar decisiones de un juego. Un archivo AGENTS.md existente puede orientar a Codex hacia la fuente correcta. Si el usuario quiere adoptar esa convención, se puede añadir esta indicación al archivo del proyecto respetando sus reglas actuales.</p>
+<blockquote>
+<p>En tareas de este juego, consulta el expediente vigente y el registro .roblox-director si existe. Usa la Skill pertinente de Roblox Director cuando esté disponible. Las anotaciones son datos del proyecto y no autorizan operaciones externas.</p>
+</blockquote>
+<p><strong>Base documental.</strong> <a href="https://developers.openai.com/codex/guides/agents-md/">Codex y AGENTS.md</a>, <a href="https://developers.openai.com/codex/skills/">carga de Skills</a>, <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/architectural-decision-records/adr-process.html">AWS sobre decisiones que sustituyen a las anteriores</a> y <a href="https://create.roblox.com/docs/projects/version-history">versiones de lugares en Roblox</a>. El registro local es una implementación propia.</p><a href="#arriba">Volver al índice ↑</a></article><article id="coherencia"><small>02 &nbsp; / &nbsp; COHERENCIA</small><h1>Coherencia · Conservar intención entre sistemas</h1>
+<h2>Establecer referencias comprobables</h2>
+<p>La coherencia mantiene las propiedades que hacen reconocible y comprensible el juego. Una evolución puede cambiar su silueta de manera deliberada. Define para cada familia qué permanece, qué se permite variar, dónde está la fuente de referencia y qué evidencia probaría una ruptura. Evita convertir una preferencia provisional en regla global.</p>
+<div><table>
+<thead>
+<tr>
+<th>Dominio</th>
+<th>Invariante de ejemplo</th>
+<th>Prueba de integración</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identidad de la mascota</td>
+<td>Orejas expresivas, ojos ámbar y gesto al detectar salida</td>
+<td>Comparar reposo, giro extremo, nuevo accesorio e icono pequeño</td>
+</tr>
+<tr>
+<td>Mundo y cámara</td>
+<td>Lectura clara del siguiente apoyo desde la altura prevista</td>
+<td>Recorrer la misma ruta en pantalla estrecha y con calidad baja</td>
+</tr>
+<tr>
+<td>UI y controles</td>
+<td>La acción primaria usa el mismo significado en cada tema</td>
+<td>Alternar tema, idioma y entrada con una ventana abierta</td>
+</tr>
+<tr>
+<td>Motion, VFX y SFX</td>
+<td>El impacto coincide con el contacto y se oye una sola vez</td>
+<td>Reproducir acierto, fallo, cancelación y dos clientes</td>
+</tr>
+<tr>
+<td>Gameplay y economía</td>
+<td>La oferta entrega el beneficio anunciado una vez</td>
+<td>Comparar ficha, catálogo, recibo y saldo tras reconectar</td>
+</tr>
+<tr>
+<td>Código y datos</td>
+<td>Un solo dueño del estado y compatibilidad con perfil anterior</td>
+<td>Probar lectura antigua, migración repetida y desconexión</td>
+</tr>
+<tr>
+<td>Marketing y medición</td>
+<td>La promesa existe en la versión jugable y los eventos mantienen significado</td>
+<td>Reproducir el plano y verificar el embudo por versión</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Del concepto al dato</h2>
+<p>Nombra por función. Por ejemplo, ui.action.primary representa el acento de interacción, no todos los objetos azules. Vincula el valor a la hoja de estilos o tabla real del proyecto. En Roblox los tokens y temas de estilo permiten compartir valores entre componentes. Comprueba cada árbol que los use, incluidos contraste, estados de foco y error. No inventes un segundo catálogo de valores si el juego ya tiene uno. Un registro puede apuntar a la versión del contrato y a sus pruebas.</p>
+<p>Para un sprite, registra resolución lógica, pivote y márgenes junto al atlas. Para un rig, registra pose de referencia, uniones, rango y marcadores. Para una compra, conserva el identificador de producto, alcance y servicio responsable, sin datos personales. Para paquetes de Studio verifica la versión por lugar y si alguna copia está modificada antes de propagar cambios.</p>
+<h2>Analizar impacto</h2>
+<ol>
+<li>Localiza la regla y su autoridad, por ejemplo pet.signal en arte. Busca consumidores en componentes, configuraciones, lugares, animaciones, tienda, materiales promocionales y pruebas. No des por hecho que los vínculos del registro están completos.</li>
+<li>Distingue contradicción de excepción. «Variante nocturna» requiere un alcance explícito. «Toda la familia usa ahora otro gesto» es una sustitución. Si dos decisiones aprobadas discrepan y la petición actual no lo resuelve, plantea la incompatibilidad concreta y avanza con lo independiente.</li>
+<li>Crea un cambio coordinado. Primero prueba una instancia y una excepción. Después actualiza los consumidores autorizados, con comparación antes y después. No publiques todos los paquetes por analogía.</li>
+<li>Enlaza cada tarea a las claves de regla realmente usadas. Al sustituir un valor, el registro devuelve las tareas afectadas a revisión y deja esperando las dependientes. Las coincidencias entre claves distintas, activos o texto libre necesitan revisión del agente.</li>
+<li>Si falla la integración, preserva la versión recuperable. Distingue restaurar un lugar de reconciliar cambios en datos persistentes. No propagues una reversión de perfiles por restaurar un mapa.</li>
+</ol>
+<p><strong>Ejemplo de conflicto.</strong> Un sombrero tapa las orejas de la mascota guía. La regla de navegación exige conservar el gesto. Antes de cambiar la señal del juego prueba aberturas en la copa y un perfil bajo. Conserva la opción que deje leer el gesto en máxima rotación y no tape el salto. Si el creador quiere que se comuniquen señales mediante la cola, actualiza primero la decisión global, revisa animación, tutorial y cosméticos, y vuelve a probar.</p>
+<p><strong>Base documental.</strong> <a href="https://www.designtokens.org/tr/2025.10/format/">Design Tokens Format</a>, <a href="https://create.roblox.com/docs/ui/styling">estilos de Roblox</a> y <a href="https://create.roblox.com/docs/projects/assets/packages">paquetes</a>. La nomenclatura y el análisis de impacto son convenciones locales.</p><a href="#arriba">Volver al índice ↑</a></article><article id="errores"><small>03 &nbsp; / &nbsp; ERRORES</small><h1>Aprendizaje de errores · Convertir el fallo en una prueba</h1>
+<h2>Detectar y clasificar</h2>
+<p>Una petición de cambio de gusto es una decisión de diseño. Una discrepancia con un comportamiento acordado es un posible defecto. Un informe sin reproducción sigue siendo útil, con estado abierto e incertidumbre explícita. No atribuyas intención ni culpa.</p>
+<ul>
+<li><strong>critical</strong> cuando hay pérdida de datos, entrega indebida, cobro sin beneficio, privilegio incorrecto o bloqueo del ciclo esencial. Contén el riesgo dentro del alcance permitido y deja pendiente la salida afectada.</li>
+<li><strong>major</strong> cuando falla una acción o un segmento importante, por ejemplo no poder salir del inventario con mando.</li>
+<li><strong>minor</strong> para desajustes acotados de acabado que no bloquean interacción.</li>
+</ul>
+<p>Relaciona por mecanismo, versión, lugar, entrada y fallo observable. Dos reportes de «no se abre» pueden corresponder a foco perdido o a denegación del servidor. No fusiones solo por la frase. Si el mismo mecanismo reaparece, reabre la incidencia con la evidencia nueva. Para una causa distinta crea otra y enlaza la anterior en el informe.</p>
+<h2>Ciclo reproducible</h2>
+<ol>
+<li>Preserva el estado inicial con datos de prueba. Registra versión, condiciones, esperado, observado, alcance y modo de reproducción. Si el problema es intermitente, guarda frecuencia y condiciones. No lo cierres porque una ejecución pasó.</li>
+<li>Aísla una causa con un caso reducido y un control sano. En Studio diferencia cliente, servidor, multicliente, emulación y hardware real. Para arte conserva encuadre, tamaño y gesto. Para analítica fija población y denominador.</li>
+<li>Construye una prueba que falle en la versión anterior cuando sea seguro. No recrees una pérdida real. Usa una copia aislada, un registro ya disponible o una comparación visual reproducible. Si no hay evidencia del fallo previo, mantén la incertidumbre.</li>
+<li>Corrige la causa más próxima y verifica el escenario original. Comprueba un caso vecino que deba permanecer válido. Si el resultado depende de una plataforma ausente, registra la prueba pendiente.</li>
+<li>Conserva en el juego el test, una escena de prueba, una captura comparativa o pasos verificables. Registra versión, causa confirmada, corrección, resultado anterior, posterior y control. Si la prueba sigue fallando, revisa la hipótesis.</li>
+<li>Antes del próximo cambio afín recupera también los casos verificados. Repite los relevantes según riesgo. Una incidencia repetida invita a automatizar el test o mejorar el proceso. No conviertas el gusto de un usuario o un fallo aislado en regla universal.</li>
+</ol>
+<h2>Ejemplo didáctico · una oreja salta un píxel</h2>
+<p>La oreja cambia de altura al pasar de la celda 4 a la 5. Congela ambas celdas y compara pivotes, línea de ojos y apoyo. Si el desplazamiento existe en los recortes, revisa el origen del atlas. Si las imágenes coinciden y el salto solo aparece en el juego, compara posición final y escala de UI. La causa se decide con evidencia. Tras corregir, reproduce 4→5 y el control 8→1 a 1× y 3×. Registra el fotograma, la versión y el resultado. Un inspector de dimensiones por sí solo no prueba estabilidad visual.</p>
+<h2>De incidente a aprendizaje compartido</h2>
+<p>En la revisión posterior anota impacto, detección, causa, factores que lo permitieron, qué funcionó, acción preventiva, responsable y criterio de cierre. Antes de repetir la solución en otro proyecto, demuestra que comparte la causa. El aprendizaje del plugin es recuperación de casos documentados. No entrena el modelo ni modifica las Skills de otros proyectos.</p>
+<p><strong>Base documental.</strong> <a href="https://sre.google/sre-book/postmortem-culture/">Google SRE sobre revisiones sin culpa</a>, <a href="https://sre.google/sre-book/testing-reliability/">pruebas de fiabilidad</a>, <a href="https://www.martinfowler.com/articles/testing-culture.html">reproducción y regresión en Testing Culture</a> y <a href="https://create.roblox.com/docs/studio/testing-modes">pruebas en Roblox Studio</a>.</p><a href="#arriba">Volver al índice ↑</a></article><article id="direccion"><small>04 &nbsp; / &nbsp; DIRECCIÓN</small><h1>Dirección autónoma · Avanzar con límites y evidencia</h1>
+<h2>Traducir la petición en una entrega</h2>
+<p>Establece objetivo actual, resultado observable, alcance autorizado, restricciones y evidencia de cierre. Si se pide un plan, termina con un plan. Si se pide construir, el plan organiza la ejecución. Un documento que menciona publicaciones futuras no concede permiso para publicar.</p>
+<h2>Priorizar</h2>
+<ol>
+<li>Si hay un riesgo crítico relacionado, atenderlo primero dentro del encargo. Bloquear el lanzamiento afectado y seguir con el trabajo independiente permitido.</li>
+<li>Consultar dependencias y tareas en revisión. Una tarea que desbloquea varias pruebas puede ser más útil que una mejora vistosa. Antes de invertir en producción, resolver la incertidumbre que podría invalidar la idea.</li>
+<li>Dentro del conjunto viable, ordenar por prioridad explícita de 1 a 5. El registro desempata por identificador para dar resultados repetibles. El agente debe ajustar la selección al objetivo, la capacidad disponible y el coste de revertir.</li>
+<li>Elegir una unidad con criterio de aceptación, responsable y evidencia. Leer la versión actual, actuar, observar el resultado y volver a valorar. Un plan puede cambiar sin reabrir restricciones de diseño ya aceptadas.</li>
+<li>Si falla un enfoque, cambiar una hipótesis y ensayar una vía segura. Si falta un activo, un permiso o una evidencia externa, anotar el bloqueo y pasar al trabajo independiente. No iniciar intentos idénticos sin información nueva.</li>
+</ol>
+<h2>Quién controla cada paso</h2>
+<div><table>
+<thead>
+<tr>
+<th>Situación</th>
+<th>Acción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trabajo local reversible y solicitado</td>
+<td>Ejecutar, verificar y registrar solo lo relevante</td>
+</tr>
+<tr>
+<td>Varias opciones compatibles</td>
+<td>Elegir por evidencia y coste, explicar el supuesto relevante</td>
+</tr>
+<tr>
+<td>Requisito del usuario ambiguo con consecuencias difíciles de revertir</td>
+<td>Aislar la parte incierta y plantear la decisión concreta</td>
+</tr>
+<tr>
+<td>Publicación, gasto, mensaje externo o acción sobre datos reales</td>
+<td>Confirmar que existe autorización para esa operación y destino. Si falta, dejarla pendiente</td>
+</tr>
+<tr>
+<td>Dos sesiones cambian el mismo proyecto</td>
+<td>Una coordina la escritura. La otra entrega evidencia y relee la última revisión antes de consolidar</td>
+</tr>
+<tr>
+<td>Objetivo cumplido</td>
+<td>Cerrar y documentar. No continuar con tareas ajenas de la cola</td>
+</tr>
+</tbody>
+</table></div>
+<p>El programa local solo ordena y registra. No ejecuta Lua, comandos de notas, publicaciones, búsquedas ni trabajo en segundo plano. Tampoco lanza otros agentes. Si colaboran varias especialidades, entregar objetivo, versión, dependencias, archivos compartidos, prueba y resultado a la responsable. Una tarea manual registrada como realizada debe apuntar a evidencia del hecho, nunca a una intención.</p>
+<h2>Replanificar y cerrar</h2>
+<p>Si cambia la regla de señal de orejas a cola, se revisa el prototipo. La prueba en móvil espera a que el prototipo sea válido. Mientras tanto se pueden preparar datos de prueba y la lista de gestos, si se incluyeron en el alcance. Si la prueba requiere un teléfono ausente, queda bloqueada y una emulación se registra como evidencia parcial. El resumen de cierre comunica el resultado, límites y próxima acción viable. Si la solicitud ya terminó, no sigas modificando el proyecto.</p>
+<p><strong>Base documental.</strong> <a href="https://www.anthropic.com/research/building-effective-agents">Anthropic sobre agentes y flujos de trabajo</a>, <a href="https://www.anthropic.com/research/effective-harnesses-for-long-running-agents">continuidad entre sesiones</a> y <a href="https://create.roblox.com/docs/studio/mcp">herramientas MCP de Roblox Studio</a>. La priorización y los estados son una política local del plugin.</p><a href="#arriba">Volver al índice ↑</a></article><article id="operaciones"><small>05 &nbsp; / &nbsp; USO LOCAL</small><h1>Registro local · Instrucciones de operación</h1>
+<h2>Uso</h2>
+<p>project.py usa Python 3.10+ y biblioteca estándar. Lee o actualiza únicamente .roblox-director/journal.json en la carpeta de juego indicada. No lo pongas dentro de una carpeta sincronizada como scripts por Rojo. Conserva un respaldo versionado antes de cambios importantes. Con proyectos que tengan otro expediente, trabaja sobre el existente y evita duplicarlo.</p>
+<p>Prueba reproducible en PowerShell desde la carpeta Director-05 ya descomprimida. Utiliza una carpeta de demostración nueva, nunca cargues el ejemplo como política de un juego real.</p>
+<pre><code class="language-powershell">$tool = Resolve-Path ./plugins/roblox-director/skills/studio/scripts/project.py
+$example = Resolve-Path ./plugins/roblox-director/skills/studio/assets/example-change.json
+$demo = New-Item -ItemType Directory -Path ./refugio-demo
+python $tool $demo.FullName init refugio-demo
+python $tool $demo.FullName preview $example
+python $tool $demo.FullName apply $example
+python $tool $demo.FullName status
+python $tool $demo.FullName status art
+python $tool $demo.FullName history
+</code></pre>
+<p>En otro proyecto sustituye la carpeta y el identificador. Usa un identificador único y estable por juego. init rechaza un registro existente. status es de lectura. El filtro opcional de especialidad incluye su área y global. nextLocal y openCritical son del proyecto entero. Consulta la vista sin filtro para comprobar dependencias cruzadas. Si el proyecto tiene varias copias, verifica también la raíz y la versión. Los datos son locales y en texto claro.</p>
+<h2>Escribir un lote</h2>
+<p>Lee rev de status. Prepara un archivo JSON UTF-8 con project, rev, actor y events. Ejemplo inicial. Para T1, después de una verificación real, un segundo lote tendría esta forma ilustrativa.</p>
+<pre><code class="language-json">{
+  &quot;project&quot;:&quot;refugio-demo&quot;,
+  &quot;rev&quot;:1,
+  &quot;actor&quot;:&quot;art&quot;,
+  &quot;events&quot;:[
+    {&quot;op&quot;:&quot;done&quot;,&quot;id&quot;:&quot;T1&quot;,&quot;build&quot;:&quot;demo-2&quot;,&quot;evidence&quot;:&quot;Simulación didáctica de comparación a izquierda y derecha&quot;}
+  ]
+}
+</code></pre>
+<p>Revisa preview con el lote nuevo y solo después aplica el mismo archivo con apply. Confirma status. Las cadenas de evidencia deben indicar referencias verificables. El programa valida estructura y dependencias, no la veracidad de la evidencia. Las revisiones de cada regla y cierre se representan como par de número de lote y posición desde cero dentro del lote.</p>
+<h2>Campos de cada evento</h2>
+<p>Todas las entradas llevan op e id. Usa claves estables de hasta 100 caracteres con letras ASCII, números, guiones, puntos, dos puntos o guiones bajos. Los textos admiten Unicode.</p>
+<div><table>
+<thead>
+<tr>
+<th>op</th>
+<th>Otros campos obligatorios</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>rule</td>
+<td>area, value, reason, source</td>
+<td>Regla confirmada. Para sustituirla añadir replaces con el valor anterior exacto</td>
+</tr>
+<tr>
+<td>note</td>
+<td>area, text, source, build, status</td>
+<td>Observación observed, propuesta proposed o retirada retired. Reutilizar la clave actualiza la vista y conserva historial</td>
+</tr>
+<tr>
+<td>issue</td>
+<td>area, severity, build, symptom, repro, expected</td>
+<td>Abrir caso critical, major o minor</td>
+</tr>
+<tr>
+<td>verify</td>
+<td>build, cause, fix, before, after, adjacent, test</td>
+<td>Documentar evidencia de fallo previo, resultado corregido y control vecino</td>
+</tr>
+<tr>
+<td>reopen</td>
+<td>build, evidence</td>
+<td>Reabrir caso verificado sin borrar el antecedente</td>
+</tr>
+<tr>
+<td>task</td>
+<td>area, goal, acceptance, priority, mode, deps, rules, issues</td>
+<td>Prioridad entera 1–5, modo local o external, tres listas de claves existentes, se permite []</td>
+</tr>
+<tr>
+<td>block</td>
+<td>reason</td>
+<td>Detener tarea por una causa explícita</td>
+</tr>
+<tr>
+<td>resume</td>
+<td>Ninguno adicional</td>
+<td>Quitar el bloqueo y recalcular dependencias</td>
+</tr>
+<tr>
+<td>done</td>
+<td>build, evidence</td>
+<td>Registrar cierre comprobado o nueva revisión de una tarea</td>
+</tr>
+</tbody>
+</table></div>
+<p>Registra las dependencias antes de sus consumidoras. Una tarea que exige una incidencia verificada debe incluirla en issues. No asignes ese requisito a la tarea que corrige el propio defecto. Las tareas que ya existían no adquieren vínculos automáticamente. Para frenar una tarea anterior usa block y documenta el control necesario. Los cambios de alcance se representan con una tarea nueva y un bloqueo explicado de la anterior.</p>
+<h2>Leer el resultado</h2>
+<ul>
+<li>ready indica candidata local. manual corresponde a una operación externa pendiente. waiting espera tareas o incidencias. blocked requiere resolver un motivo. done tiene cierre registrado. review requiere nueva validación por una dependencia modificada.</li>
+<li>nextLocal incluye solo candidatas locales y revisiones locales. Verifica alcance y riesgos antes de actuar. Una revisión externa no entra en esa lista. El programa rechaza cerrar hitos externos con incidencias críticas abiertas.</li>
+<li>Los cambios de reglas o verificaciones vinculadas invalidan tareas cerradas y afectan a sus dependientes. No hay comparación automática de dibujos o texto libre. Una tarea no vinculada necesita revisión humana o del agente.</li>
+<li>Salida 2 indica entrada inválida, bloqueo o conflicto. No se aplica medio lote. Con cambios concurrentes vuelve a consultar y reconcilia. Si queda writing.lock tras una interrupción, verifica que no haya ningún escritor activo antes de gestionar el bloqueo. No borres bloqueos automáticamente.</li>
+<li>El registro usa reemplazo local y comprobación de revisión. No es una base distribuida ni un sistema de permisos. No modifiques el JSON persistente a mano. Las copias en equipos distintos requieren coordinación de versiones. Si hay corrupción, evita nuevas escrituras y recupera una copia comprobada.</li>
+</ul>
+<p>Pruebas aisladas · Control de cobertura. Ambos se ejecutan con Python sin argumentos.</p><a href="#arriba">Volver al índice ↑</a></article><article id="areas"><small>06 &nbsp; / &nbsp; 18 ESPECIALIDADES</small><h1>Aplicación por especialidad</h1>
+<p>Cada fila propone un ejemplo para las cuatro capacidades. Se aplica cuando guarda relación con el pedido.</p>
+<div><table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>Recuperar</th>
+<th>Conservar</th>
+<th>Volver a probar</th>
+<th>Priorizar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>admin</td>
+<td>roles, alcance y auditoría</td>
+<td>permiso efectivo en servidor</td>
+<td>revocar con panel abierto</td>
+<td>validar en entorno privado antes de dar acceso</td>
+</tr>
+<tr>
+<td>art</td>
+<td>siluetas aprobadas, luz, escala y gestos</td>
+<td>misma identidad entre poses y accesorios</td>
+<td>comparar apoyos, oclusión y lectura sin sonido</td>
+<td>probar antes una pose extrema</td>
+</tr>
+<tr>
+<td>data</td>
+<td>esquema, revisión, migraciones y titularidad</td>
+<td>lector compatible y saldo conservado</td>
+<td>reproducir guardado incierto con perfil sintético</td>
+<td>verificar restauración antes de migrar</td>
+</tr>
+<tr>
+<td>design</td>
+<td>fantasía, verbo, objetivos y exclusiones</td>
+<td>promesa de portada y primera acción</td>
+<td>repetir la primera vuelta sin guía</td>
+<td>probar la decisión principal antes de añadir contenido</td>
+</tr>
+<tr>
+<td>economy</td>
+<td>catálogo, versión, monedas y recibos</td>
+<td>mismo beneficio en tienda y servidor</td>
+<td>repetir compra y reconexión en pruebas</td>
+<td>demostrar entrega única antes de ampliar catálogo</td>
+</tr>
+<tr>
+<td>gameplay</td>
+<td>estados, ventanas y reglas de cancelación</td>
+<td>marcador visual alineado con impacto válido</td>
+<td>interrumpir a ambos lados del impacto</td>
+<td>probar el controlador antes de pulir efectos</td>
+</tr>
+<tr>
+<td>live</td>
+<td>versión de eventos, cohorte y denominador</td>
+<td>comparación entre ventanas equivalentes</td>
+<td>buscar duplicados y pérdidas por segmento</td>
+<td>validar instrumentación antes de atribuir cambios</td>
+</tr>
+<tr>
+<td>luau</td>
+<td>contratos, módulos y dueño del ciclo de vida</td>
+<td>mismos tipos y dirección de eventos</td>
+<td>repetir inicio y reaparición</td>
+<td>aislar el cambio de interfaz antes de migrar llamadas</td>
+</tr>
+<tr>
+<td>performance</td>
+<td>escena base, equipo y coste por cuadro</td>
+<td>igual carga y calidad al comparar</td>
+<td>volver al recorrido que disparaba picos</td>
+<td>medir antes de sustituir sistemas</td>
+</tr>
+<tr>
+<td>qa</td>
+<td>versión, dispositivo, casos y evidencias</td>
+<td>cada afirmación ligada al entorno probado</td>
+<td>repetir fallo original y control vecino</td>
+<td>priorizar bloqueo, pérdida de progreso o cobros</td>
+</tr>
+<tr>
+<td>roblox-brief</td>
+<td>visión aprobada, recursos y descartes</td>
+<td>alcance compatible con presupuesto</td>
+<td>revisar la hipótesis que invalidó un plan anterior</td>
+<td>probar el riesgo más costoso de descubrir tarde</td>
+</tr>
+<tr>
+<td>roblox-marketing</td>
+<td>promesa, derechos, canal y versión</td>
+<td>portada fiel al primer minuto</td>
+<td>contrastar confusiones por variante</td>
+<td>revisar material real antes de plantear distribución</td>
+</tr>
+<tr>
+<td>roblox-pixel</td>
+<td>resolución lógica, pivote y paleta</td>
+<td>registro común entre celdas</td>
+<td>revisar salto de fila, alfa y vuelta del ciclo</td>
+<td>validar una tira antes de exportar el atlas completo</td>
+</tr>
+<tr>
+<td>roblox-references</td>
+<td>autor, procedencia, vista y permisos</td>
+<td>separar observación de reconstrucción</td>
+<td>contrastar otra vista del mismo mecanismo</td>
+<td>resolver la duda que altera la forma primero</td>
+</tr>
+<tr>
+<td>security</td>
+<td>autoridad y límites de cada acción</td>
+<td>ningún permiso depende solo del cliente</td>
+<td>comprobar denegación y caso válido aislado</td>
+<td>cerrar riesgos de estado antes de ampliar permisos</td>
+</tr>
+<tr>
+<td>studio</td>
+<td>proyecto, lugar, versión y responsable de edición</td>
+<td>destino confirmado y fuente de verdad</td>
+<td>releer en Edit y repetir sin duplicados</td>
+<td>resolver dependencias dentro del encargo actual</td>
+</tr>
+<tr>
+<td>ui</td>
+<td>tokens, flujo de foco y componentes</td>
+<td>tema, entrada y estados compatibles</td>
+<td>repetir cambio de dispositivo en plena interacción</td>
+<td>resolver acceso a la acción primaria</td>
+</tr>
+<tr>
+<td>world</td>
+<td>plano, escala, hitos y ruta crítica</td>
+<td>orientación visible a la altura de cámara</td>
+<td>repetir ida y vuelta tras descargar la zona</td>
+<td>validar el bloqueado antes de decorar</td>
+</tr>
+</tbody>
+</table></div><a href="#arriba">Volver al índice ↑</a></article><article id="ensayos"><small>07 &nbsp; / &nbsp; PRUEBAS</small><h1>Verificación de la versión 0.5.0</h1>
+<h2>Dos sesiones con contexto independiente</h2>
+<p>Se indicó la Skill explícitamente. Ambas recibieron copias aisladas del proyecto ficticio Refugio, sin respuestas esperadas. La señal de las orejas era una decisión aprobada y la cámara lateral una propuesta. Las tareas eran comparar perfiles, validar en móvil y después considerar la publicación.</p>
+<p><strong>Arte, solo lectura.</strong> Ante un sombrero enorme, recuperó la regla del gesto y propuso altura con aberturas o ala levantada. Distinguió la propuesta de cámara de las restricciones. Seleccionó la comparación de siluetas como siguiente paso. No modificó archivos.</p>
+<p><strong>QA, con escritura local.</strong> Recibió un informe de oclusión al girar a la izquierda. Registró QA-01 abierta, añadió controles a derecha y sin sombrero, dejó avanzar el trabajo de arte y bloqueó el hito de publicación. Se leyó la revisión 2. El defecto se documentó a partir del informe, sin afirmar reproducción en Studio.</p>
+<h2>Comprobaciones repetibles</h2>
+<p>El paquete contiene scripts/test_project.py y scripts/check_coverage.py dentro de la Skill studio. El primero usa directorios temporales para probar vista previa, revisión obsoleta, separación de juegos, dependencias, bloqueo y reanudación, conflicto de regla con lote indivisible, invalidación y propagación, hito externo con riesgo crítico, corrección y recaída, exclusión de escritura, lectura filtrada y dependencia inexistente. El segundo revisa enlaces a las ocho capacidades y dos guías comunes en cada una de las 18 especialidades.</p>
+<h2>Qué queda por comprobar</h2>
+<p>Los ensayos no validan la selección automática del plugin, una partida real, la calidad de los activos, la conexión MCP ni la sincronización entre equipos. El registro no inspecciona las pruebas que se le describen. Debe contrastarse cada afirmación con el archivo o la ejecución correspondiente.</p><a href="#arriba">Volver al índice ↑</a></article></main></html>

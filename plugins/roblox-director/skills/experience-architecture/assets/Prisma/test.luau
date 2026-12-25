@@ -1,0 +1,25 @@
+local R=require("./Rules")
+local s=R.new()
+assert(R.apply(s,1,1,.75,1,true)=="hit")
+assert(R.apply(s,1,1,.75,1,true)=="sync")
+assert(R.apply(s,2,1,2.25,1,true)=="used")
+assert(R.apply(s,3,1,3,1,true)=="miss")
+assert(R.apply(s,4,1,3.1,1,true)=="wait")
+assert(R.apply(s,5,1,3.75,1,false)=="closed")
+assert(R.apply(s,6,1,3.75,1,true)=="hit")
+assert(R.apply(s,7,1,4.2,2,true)=="changed")
+assert(R.apply(s,8,2,4.2,2,true)=="hit")
+assert(s.score==1 and s.best==2)
+assert(R.merge({schema=1,best=20,x=true},5).best==20)
+assert(R.merge({schema=1,best=20,x=true},25).x)
+assert(R.merge(nil,5).best==5)
+assert(not R.merge({schema=2},99))
+for i=1,1000 do
+ local player=R.new()
+ for j=1,50 do
+  assert(R.apply(player,j,1,(j-1)*3+.75,1,true)=="hit")
+  assert(R.apply(player,j,1,(j-1)*3+.75,1,true)=="sync")
+ end
+ assert(player.score==50)
+end
+print("Rules, versions, persistence merge and 1000 isolated profiles OK")

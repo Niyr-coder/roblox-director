@@ -1,0 +1,656 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dársena · Sesiones y simulación · Roblox Director</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f6f3e9;color:#162d39;font:17px/1.56 system-ui;width:min(1110px,92vw)}header,nav,.line{display:flex;gap:15px;flex-wrap:wrap;align-items:center}header{padding:24px 0;justify-content:space-between;font-size:15px}a{color:#005d5a;text-underline-offset:4px}h1,h2,h3,p{margin:0 0 15px}h1,h2{line-height:1.07;letter-spacing:-.045em}h1{font-size:clamp(56px,8vw,96px)}h2{font-size:clamp(30px,4vw,46px);max-width:28ch}section{margin:46px 0}.hero{background:#132f3c;color:#fff5db;border-radius:22px;padding:clamp(24px,5vw,58px);display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}.tag{color:#ffa985;letter-spacing:.09em;font:bold 14px monospace}.flow div{border-left:3px solid #78e0c4;padding:9px 18px;margin-bottom:8px;background:#1e414c}.flow b{color:#a1e9d9}.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{padding:22px;background:white;border-radius:15px}.card h3{margin-top:0}.card a{display:block;margin:8px 0}b{color:#005d5a}p{max-width:79ch}details{border-top:1px solid #b9c5c6;padding:16px 0;overflow-wrap:anywhere}summary{cursor:pointer;font-size:19px;font-weight:650}h3{margin-top:24px}aside{background:#e0ece5;padding:14px 18px;margin:12px 0;border-radius:10px;max-width:85ch}input,select{font:inherit;border-radius:10px;padding:10px 14px;background:white;color:inherit;max-width:100%;border:1px solid #7e939b}pre{background:#102935;color:#e0f5f3;white-space:pre;overflow:auto;padding:18px;border-radius:12px;font:14px/1.6 monospace;max-height:70vh}details a{font-size:15px}footer{padding:24px 0 48px}:focus-visible{outline:3px solid #c6522c;outline-offset:3px}
+@media(max-width:750px){.hero,.cards{grid-template-columns:1fr}nav{gap:11px}.line{align-items:stretch}section{margin:32px 0}}
+</style>
+<style>.hero h1{font-size:clamp(2.6rem,7.5vw,6rem);overflow-wrap:anywhere}summary{overflow-wrap:anywhere}pre{max-width:100%;overflow:auto}</style><header><strong>ROBLOX DIRECTOR　/　0.31</strong><nav><a href="#sessions">41 · Sesiones</a><a href="#factory">42 · Fábricas</a><a href="#source">Código y fichas</a></nav></header>
+<main><div class="hero"><div><p class="tag">CUADERNO DE PRODUCCIÓN　/　41 + 42</p><h1>Dársena</h1><p>La prensa lleva tres segundos trabajando cuando el equipo sale de expedición. ¿Qué recibe cada jugador si el viaje tarda nueve segundos o falla?</p><p class="tag">30 CAPÍTULOS　/　120 CASOS PROPUESTOS</p></div>
+<div class="flow"><div>01　Reservar al grupo</div><div>02　Guardar el avance de la prensa</div><div>03　Confirmar llegada y titular del perfil</div><div>04　Contabilizar cada intervalo una sola vez</div></div></div>
+<section><h2>Decisiones de diseño</h2><p><a href="#M02">Puntuar servidores</a> · <a href="#M08">Viajar en grupo</a> · <a href="#M11">Transferir el perfil</a> · <a href="#F05">Encontrar un cuello de botella</a> · <a href="#F09">Calcular una ausencia</a> · <a href="#F10">Comprar por lotes</a> · <a href="#F16">Resolver el caso</a></p><p>Investiga la fuente y sus límites. Propón alternativas. Elige con un criterio explícito. Expón la objeción más fuerte. Recupera la memoria vigente. Resuelve incompatibilidades entre áreas. Convierte los errores en casos de regresión pendientes. Avanza solo dentro del alcance autorizado.</p></section>
+<section><h2>Biblioteca · 68 fuentes</h2><p>Los valores de diseño son ilustrativos. Las experiencias públicas sirven como referencias. Los ejemplos no se han ejecutado y no constituyen una instalación.</p><div class="line"><input id="q" type="search" placeholder="Buscar cola, VIP, receta o prestigio…" aria-label="Buscar"><select id="area" aria-label="Especialidad"><option value="">Ambas especializaciones</option><option value="sessions">41 · Sesiones</option><option value="factory">42 · Fábricas</option></select><output id="count" aria-live="polite"></output></div></section>
+<section class="chapters" id="sessions"><h2>41 · Advanced Matchmaking, Game Sessions &amp; Multi-Server Architecture</h2><details id="M01"><summary>M01 · Topología de experiencia y propiedad de sesión</summary><h3>Escala del problema</h3><p>Distingue experiencia, lugar, proceso y partida lógica. GameId identifica la experiencia, PlaceId el lugar y JobId una instancia en producción. Una partida con varias fases necesita su propio matchId. Conserva la revisión de reglas para interpretar llegadas y cierres.</p><aside><b>Caso propuesto · </b>Reiniciar el proceso del mismo lugar no concede automáticamente los resultados de la partida anterior.</aside><h3>Cuándo separar</h3><p>Para un tycoon tranquilo valora un solo lugar que admita incorporaciones. Para una expedición cerrada estima el coste de carga, ruptura del grupo y traslado antes de separar lobby y destino. Un lugar adicional se justifica si aporta aislamiento de reglas, recursos o población.</p><aside><b>Caso propuesto · </b>Una tienda que solo necesita una interfaz no fuerza un viaje.</aside><h3>Autoridad</h3><p>El servidor de origen admite solicitudes, un coordinador selecciona plazas, el destino reconoce presencia y un escritor de perfil confirma progreso. Documenta cuándo cambia cada autoridad. La pantalla del usuario proyecta ese estado con revisión y salida disponible.</p><aside><b>Caso propuesto · </b>Ver una transición de carga no concede presencia ni recompensa.</aside><h3>Referencia</h3><p>En DOORS pregunta qué acción define el compromiso de entrar. En Dungeon Quest observa requisitos de una expedición. En RIVALS estudia composición competitiva. Son referentes públicos de diseño. No deduzcas de la interfaz si usan servidores reservados o un coordinador propio.</p><aside><b>Caso propuesto · </b>Una ficha de referente separa observación de hipótesis técnica y evidencia pendiente.</aside><p><a href="https://create.roblox.com/docs/matchmaking">Matchmaking</a> · <a href="https://create.roblox.com/docs/matchmaking/glossary">Matchmaking glossary</a> · <a href="https://create.roblox.com/docs/projects/teleport">Teleport between places</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/DataModel">DataModel</a> · <a href="https://create.roblox.com/docs/projects/teleport-private-servers">Teleport to private servers</a></p></details><details id="M02"><summary>M02 · Matchmaking nativo y configuración de señales</summary><h3>Filtro inicial</h3><p>Roblox describe una selección de servidores elegibles seguida de puntuación. Los llenos, privados, reservados y en cierre quedan fuera del conjunto ordinario. Usa la configuración nativa para encontrar un buen servidor público. Un torneo que exige una lista exacta requiere otra capa de admisión.</p><aside><b>Caso propuesto · </b>Un servidor reservado atractivo no compite como candidato público.</aside><h3>Puntuación</h3><p>La guía usa señales de 0 a 1 y suma ponderada con pesos no negativos. Ejemplo hipotético con conexión de peso 3 y afinidad de peso 1. A obtiene 3 por 0,9 más 0,2, total 2,9. B obtiene 3 por 0,6 más 0,9, total 2,7. Una ventaja en afinidad no garantiza ganar.</p><aside><b>Caso propuesto · </b>Eliminar el peso de conexión en el ejemplo cambia la preferencia y exige revisar el coste de latencia.</aside><h3>Atributos</h3><p>Distingue valor observado y función que lo convierte en afinidad. Define dominio, actualización, procedencia, privacidad y qué significa ausencia. Para una experiencia de construcción, proximidad de progreso puede ser útil si ambos pueden colaborar. Evita derivar habilidad del gasto.</p><aside><b>Caso propuesto · </b>Un jugador nuevo sin dato recibe una política de inicio explícita y no un valor extremo accidental.</aside><h3>Cambios</h3><p>Documenta la configuración actual y una hipótesis editable por vez. La plataforma ofrece previsualización de puntuaciones y experimentos de matchmaking. Déjalos pendientes hasta autorización. Define retorno si mejora ocupación y empeoran conexión o juego compartido.</p><aside><b>Caso propuesto · </b>Una mayor concentración de población con más abandonos no se convierte en recomendación de despliegue.</aside><p><a href="https://create.roblox.com/docs/matchmaking">Matchmaking</a> · <a href="https://create.roblox.com/docs/matchmaking/scoring">Server scoring</a> · <a href="https://create.roblox.com/docs/matchmaking/attributes-and-signals">Attributes and signals</a> · <a href="https://create.roblox.com/docs/matchmaking/customize-matchmaking">Customize your matchmaking configuration</a> · <a href="https://create.roblox.com/docs/matchmaking/glossary">Matchmaking glossary</a> · <a href="https://create.roblox.com/docs/production/experiments">Experiments</a></p></details><details id="M03"><summary>M03 · Grupos, invitaciones y preparación</summary><h3>Composición</h3><p>Player.PartyId y SocialService:GetPlayersByPartyId permiten reconocer integrantes presentes en ese servidor. Distingue Party de plataforma, equipo de juego y lista aceptada. Un contacto fuera del servidor necesita su propia ruta de incorporación. No lo cuentes como plaza ocupada.</p><aside><b>Caso propuesto · </b>Un grupo anunciado de cuatro con dos presentes no se despacha como cuatro jugadores locales.</aside><h3>Compromiso</h3><p>Conserva partyId interno, revisión, líder, miembros y selección de modo. Cada confirmación pertenece a esa revisión. Un cambio de dificultad, inclusión o marcha invalida las aceptaciones pertinentes. Define sucesión por antigüedad y desempate por ID estable.</p><aside><b>Caso propuesto · </b>El líder cambia el modo tras tres confirmaciones. El grupo vuelve a revisar la selección.</aside><h3>Elegibilidad</h3><p>Calcula tamaño máximo, versión, acceso al lugar, nivel y compatibilidad de modo en servidor. Si el grupo no cabe, ofrece esperar o dividir con consentimiento. No uses una invitación aceptada como prueba de aptitud o permiso de compra.</p><aside><b>Caso propuesto · </b>El equipo recibe una explicación compartible sin exponer restricciones privadas del miembro.</aside><h3>Señales</h3><p>Una pantalla de preparación muestra quién falta, qué causa la espera y cómo abandonar. Evita depender del chat o de un color. Haz que la confirmación y la cancelación sean accesibles con mando y tacto. Decide cómo se restaura foco si desaparece la fila seleccionada.</p><aside><b>Caso propuesto · </b>Un miembro sin chat puede completar preparación y salida sin ayuda de otra persona.</aside><p><a href="https://create.roblox.com/docs/projects/teleport">Teleport between places</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/Player">Player</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/SocialService">SocialService</a> · <a href="https://create.roblox.com/docs/scripting/security/client-server-boundary">Securing the client-server boundary</a> · <a href="https://create.roblox.com/docs/production/publishing/accessibility">Accessibility guidelines</a></p></details><details id="M04"><summary>M04 · Calidad competitiva y reparto de equipos</summary><h3>Habilidad</h3><p>Separa destreza estimada, incertidumbre y rango visible. TrueSkill ilustra cómo razonar sobre habilidad incierta y equipos. No atribuyas ese algoritmo a Roblox. Define datos permitidos y política de calibración de debutantes por modalidad.</p><aside><b>Caso propuesto · </b>El nivel alto de un tycoon no incrementa la habilidad de tiro estimada.</aside><h3>Composición</h3><p>Para grupos pequeños enumera particiones que mantengan amigos y cumplan tamaños. Entre soluciones factibles minimiza diferencia esperada, luego asimetría de roles y finalmente espera. Un promedio idéntico puede ocultar una gran dispersión interna.</p><aside><b>Caso propuesto · </b>Un dúo de niveles extremos y otro uniforme exigen revisar experiencia del jugador más débil.</aside><h3>Relajación</h3><p>Protege límites duros como acceso, tamaño o versión. Para preferencias blandas amplía gradualmente intervalo de habilidad o diversidad de mapas según antigüedad. Fija un máximo de degradación aceptable y ofrece modo alternativo fuera de él.</p><aside><b>Caso propuesto · </b>Una cola larga no convierte en elegible a alguien sin acceso al destino.</aside><h3>Resultados</h3><p>Diferencia victoria disputada, abandono temprano, partida anulada y fallo de conexión. Define qué evidencia valida el resultado antes de modificar clasificación. Deduplica por partida y jugador. Mantén separada distribución de recompensas.</p><aside><b>Caso propuesto · </b>Una caída general antes de jugar no se registra como derrota individual.</aside><p><a href="https://create.roblox.com/docs/matchmaking/scoring">Server scoring</a> · <a href="https://create.roblox.com/docs/matchmaking/attributes-and-signals">Attributes and signals</a> · <a href="https://www.microsoft.com/en-us/research/project/trueskill-ranking-system/">TrueSkill™ Ranking System - Microsoft Research</a> · <a href="https://www.roblox.com/games/2414851778/Dungeon-Quest">Dungeon Quest! RPG Adventure</a> · <a href="https://www.roblox.com/games/17625359962/RIVALS">RIVALS</a></p></details><details id="M05"><summary>M05 · Diseño de colas y capacidad bajo demanda</summary><h3>Estructura</h3><p>Una cola facilita entrega a trabajadores. Un mapa ordenado permite seleccionar por antigüedad u otra prioridad. Un hash map sirve para localizar un ticket por ID. Elige un registro autoritativo para decidir si sigue vigente. Los índices auxiliares pueden retrasarse.</p><aside><b>Caso propuesto · </b>Una entrada obsoleta de la cola no revive una solicitud cancelada.</aside><h3>Presión</h3><p>Calcula llegadas por minuto, candidatos compatibles y plazas liberadas. Con ocho plazas y cuatro llegadas compatibles por minuto se esperan dos minutos de llegadas para llenar desde vacío bajo flujo constante. Esto no es el tiempo medio por jugador. Registra grupos indivisibles y dispersión.</p><aside><b>Caso propuesto · </b>Dos grupos de cinco no llenan una sola partida de ocho si se respeta integridad.</aside><h3>Segmentación</h3><p>Dividir por modo, nivel, idioma y región puede dejar colas sin masa suficiente. Empieza por diferencias obligatorias. Asigna preferencias al cálculo de compatibilidad. Reserva rutas para demandas pequeñas y explícita el coste de moverse de cola.</p><aside><b>Caso propuesto · </b>Un modo regional poco concurrido puede ofrecer una opción compartida sin mover al jugador por sorpresa.</aside><h3>Equidad</h3><p>FIFO estricto bloquea grupos pequeños si el primero no cabe. Permitir saltos infinitos perjudica a grupos grandes. Usa deuda de espera, límite de saltos o reserva de próxima partida y conserva hora original en fallos ajenos al jugador.</p><aside><b>Caso propuesto · </b>El primer grupo grande recibe prioridad acotada aunque sigan llegando personas solas.</aside><p><a href="https://create.roblox.com/docs/cloud-services/memory-stores">Memory stores</a> · <a href="https://create.roblox.com/docs/cloud-services/memory-stores/queue">Memory store queue</a> · <a href="https://create.roblox.com/docs/cloud-services/memory-stores/sorted-map">Memory store sorted map</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/MemoryStoreQueue">MemoryStoreQueue</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/MemoryStoreSortedMap">MemoryStoreSortedMap</a> · <a href="https://simpy.readthedocs.io/en/latest/topical_guides/resources.html">Shared Resources</a></p></details><details id="M06"><summary>M06 · MemoryStore, coordinación y exclusión</summary><h3>Entrega</h3><p>ReadAsync puede ocultar temporalmente elementos y devuelve un identificador de lectura para RemoveAsync. Si expira la invisibilidad pueden reaparecer. Procesa cada ID de solicitud de manera idempotente. Si el lote incluye entradas pendientes, define cómo recuperarlas antes de retirar la lectura.</p><aside><b>Caso propuesto · </b>Un trabajador cae después de confirmar la asignación y antes de retirar el lote. El siguiente reconoce el ticket vigente.</aside><h3>Reserva</h3><p>Un UpdateAsync sobre una sola clave de partida puede verificar revisión, fase y plazas y reservar al grupo completo. Mantén la transformación pura. Evita repartir una decisión indivisible entre varios contadores sin conciliación. La exclusión de una persona entre múltiples partidas exige un coordinador adicional.</p><aside><b>Caso propuesto · </b>Dos grupos compiten por las últimas dos plazas. Solo una actualización compatible puede ocuparlas.</aside><h3>Caducidad</h3><p>Separa expiración técnica del registro, límite de admisión y plazo para reconectar. El registro debe seguir disponible mientras haya decisiones que reconciliar. La desaparición de una entrada temporal no prueba que no se haya aplicado una escritura durable.</p><aside><b>Caso propuesto · </b>Una asignación vencida conduce a recuperación de perfil y no al reinicio de saldo.</aside><h3>Operación</h3><p>Agrupa lecturas, evita claves globales muy calientes y establece backoff con variación y presupuesto. Vigila tasa de solicitudes, latencia, vencimientos y tamaño. Si el coordinador no está disponible, conserva funciones locales seguras y suspende nuevas reservas.</p><aside><b>Caso propuesto · </b>Un pico de demanda no dispara sondeos por frame desde cada cliente.</aside><p><a href="https://create.roblox.com/docs/cloud-services/memory-stores">Memory stores</a> · <a href="https://create.roblox.com/docs/cloud-services/memory-stores/queue">Memory store queue</a> · <a href="https://create.roblox.com/docs/cloud-services/memory-stores/hash-map">Memory store hash map</a> · <a href="https://create.roblox.com/docs/cloud-services/memory-stores/sorted-map">Memory store sorted map</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/MemoryStoreQueue">MemoryStoreQueue</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/MemoryStoreHashMap">MemoryStoreHashMap</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/MemoryStoreSortedMap">MemoryStoreSortedMap</a></p></details><details id="M07"><summary>M07 · Identidad del ticket y carrera con cancelación</summary><h3>Identificadores</h3><p>Separa solicitud, grupo, partida, intento de transporte y generación de propiedad. Un reintento del mismo intento conserva su identidad lógica. Una nueva partida recibe ID nuevo. Para un equipo distribuido usa el mismo destino pero credenciales de perfil separadas por persona.</p><aside><b>Caso propuesto · </b>Una respuesta del primer intento no cancela una sesión posterior del mismo jugador.</aside><h3>Estados</h3><p>Modelo propuesto. En cola permite cancelar, reservada admite confirmar, en traslado espera recibos, activa acepta reconexión según reglas y cerrada solo consulta. Transiciones ilegales conservan la versión vigente. Registra quién puede emitir cada evento.</p><aside><b>Caso propuesto · </b>Recibir llegada sin reserva previa solo permite una ruta de recuperación.</aside><h3>Carrera</h3><p>Si cancelar gana la comparación de revisión, el despachador no lanza la partida. Si el traslado ya se emitió, una cancelación local no lo deshace. Marca intención de salir, consulta el resultado y garantiza una ruta de vuelta desde destino.</p><aside><b>Caso propuesto · </b>Dos pulsaciones seguidas muestran una sola transición efectiva.</aside><h3>Deduplicación</h3><p>Conserva junto al ID el contenido semántico del intento. Una repetición con el mismo destino y jugador puede devolver resultado previo. Reutilizar ID para otro destino exige rechazo. La ventana de deduplicación debe abarcar los reintentos previstos.</p><aside><b>Caso propuesto · </b>Un mensaje repetido después de una desconexión no reserva una segunda plaza.</aside><p><a href="https://create.roblox.com/docs/cloud-services/memory-stores/queue">Memory store queue</a> · <a href="https://create.roblox.com/docs/cloud-services/memory-stores/hash-map">Memory store hash map</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/MemoryStoreHashMap">MemoryStoreHashMap</a> · <a href="https://create.roblox.com/docs/scripting/security/client-server-boundary">Securing the client-server boundary</a> · <a href="https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/">Timeouts, retries, and backoff with jitter</a></p></details><details id="M08"><summary>M08 · Traslado público, reservado y VIP</summary><h3>Ruta</h3><p>TeleportAsync se solicita desde servidor. En acceso público sin destino concreto decide el emparejamiento de plataforma. Para una instancia pública determinada distingue ServerInstanceId. Para un grupo reservado utiliza el identificador reservado de la lógica de partida. Evita mezclar destinos mutuamente excluyentes.</p><aside><b>Caso propuesto · </b>Un cambio de modo elimina opciones incompatibles antes de preparar el traslado.</aside><h3>Reserva moderna</h3><p>La guía vigente indica generar un GUID en servidor y usar TeleportOptions.ReservedServerId. El primer traslado crea el destino bajo demanda. Conserva el mismo valor para reintentos y otros orígenes. La referencia consultada marca ReserveServerAsync como obsoleto. Fija la versión de Studio y revisa disponibilidad antes de migrar.</p><aside><b>Caso propuesto · </b>Si la versión instalada carece de ReservedServerId, suspende la ruta y documenta incompatibilidad sin caer en un servidor público.</aside><h3>VIP</h3><p>Un servidor VIP comprado por un jugador usa VipServerId conforme a las condiciones de Roblox. No equivale a una reserva creada por el desarrollador. Define admisión y retorno según propietario y acceso vigentes. No ofrezcas la plaza como garantía independiente de la plataforma.</p><aside><b>Caso propuesto · </b>Un intento sin permiso conserva la sesión de origen o una ruta segura.</aside><h3>Origen múltiple</h3><p>TeleportAsync recibe objetos Player locales. Coordina distintos servidores mediante la misma partida y destino. Cada servidor prepara su subconjunto y registra llegada por usuario. El resultado de una llamada no puede confirmar el grupo de otro proceso.</p><aside><b>Caso propuesto · </b>Una pareja en dos servidores recibe dos despachos locales al mismo destino, sujetos a sus propias reservas.</aside><p><a href="https://create.roblox.com/docs/projects/teleport">Teleport between places</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/TeleportService">TeleportService</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/TeleportOptions">TeleportOptions</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/DataModel">DataModel</a> · <a href="https://create.roblox.com/docs/projects/teleport-private-servers">Teleport to private servers</a></p></details><details id="M09"><summary>M09 · Admisión segura en destino</summary><h3>Identidad</h3><p>Configura controles de acceso de lugares según el diseño. En destino consulta Player:GetJoinData para contexto y valida el usuario real, lugar, origen permitido, ticket vigente y pertenencia desde estado de servidor. Un acceso directo sin compromiso queda fuera de la ronda.</p><aside><b>Caso propuesto · </b>Una persona que entra por una vía inesperada llega a una zona segura sin premio.</aside><h3>Datos</h3><p>SetTeleportData sirve para contexto no sensible. Un ID de operación puede ayudar a localizar un registro. No transfieras saldo, inventario, derechos ni autorización mediante esos datos. La fase de perfil se decide mediante actualización condicional sobre información de servidor.</p><aside><b>Caso propuesto · </b>Un valor ficticio de producción recibido en la carga no modifica el perfil.</aside><h3>Proceso</h3><p>En producción distingue la identidad estable del reservado de la instancia de proceso. Para una ronda que solo admite un proceso registra qué JobId la reclama y qué hacer si se reinicia. Una instancia sucesora necesita reconciliación y nueva generación.</p><aside><b>Caso propuesto · </b>Dos procesos con el mismo identificador reservado no escriben simultáneamente sobre el mismo perfil.</aside><h3>Entrada escalonada</h3><p>Primero valida ticket, después adquiere perfil y solo entonces habilita controles y recompensas. Un cliente con carga lenta puede figurar como llegado pero todavía no listo. No uses una señal exclusivamente visual para autorizar la simulación.</p><aside><b>Caso propuesto · </b>La aparición del avatar antes de cargar datos mantiene la producción inactiva.</aside><p><a href="https://create.roblox.com/docs/projects/teleport">Teleport between places</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/TeleportService">TeleportService</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/TeleportOptions">TeleportOptions</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/Player">Player</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/DataModel">DataModel</a> · <a href="https://create.roblox.com/docs/scripting/security/client-server-boundary">Securing the client-server boundary</a> · <a href="https://create.roblox.com/docs/projects/teleport-private-servers">Teleport to private servers</a> · <a href="https://devforum.roblox.com/t/getjoindata-now-includes-sourcegameid/394980">Roblox · SourceGameId</a></p></details><details id="M10"><summary>M10 · Llegadas parciales, reconexión y relleno</summary><h3>Quórum</h3><p>Define lista esperada, mínimo y hora límite. Para cooperación permite iniciar con suficientes miembros si el diseño ajusta dificultad. Para competición exige equilibrio o anula. Decide por separado qué pasa con los ausentes y sus recursos.</p><aside><b>Caso propuesto · </b>De cuatro personas llegan tres. La política declarada determina si hay partida reducida o retorno.</aside><h3>Reingreso</h3><p>Conserva plaza durante una ventana y registra generación de conexión. Un evento de salida de conexión vieja no debe desalojar al jugador reincorporado. Si expiró el derecho, muestra estado actual sin duplicar recompensas.</p><aside><b>Caso propuesto · </b>El segundo cliente conserva su plaza al llegar tarde el cierre del primero.</aside><h3>Relleno</h3><p>Define hasta qué fase existe incorporación justa. Antes de empezar permite reemplazo con versión y rol válidos. En partida avanzada considera progreso, desventaja y compensación. Libera reservas expiradas antes de contar capacidad libre.</p><aside><b>Caso propuesto · </b>La última plaza en gracia no se vende ni se asigna a un sustituto.</aside><h3>Experiencia</h3><p>Muestra etapa, miembros pendientes, salida posible, qué ocurre con la recompensa y cómo volver. Distingue cancelar búsqueda y abandonar una partida ya creada. Conserva opciones de accesibilidad y no obligues a esperar una animación de error.</p><aside><b>Caso propuesto · </b>Un usuario puede recuperar el foco tras fallar la incorporación y volver a su parcela.</aside><p><a href="https://create.roblox.com/docs/projects/teleport">Teleport between places</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/TeleportService">TeleportService</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/SocialService">SocialService</a> · <a href="https://create.roblox.com/docs/cloud-services/memory-stores/hash-map">Memory store hash map</a> · <a href="https://create.roblox.com/docs/projects/teleport-private-servers">Teleport to private servers</a> · <a href="https://create.roblox.com/docs/production/publishing/accessibility">Accessibility guidelines</a></p></details><details id="M11"><summary>M11 · Relevo de perfiles y progreso de fábrica</summary><h3>Corte</h3><p>Antes de despachar congela nuevas órdenes de esa persona, liquida la producción hasta un instante y guarda fase de tránsito junto al perfil. Mantén reserva temporal y estado durable como conceptos separados. No inicies viaje si el guardado quedó incierto.</p><aside><b>Caso propuesto · </b>Un timeout de almacenamiento obliga a conciliar el perfil antes de permitir otro escritor.</aside><h3>Generación</h3><p>Cada escritura compara propietario, generación y revisión vigentes dentro de UpdateAsync. Incrementa generación al cambiar autoridad. Un vencimiento temporal por sí solo no evita que un servidor antiguo termine una escritura tardía.</p><aside><b>Caso propuesto · </b>Un autosave del lobby iniciado antes del viaje queda inválido al cambiar de propietario.</aside><h3>Adquisición</h3><p>El destino reclama el perfil de la persona, comprueba operación y ventana y liquida desde el cursor anterior. Actualiza inventario, tiempo y recibo juntos en una misma clave. Si la respuesta se pierde, consulta ese recibo antes de repetir.</p><aside><b>Caso propuesto · </b>Una segunda reclamación del mismo proceso devuelve el perfil sin avanzar producción dos veces.</aside><h3>Recuperación</h3><p>Al vencer el tránsito admite una sola operación de recuperación con comparación de la fase vigente. Si el destino ya ganó, el origen no restaura su copia. Si el destino cae después de adquirir, hace falta una política independiente de recuperación de propietario activo.</p><aside><b>Caso propuesto · </b>Dos solicitudes de recuperación dejan una única generación válida.</aside><p><a href="https://create.roblox.com/docs/cloud-services/data-stores">Data stores</a> · <a href="https://create.roblox.com/docs/cloud-services/data-stores/best-practices">Best practices for data stores</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/GlobalDataStore">GlobalDataStore</a> · <a href="https://create.roblox.com/docs/scripting/security/client-server-boundary">Securing the client-server boundary</a> · <a href="https://create.roblox.com/docs/projects/teleport-private-servers">Teleport to private servers</a> · <a href="https://create.roblox.com/docs/cloud-services/data-stores/error-codes-and-limits">Data store error codes and limits</a> · <a href="https://create.roblox.com/docs/cloud-services/data-stores/player-data-purchasing">Roblox · Perfiles y bloqueo de sesión</a></p></details><details id="M12"><summary>M12 · Mensajería, fallos y cierre distribuido</summary><h3>Avisos</h3><p>Usa MessagingService para despertar a otro servidor y volver a consultar el estado de la partida. Trata la entrega como no garantizada. El mensaje contiene ID y revisión sin perfiles ni secretos. Combina avisos con reconciliación periódica acotada.</p><aside><b>Caso propuesto · </b>Perder el aviso de partida lista retrasa la decisión sin perder la reserva vigente.</aside><h3>Errores</h3><p>Distingue excepción inmediata de TeleportAsync, fallo posterior por TeleportInitFailed y ausencia de recibo. Correlaciona por intento, lugar y jugador. Una respuesta de inicio positiva no es llegada. La desaparición del jugador en origen tampoco demuestra ingreso.</p><aside><b>Caso propuesto · </b>Un fallo tardío de una persona conserva intactas las llegadas ya confirmadas.</aside><h3>Reintento</h3><p>Clasifica error permanente, transitorio o resultado incierto. Solo reintenta cuando siga vigente la intención y el destino sea compatible. Usa espera creciente, variación y plazo total limitado. Conserva capacidad para solicitudes nuevas.</p><aside><b>Caso propuesto · </b>Un destino inexistente no provoca un bucle infinito de reconexión.</aside><h3>Cierre</h3><p>Al iniciar drenaje deja de aceptar nuevas rondas, conserva registros de tránsito y permite salidas según la fase. Usa BindToClose como última oportunidad acotada y no como única garantía de guardado. No restaures perfiles congelados al abandonar el servidor.</p><aside><b>Caso propuesto · </b>Un cierre antes de recibir una respuesta conserva la decisión en el perfil durable.</aside><p><a href="https://create.roblox.com/docs/reference/engine/classes/TeleportService">TeleportService</a> · <a href="https://create.roblox.com/docs/cloud-services/cross-server-messaging">Cross-server messaging</a> · <a href="https://create.roblox.com/docs/cloud-services/data-stores/best-practices">Best practices for data stores</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/MessagingService">MessagingService</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/DataModel">DataModel</a> · <a href="https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/">Timeouts, retries, and backoff with jitter</a></p></details><details id="M13"><summary>M13 · Observabilidad, experimentos y actualización</summary><h3>Embudo</h3><p>Define elegible, en cola, reservado, despachado, llegado, listo y primer resultado. Cuenta intentos únicos por fase y distingue grupo de persona. Separa duración de cola, carga y recuperación. No uses IDs individuales como dimensiones agregadas.</p><aside><b>Caso propuesto · </b>Una llamada de transporte aceptada no eleva el contador de llegadas.</aside><h3>Distribución</h3><p>Observa mediana y cola alta por modo, tamaño de grupo, revisión y dispositivo cuando sea apropiado. Registra cancelaciones y casos sin resolver por separado. Medir solo a quienes llegaron oculta abandonos lentos.</p><aside><b>Caso propuesto · </b>Un menor tiempo entre quienes llegaron puede coexistir con más abandonos.</aside><h3>Cambios</h3><p>Prepara experimento de compatibilidad con resultado primario y límites de latencia, separación de grupo y abandono. No mezcles revisiones de reglas incompatibles en la misma ronda. Mantén una ruta de retorno y deja la ejecución pendiente.</p><aside><b>Caso propuesto · </b>Una versión con mejor ocupación pero más separaciones queda pendiente de revisión.</aside><h3>Incidente</h3><p>Conserva en registros restringidos secuencia de fases, hora de servidor y causa acotada. Evita datos privados en paneles. Convierte el fallo confirmado en condición de recuperación y caso de regresión pendiente.</p><aside><b>Caso propuesto · </b>Ante una caída de llegada se puede distinguir reserva vencida, fallo de traslado y perfil bloqueado.</aside><p><a href="https://create.roblox.com/docs/production/experiments">Experiments</a> · <a href="https://create.roblox.com/docs/production/analytics/custom-events">Custom events</a> · <a href="https://create.roblox.com/docs/performance-optimization/microprofiler">MicroProfiler</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/AnalyticsService">AnalyticsService</a> · <a href="https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/">Timeouts, retries, and backoff with jitter</a> · <a href="https://create.roblox.com/docs/production/analytics/funnel-events">Funnel events</a></p></details><details id="M14"><summary>M14 · Matriz de entornos y caso Dársena</summary><h3>Studio</h3><p>La documentación consultada permite pruebas de TeleportAsync en Test y Team Test entre lugares de una experiencia con limitaciones. En Test, JobId y PrivateServerId pueden estar vacíos. En Team Test los servidores son privados y ReservedServerId puede diferir del identificador de destino. No se ha abierto Studio.</p><aside><b>Caso propuesto · </b>Una prueba propuesta para producción no se declara equivalente a una sesión de Test.</aside><h3>Separación</h3><p>Distingue módulos puros con relojes ficticios, integración con servicios aislados y validación de infraestructura real. En Studio VIP no admite la misma ruta y los métodos obsoletos no tienen la misma cobertura. Nunca conectes datos vivos para suplir una limitación de entorno.</p><aside><b>Caso propuesto · </b>Una prueba local de quórum sigue pendiente de validar contra la red.</aside><h3>Ejemplo</h3><p>Dársena propone una expedición desde una fábrica. Selecciona grupos íntegros, vincula un destino por ticket, admite por ventana y mantiene un cursor de producción por perfil. El ejemplo de código se limita a reglas deterministas y adaptadores explícitos. No inicia una partida.</p><aside><b>Caso propuesto · </b>Un grupo incompleto no determina por sí solo que haya que deshacer el progreso individual.</aside><h3>Relevo</h3><p>Documenta configuración, modalidades, IDs lógicos, autoridad, operación incierta y siguiente acción autorizada. Registra supuestos sobre versiones del motor. Prefiere una ruta de recuperación conocida a repetir un despacho sin estado.</p><aside><b>Caso propuesto · </b>Otro cliente retoma el expediente sin reutilizar una conexión anterior ni pulsar Play.</aside><p><a href="https://create.roblox.com/docs/projects/teleport">Teleport between places</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/TeleportService">TeleportService</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/TeleportOptions">TeleportOptions</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/DataModel">DataModel</a> · <a href="https://create.roblox.com/docs/projects/teleport-private-servers">Teleport to private servers</a></p></details></section><section class="chapters" id="factory"><h2>42 · Advanced Simulation, Idle, Tycoon &amp; Incremental Engineering</h2><details id="F01"><summary>F01 · Diseño de la fantasía industrial y del ciclo de juego</summary><h3>Familias</h3><p>El idle premia decisiones espaciadas y lectura del progreso. El incremental añade capas que cambian escala o reglas. En un tycoon importa además dónde se sitúan las cosas y cómo se observa el negocio. Define cuál manda cuando entrar, recoger, invertir y expandir compiten por atención.</p><aside><b>Caso propuesto · </b>Un proyecto centrado en logística ofrece decisiones de ruta antes de desbloquear la tienda.</aside><h3>Referentes</h3><p>En Industrialist y Factory Simulator estudia la transformación entre insumo y producto. En Restaurant Tycoon 2 y Retail Tycoon analiza cómo se hace visible el servicio. En Grow a Garden observa cambios de estado que podrían comunicar regreso. Son preguntas editoriales, sin inferir sus algoritmos ni economía privada.</p><aside><b>Caso propuesto · </b>La ficha separa lo visible en el material público de una propuesta de implementación propia.</aside><h3>Inicio</h3><p>Primero enseña una relación causal completa. En Dársena dos unidades de mineral y una de energía forman una placa en cinco segundos. Muestra consumo, máquina en marcha, almacén y elección entre vender o ampliar. Los valores son didácticos.</p><aside><b>Caso propuesto · </b>La primera parada de la prensa deja una causa identificable y una acción posible.</aside><h3>Profundidad</h3><p>Cambia el tipo de decisión al avanzar. Al principio importa mantener una máquina. Después importa coordinar proveedores. Más tarde se decide entre contratos, especialización y rediseño. Aumentar ceros conserva la misma decisión si nada cambia alrededor.</p><aside><b>Caso propuesto · </b>Al eliminar el multiplicador de una mejora tardía permanece una nueva posibilidad de planificación.</aside><p><a href="https://create.roblox.com/docs/production/game-design/balance-virtual-economies">Balance virtual economies</a> · <a href="https://create.roblox.com/docs/production/analytics/retention">Retention</a> · <a href="https://create.roblox.com/docs/production/analytics/engagement">Engagement</a> · <a href="https://www.roblox.com/games/9192423027/Industrialist">Industrialist</a> · <a href="https://www.roblox.com/games/6769764667/Factory-Simulator">Factory Simulator</a> · <a href="https://www.roblox.com/games/3398014311/Restaurant-Tycoon-2">Restaurant Tycoon 2</a> · <a href="https://www.roblox.com/games/284076212/Retail-Tycoon">Retail Tycoon</a> · <a href="https://www.roblox.com/games/126884695634066/Grow-a-Garden">Grow a Garden</a></p></details><details id="F02"><summary>F02 · Modelo de recursos, unidades e invariantes</summary><h3>Catálogo</h3><p>Cada recurso necesita ID estable, unidad mínima, capacidad, reglas de conversión, titular y versión. Guarda cantidades separadas de icono, traducción y precio. Un depósito de agua puede usar mililitros enteros aunque la interfaz presente litros.</p><aside><b>Caso propuesto · </b>Cambiar la abreviatura de litros no altera cantidades guardadas.</aside><h3>Contabilidad</h3><p>Para cada recurso conserva inventario final igual a inicial más entradas y producción menos consumo, salidas y pérdidas declaradas. Incluye en tránsito y trabajo en curso si el modelo los descuenta al comenzar. Separa movimientos internos de emisión real.</p><aside><b>Caso propuesto · </b>Transferir material entre dos silos no aumenta la producción total publicada.</aside><h3>Reservas</h3><p>Define disponible como existencia menos reservas. Si los insumos se descuentan al iniciar, guarda el lote activo y su regla de cancelación. Si se consumen al completar, bloquea entradas necesarias o admite interrupción explícita. Elige una sola semántica.</p><aside><b>Caso propuesto · </b>Vender la última pieza mientras una receta la reserva no permite una segunda venta.</aside><h3>Invariantes</h3><p>Rechaza negativos, fracciones incompatibles, infinitos, NaN y tamaños fuera de contrato antes de calcular. Una capacidad reducida exige excedente recuperable o migración. Nunca recortes automáticamente inventario adquirido al disminuir un límite.</p><aside><b>Caso propuesto · </b>Una mejora retirada deja material sobrante visible y una ruta para vaciarlo.</aside><p><a href="https://create.roblox.com/docs/cloud-services/data-stores">Data stores</a> · <a href="https://create.roblox.com/docs/production/game-design/balance-virtual-economies">Balance virtual economies</a> · <a href="https://create.roblox.com/docs/production/analytics/economy-events">Economy events</a> · <a href="https://luau.org/library/">Standard Library</a> · <a href="https://luau.org/compatibility/">Compatibility with Lua</a></p></details><details id="F03"><summary>F03 · Recetas, máquinas y colas de producción</summary><h3>Receta</h3><p>Declara lote de entrada, duración, herramientas, energía, salidas conjuntas, residuos y condición de desbloqueo. Conserva ID de versión en trabajos iniciados. Si hay una salida secundaria obligatoria, reserva espacio para ella antes de completar.</p><aside><b>Caso propuesto · </b>La falta de capacidad para residuos bloquea el lote completo sin perder insumos.</aside><h3>Estados</h3><p>Distingue apagada, sin insumo, sin energía, trabajando, salida llena, mantenimiento y pausa manual. Elige una causa prioritaria para presentar y conserva el resto para diagnóstico. Define si el progreso parcial se congela, descarta o devuelve.</p><aside><b>Caso propuesto · </b>Al liberar el almacén se reanuda solo si todavía existen insumos y energía.</aside><h3>Planificación</h3><p>Una máquina puede consumir FIFO, prioridad de contrato o reparto ponderado. Registra antigüedad y evita que las tareas pequeñas desplacen indefinidamente a las largas. Reordenar una tarea comprometida requiere explicar coste y devolución.</p><aside><b>Caso propuesto · </b>Una orden cara no queda bloqueada para siempre por pedidos baratos continuos.</aside><h3>Mejoras</h3><p>Distingue acelerar intervalo, aumentar lote y añadir ranura. Conservar fracción de progreso al cambiar duración exige convertir el avance según la razón entre tiempos. Alternativamente, aplica mejoras al siguiente lote y comunica cuándo entran.</p><aside><b>Caso propuesto · </b>Reducir a la mitad la duración durante un ciclo no cobra dos veces el mismo insumo.</aside><p><a href="https://simpy.readthedocs.io/en/latest/topical_guides/time_and_scheduling.html">Time and Scheduling</a> · <a href="https://simpy.readthedocs.io/en/latest/topical_guides/resources.html">Shared Resources</a> · <a href="https://www.roblox.com/games/9192423027/Industrialist">Industrialist</a> · <a href="https://www.roblox.com/games/6769764667/Factory-Simulator">Factory Simulator</a> · <a href="https://simpy.readthedocs.io/en/latest/topical_guides/events.html">Events</a></p></details><details id="F04"><summary>F04 · Grafo industrial, rutas y ciclos</summary><h3>Topología</h3><p>Representa máquinas y depósitos como nodos y enlaces como aristas con sentido, capacidad y latencia. Mantén el plano lógico separado de Parts y animación. Una conexión nueva debe respetar puertos, tipo de material y autoridad de la parcela.</p><aside><b>Caso propuesto · </b>Una tubería de agua no acepta cobre porque dos modelos estén cerca.</aside><h3>Orden</h3><p>En una red acíclica calcula dependencias por orden topológico. Para intervalos simultáneos usa estado inicial, propuestas, arbitraje y confirmación. Recorrer nodos en orden arbitrario podría permitir que un producto atraviese toda la planta en un instante.</p><aside><b>Caso propuesto · </b>Cambiar el orden de inserción de los nodos conserva el resultado definido.</aside><h3>Recirculación</h3><p>Agrupa componentes fuertemente conexos. Exige en ciclos una demora positiva, inventario de arranque o regla explícita para resolver cada paso. Un ciclo que retorna más recursos instantáneamente rompe la economía. Un ciclo legítimo puede requerir una bomba de inicio.</p><aside><b>Caso propuesto · </b>Una cadena que usa energía para producir energía necesita reserva inicial o arranque alternativo.</aside><h3>Edición</h3><p>Al mover una máquina pausa admisión de nuevos lotes, registra cargas en tránsito y recalcula solo la zona afectada. Conserva identidad de depósitos y decide dónde vuelve lo que ya circulaba. Versiona rutas para descartar llegadas antiguas.</p><aside><b>Caso propuesto · </b>Eliminar una cinta ocupada devuelve sus unidades al depósito indicado una sola vez.</aside><p><a href="https://simpy.readthedocs.io/en/latest/topical_guides/time_and_scheduling.html">Time and Scheduling</a> · <a href="https://simpy.readthedocs.io/en/latest/topical_guides/resources.html">Shared Resources</a> · <a href="https://www.redblobgames.com/pathfinding/a-star/introduction.html">Introduction to the A* Algorithm</a> · <a href="https://www.roblox.com/games/9192423027/Industrialist">Industrialist</a> · <a href="https://www.redblobgames.com/grids/parts/">Grid parts and relationships</a></p></details><details id="F05"><summary>F05 · Capacidad, congestión y reparto justo</summary><h3>Rendimiento</h3><p>Convierte etapas a una misma unidad final. Una cantera de 12 minerales por minuto, prensa de ocho placas por minuto que requiere dos minerales y despacho de cinco placas por minuto sostienen como máximo cinco placas por minuto en régimen estable sin pérdidas. El cuello es despacho.</p><aside><b>Caso propuesto · </b>Duplicar la cantera deja igual el límite de venta si las otras etapas no cambian.</aside><h3>Amortiguación</h3><p>Para un depósito de capacidad 40 con 10 almacenadas y exceso constante de tres por minuto, quedan diez minutos hasta saturación. Una reserva absorbe ráfagas, pero no corrige exceso sostenido. Considera también el espacio que ocupan productos en tránsito.</p><aside><b>Caso propuesto · </b>Al alcanzar capacidad la etapa previa deja de producir o deriva excedente según una política visible.</aside><h3>Espera</h3><p>En régimen estable y con fronteras consistentes, inventario medio en proceso equivale a tasa de salida por tiempo medio dentro del sistema. Un restaurante con seis pedidos por minuto y dos minutos de permanencia media mantiene doce pedidos en curso. No extrapoles a una apertura con cola creciente.</p><aside><b>Caso propuesto · </b>Un pico de entrada obliga a mirar distribución de espera y no solo el promedio.</aside><h3>Arbitraje</h3><p>Una fuente compartida distribuye lotes con turnos o cuotas ponderadas y conserva el cursor entre pasos. Los sobrantes se asignan por una regla explícita. Evita que una rama gane siempre por aparecer antes en la tabla.</p><aside><b>Caso propuesto · </b>Con una unidad por turno y dos consumidores equivalentes, ambos reciben servicio a lo largo del tiempo.</aside><p><a href="https://create.roblox.com/docs/production/game-design/balance-virtual-economies">Balance virtual economies</a> · <a href="https://simpy.readthedocs.io/en/latest/topical_guides/time_and_scheduling.html">Time and Scheduling</a> · <a href="https://simpy.readthedocs.io/en/latest/topical_guides/resources.html">Shared Resources</a> · <a href="https://www.roblox.com/games/3398014311/Restaurant-Tycoon-2">Restaurant Tycoon 2</a> · <a href="https://www.roblox.com/games/284076212/Retail-Tycoon">Retail Tycoon</a> · <a href="https://betterworld.mit.edu/littles-law/">MIT · Little’s Law</a></p></details><details id="F06"><summary>F06 · Relojes y estrategias de simulación</summary><h3>Paso fijo</h3><p>Acumula delta real y consume pasos de duración constante. Define presupuesto de pasos por frame, límite de deuda y método para recomponer tiempo económico. La animación puede interpolarse. El saldo no depende del número de frames.</p><aside><b>Caso propuesto · </b>Una caída de FPS cambia la suavidad y no la tasa contractual de producción.</aside><h3>Eventos discretos</h3><p>Programa próximo fin de lote, llegada, vencimiento y cambio de turno en una cola por tiempo, prioridad e ID secuencial. Procesa marcas de igual tiempo de forma determinista. Una revisión por entidad invalida eventos de máquinas retiradas.</p><aside><b>Caso propuesto · </b>Dos lotes que terminan al mismo tiempo disputan el último hueco con una regla repetible.</aside><h3>Cálculo cerrado</h3><p>Para condiciones constantes divide tiempo útil más progreso previo entre duración. El mínimo entre ciclos posibles, lotes pagables y capacidad determina producción. Conserva residuo solo si el siguiente ciclo podía continuar. No acumules tiempo bloqueado como deuda secreta.</p><aside><b>Caso propuesto · </b>Una prensa llena durante una hora no dispara una hora extra de producción al vaciarse.</aside><h3>Combinación</h3><p>Usa cálculo cerrado en tramos estables y eventos para cambios de tasa, capacidad o demanda. Divide en la siguiente discontinuidad. Si agotas presupuesto, conserva cursor y continúa después sin abrir el cobro dos veces.</p><aside><b>Caso propuesto · </b>Un potenciador que termina a mitad del intervalo solo multiplica el tramo donde estaba vigente.</aside><p><a href="https://create.roblox.com/docs/reference/engine/classes/RunService">RunService</a> · <a href="https://simpy.readthedocs.io/en/latest/topical_guides/time_and_scheduling.html">Time and Scheduling</a> · <a href="https://luau.org/library/">Standard Library</a> · <a href="https://gafferongames.com/post/fix_your_timestep/">Fix Your Timestep!</a> · <a href="https://simpy.readthedocs.io/en/latest/topical_guides/events.html">Events</a> · <a href="https://docs.python.org/3/library/heapq.html">heapq</a></p></details><details id="F07"><summary>F07 · Transportadores, logística y representación visual</summary><h3>Cintas</h3><p>Modela una cinta por longitud, velocidad, distancia mínima y cola de paquetes. Para velocidad cuatro studs por segundo y separación dos, el límite teórico es dos piezas por segundo. Una fusión necesita arbitraje incluso cuando ambas entradas parecen vacías.</p><aside><b>Caso propuesto · </b>Una salida de dos por segundo no admite cuatro por sumar dos entradas.</aside><h3>Transporte agregado</h3><p>Guarda cantidad, origen, destino y hora prevista por remesa. Visualiza unas pocas piezas representativas cerca del jugador. Si una pieza visual sale por streaming, el registro lógico conserva la llegada. No uses Touched como libro contable.</p><aside><b>Caso propuesto · </b>El retorno del cliente a la zona reconstruye la trayectoria sin duplicar mercancía.</aside><h3>Cruces</h3><p>Reserva salida antes de liberar origen en un intercambio entre nodos. Define qué ocurre si el destino cambia durante el viaje. Evita esperas circulares con orden de reserva, espacio de retorno o tiempo límite de recuperación.</p><aside><b>Caso propuesto · </b>Dos camiones que piden el mismo muelle no reciben confirmación simultánea.</aside><h3>Diagnóstico</h3><p>Ofrece una vista de flujo con dirección, tasa efectiva, capacidad y causa de bloqueo. Añade iconos además de colores. Para rutas automáticas distingue coste de longitud y congestión. Cambiar de camino tiene coste y requiere estabilidad.</p><aside><b>Caso propuesto · </b>Una bifurcación no cambia de ruta en cada actualización por una diferencia mínima.</aside><p><a href="https://create.roblox.com/docs/performance-optimization/design">Design for performance</a> · <a href="https://create.roblox.com/docs/workspace/streaming">Instance streaming</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/CollectionService">CollectionService</a> · <a href="https://www.redblobgames.com/pathfinding/a-star/introduction.html">Introduction to the A* Algorithm</a> · <a href="https://www.roblox.com/games/9192423027/Industrialist">Industrialist</a> · <a href="https://www.redblobgames.com/grids/parts/">Grid parts and relationships</a></p></details><details id="F08"><summary>F08 · Energía, mantenimiento y trabajo humano</summary><h3>Potencia</h3><p>Distingue potencia instantánea y energía acumulada. Una máquina de seis unidades por segundo durante diez segundos consume sesenta. Una batería determina duración y un límite de descarga determina cuántas máquinas pueden arrancar juntas.</p><aside><b>Caso propuesto · </b>Una batería llena con baja descarga no alimenta simultáneamente todos los hornos.</aside><h3>Prioridad</h3><p>Define qué cargas se reducen primero. Separa servicios de seguridad, movimiento, fabricación y decoración. Al recuperar potencia usa umbrales distintos para conexión y desconexión o un retardo de estabilidad.</p><aside><b>Caso propuesto · </b>Una red que oscila cerca del máximo evita encendidos y apagados continuos.</aside><h3>Mantenimiento</h3><p>Explica desgaste, coste, beneficio y próximo umbral. Otorga decisiones de planificación mediante ventanas de mantenimiento o líneas redundantes. Evita que una ausencia destruya silenciosamente recursos valiosos.</p><aside><b>Caso propuesto · </b>Al volver tras una avería, la máquina muestra qué ocurrió y cómo reanudar.</aside><h3>Personal</h3><p>En una simulación de servicio distingue disponibilidad del trabajador, reserva de tarea, trayecto y ejecución. Si desaparece el NPC, expira o devuelve la orden. Agrega trabajo lejano cuando el contrato lo permita y conserva la misma capacidad lógica.</p><aside><b>Caso propuesto · </b>Dos cocineros no reclaman el mismo pedido por perderse una animación.</aside><p><a href="https://create.roblox.com/docs/production/game-design/balance-virtual-economies">Balance virtual economies</a> · <a href="https://simpy.readthedocs.io/en/latest/topical_guides/resources.html">Shared Resources</a> · <a href="https://www.roblox.com/games/9192423027/Industrialist">Industrialist</a> · <a href="https://www.roblox.com/games/3398014311/Restaurant-Tycoon-2">Restaurant Tycoon 2</a> · <a href="https://www.roblox.com/games/284076212/Retail-Tycoon">Retail Tycoon</a></p></details><details id="F09"><summary>F09 · Producción ausente y retorno entre servidores</summary><h3>Reloj</h3><p>Mantén un instante de servidor en segundos enteros y un cursor de liquidación por perfil. Un reloj de sesión local no sirve al cambiar de proceso. Rechaza retrocesos y separa hora de presentación de cálculo. Nunca aceptes segundos declarados por el cliente.</p><aside><b>Caso propuesto · </b>Una fecha anterior al cursor no proporciona recursos ni mueve el cursor hacia atrás.</aside><h3>Ventana</h3><p>Decide si el límite aplica a una ausencia, a un día o a cada período sin liquidar. En Dársena el tope ilustrativo de ocho horas aplica a tránsito o ausencia, una vez al reclamar. El cursor avanza hasta el regreso real aunque solo se remunere una parte. La sesión activa tiene política separada.</p><aside><b>Caso propuesto · </b>Tras doce horas y un tope de ocho, una segunda consulta inmediata no libera las cuatro horas excluidas.</aside><h3>Proceso</h3><p>Liquida desde el instante anterior bajo las reglas históricas. Divide por vencimientos y cambios documentados. Conserva el recibo con inventario y cursor en una actualización del mismo perfil. Si falta la versión de receta, aplaza la mutación antes que aplicar el balance actual a todo.</p><aside><b>Caso propuesto · </b>Un evento de doble rendimiento terminado durante la ausencia no multiplica horas posteriores.</aside><h3>Resumen</h3><p>Muestra duración reconocida, tiempo excluido, producción real, estado de depósitos y siguiente acción. Diferencia producción ya ingresada de una recompensa por reclamar. En el primer caso cerrar la ventana no altera el saldo.</p><aside><b>Caso propuesto · </b>Una persona que cierra la interfaz y reconecta no cobra otra vez las mismas placas.</aside><p><a href="https://create.roblox.com/docs/cloud-services/data-stores">Data stores</a> · <a href="https://create.roblox.com/docs/cloud-services/data-stores/best-practices">Best practices for data stores</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/GlobalDataStore">GlobalDataStore</a> · <a href="https://create.roblox.com/docs/production/analytics/retention">Retention</a> · <a href="https://luau.org/library/">Standard Library</a> · <a href="https://create.roblox.com/docs/cloud-services/data-stores/error-codes-and-limits">Data store error codes and limits</a></p></details><details id="F10"><summary>F10 · Curvas, compra por lotes y coste marginal</summary><h3>Precio</h3><p>Sea b el coste inicial, r el factor positivo y k el número adquirido. Si cada unidad exacta cuesta b por r elevado a k, para n unidades el total ideal es b por r elevado a k por (r elevado a n menos uno) dividido por (r menos uno). Para r igual a uno usa b por n.</p><aside><b>Caso propuesto · </b>Con b igual a diez y r igual a dos, las tres primeras unidades cuestan diez, veinte y cuarenta.</aside><h3>Redondeo</h3><p>Si redondeas cada compra al entero superior, sumar después de redondear difiere de redondear una serie completa. Define una ley única para una, diez y máximo. Una tabla de costes acumulados permite obtener el coste exacto por diferencia cuando el nivel está acotado.</p><aside><b>Caso propuesto · </b>Con presupuesto justo, comprar tres de una vez cuesta igual que tres compras individuales bajo la misma versión.</aside><h3>Máximo</h3><p>Para precios monótonos positivos encuentra una cota superior y busca el mayor n asequible con búsqueda binaria sobre un coste exacto. Cerca de r igual a uno evita confiar en cancelaciones numéricas. Verifica el límite de nivel y que n más uno exceda el saldo salvo tope.</p><aside><b>Caso propuesto · </b>Si el saldo es exactamente el siguiente precio unitario se permite una compra.</aside><h3>Retorno</h3><p>El plazo simple de recuperación es coste dividido por ganancia neta adicional por segundo si es positiva. Calcula la mejora sobre la cadena completa. Si la salida ya está saturada, el retorno financiero inmediato de acelerar la entrada puede ser nulo.</p><aside><b>Caso propuesto · </b>La tienda informa del cuello de botella antes de ofrecer una mejora sin rendimiento actual.</aside><p><a href="https://create.roblox.com/docs/production/game-design/balance-virtual-economies">Balance virtual economies</a> · <a href="https://www.kongregate.com/en/pages/the-math-of-idle-games-part-i">The Math of Idle Games, Part I</a> · <a href="https://www.kongregate.com/en/pages/the-math-of-idle-games-part-ii">The Math of Idle Games, Part II</a> · <a href="https://docs.python.org/3/library/decimal.html">decimal</a></p></details><details id="F11"><summary>F11 · Incrementales, multiplicadores y prestigio</summary><h3>Capas</h3><p>Distingue generadores que producen moneda de los que crean otros generadores. Con una tasa superior constante a y un productor inicial p, el modelo continuo ideal añade p por t más a por t al cuadrado dividido entre dos. Los pasos discretos pueden diferir según el orden de actualización.</p><aside><b>Caso propuesto · </b>Una capa nueva puede acelerar el crecimiento aunque el precio de la primera máquina no cambie.</aside><h3>Composición</h3><p>Define orden de suma de bonificaciones, multiplicadores de familias, mínimos y redondeo final. Dos bonos aditivos de 50 % sobre base cien dan doscientos. Dos factores independientes de 1,5 dan doscientos veinticinco. Muestra qué regla usa cada mejora.</p><aside><b>Caso propuesto · </b>La vista previa y el servidor llegan al mismo valor con la misma composición.</aside><h3>Prestigio</h3><p>Para una divisa de hitos acumulada, calcula derecho total como parte entera de la raíz cuadrada de ingreso histórico válido dividido por umbral dentro de la raíz. Concede la diferencia positiva frente al total ya acreditado. Gastar divisa no reduce ese registro histórico.</p><aside><b>Caso propuesto · </b>Reiniciar dos veces sin cambiar el ingreso válido no concede otro premio.</aside><h3>Reinicio</h3><p>Publica una tabla de lo que se pierde, persiste y se convierte. Confirma alcance, liquida trabajos en curso, registra recibo y deja una ruta de reconstrucción más interesante. Separa productos adquiridos y derechos permanentes de materiales reiniciables.</p><aside><b>Caso propuesto · </b>Un fallo después del reinicio recupera el estado de la operación y evita volver a borrar inventario.</aside><p><a href="https://create.roblox.com/docs/production/game-design/balance-virtual-economies">Balance virtual economies</a> · <a href="https://create.roblox.com/docs/production/analytics/retention">Retention</a> · <a href="https://www.kongregate.com/en/pages/the-math-of-idle-games-part-i">The Math of Idle Games, Part I</a> · <a href="https://www.kongregate.com/en/pages/the-math-of-idle-games-part-ii">The Math of Idle Games, Part II</a> · <a href="https://www.kongregate.com/en/pages/the-math-of-idle-games-part-iii">The Math of Idle Games, Part III</a></p></details><details id="F12"><summary>F12 · Números grandes, precisión y serialización</summary><h3>Dominio</h3><p>Luau usa números de doble precisión. Para enteros consecutivos adopta un límite seguro de 2 elevado a 53 menos uno y márgenes menores cuando haya productos intermedios. Un saldo aparentemente pequeño puede desbordar tu dominio al multiplicarlo por tiempo y bonificaciones.</p><aside><b>Caso propuesto · </b>Una operación cuyo resultado final cabe pero cuyo intermedio pierde precisión exige otra representación.</aside><h3>Representación</h3><p>Para valores exactos muy grandes utiliza bloques enteros en una base pequeña con acarreo y comparación por longitud. Para magnitudes aproximadas considera mantisa y exponente normalizados, indicando pérdida de precisión. No uses logaritmos como único libro de transacciones exactas.</p><aside><b>Caso propuesto · </b>Dos importes que muestran 1,2 M pueden conservar saldos internos distintos.</aside><h3>Formato</h3><p>Serializa valores extendidos mediante un esquema versionado con signo, base y bloques o cadenas decimales normalizadas. Rechaza entradas ambiguas, exceso de dígitos, fracciones no previstas y valores no finitos. Separa migración del formateador de presentación.</p><aside><b>Caso propuesto · </b>Cambiar la escala abreviada de miles a notación científica no modifica el saldo.</aside><h3>Interfaz</h3><p>Redondea con criterio explícito. Una etiqueta abreviada no autoriza compras. Ante una diferencia pequeña muestra cantidad exacta y faltante. Localiza separadores y ofrece vista extendida para números grandes.</p><aside><b>Caso propuesto · </b>La interfaz no invita a comprar a quien solo parece tener saldo suficiente por redondeo.</aside><p><a href="https://create.roblox.com/docs/cloud-services/data-stores">Data stores</a> · <a href="https://luau.org/library/">Standard Library</a> · <a href="https://www.kongregate.com/en/pages/the-math-of-idle-games-part-i">The Math of Idle Games, Part I</a> · <a href="https://luau.org/compatibility/">Compatibility with Lua</a> · <a href="https://docs.python.org/3/library/decimal.html">decimal</a> · <a href="https://luau.org/syntax/">Luau · Tipos numéricos</a></p></details><details id="F13"><summary>F13 · Persistencia, migración y transacciones de fábrica</summary><h3>Perfil</h3><p>Agrupa inventario, receta, cursor, trabajo parcial, versión, generación y último recibo de relevo en una clave cuando sea viable. No abras un segundo perfil si el proyecto ya tiene un escritor. Usa el mismo contrato de guardado de la experiencia.</p><aside><b>Caso propuesto · </b>Un módulo de fábrica integrado no sobreescribe preferencias, inventario ajeno o metadatos de perfil.</aside><h3>Mutación</h3><p>Dentro de UpdateAsync verifica la revisión sobre el estado recibido. La función de transformación puede repetirse. Evita aleatoriedad nueva, servicios, notificaciones y operaciones que cedan ejecución. Envía efectos posteriores con identificador idempotente.</p><aside><b>Caso propuesto · </b>Reevaluar la transformación no emite dos premios ni dos eventos externos.</aside><h3>Migración</h3><p>Distingue versión de estructura y versión de balance. Primero liquida según la antigua receta, después convierte progreso y capacidades y registra nueva revisión. Conserva una ruta de recuperación para versiones no reconocidas y demasiados recursos.</p><aside><b>Caso propuesto · </b>Una prensa que cambia de cinco a diez segundos conserva su progreso según la política indicada.</aside><h3>Errores</h3><p>Ante lectura incierta no crees valores por defecto encima de un perfil existente. Clasifica límites de petición, fallo temporal e incompatibilidad. Aplica espera y presupuesto. Si no hay confirmación conserva la acción pendiente, con lectura de reconciliación antes de repetir.</p><aside><b>Caso propuesto · </b>Un fallo de red al cobrar no abre una segunda operación de pago independiente.</aside><p><a href="https://create.roblox.com/docs/cloud-services/data-stores">Data stores</a> · <a href="https://create.roblox.com/docs/cloud-services/data-stores/best-practices">Best practices for data stores</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/GlobalDataStore">GlobalDataStore</a> · <a href="https://create.roblox.com/docs/scripting/security/client-server-boundary">Securing the client-server boundary</a> · <a href="https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/">Timeouts, retries, and backoff with jitter</a> · <a href="https://create.roblox.com/docs/cloud-services/data-stores/error-codes-and-limits">Data store error codes and limits</a> · <a href="https://create.roblox.com/docs/cloud-services/data-stores/player-data-purchasing">Roblox · Perfiles y bloqueo de sesión</a></p></details><details id="F14"><summary>F14 · Escala, replicación y rendimiento</summary><h3>Carga</h3><p>Presupuesta nodos, órdenes por segundo, paquetes visibles, frecuencia de red, tamaño de guardado y memoria por parcela. Multiplica por parcelas concurrentes. Registra picos de reingreso y vaciado simultáneo. Evita un Heartbeat y un script por cada objeto producido.</p><aside><b>Caso propuesto · </b>Duplicar las piezas decorativas no duplica el número de escritores de saldo.</aside><h3>Actualización</h3><p>Agrupa máquinas homogéneas por receta y próxima transición. Usa una agenda de vencimientos o lotes de trabajo con presupuesto temporal. Retira tareas de entidades eliminadas. Separa cálculo puro del acceso a instancias y respeta las reglas de Parallel Luau.</p><aside><b>Caso propuesto · </b>Una parcela descargada no conserva conexiones por objeto ni repite sus callbacks.</aside><h3>Replicación</h3><p>Envía instantánea inicial y cambios por revisión. El cliente interpola posiciones y progreso, pero el resultado económico pertenece al servidor. Si falta una revisión, solicita estado completo de la parte afectada. Evita replicar cada moneda física.</p><aside><b>Caso propuesto · </b>Una pérdida de conexión durante un ciclo se recupera mediante el cursor y los totales autoritativos.</aside><h3>Perfilado futuro</h3><p>Define secciones de cálculo, rutas, serialización y presentación en MicroProfiler. Incluye población habitual, saturación, máquinas detenidas y llegada simultánea. Registra hardware y condiciones reales solo cuando se autorice observar. Ningún presupuesto ilustrativo equivale a rendimiento medido.</p><aside><b>Caso propuesto · </b>Si el problema se concentra en partículas, reducir producción lógica sería una intervención mal dirigida.</aside><p><a href="https://create.roblox.com/docs/performance-optimization/design">Design for performance</a> · <a href="https://create.roblox.com/docs/performance-optimization/microprofiler">MicroProfiler</a> · <a href="https://create.roblox.com/docs/workspace/streaming">Instance streaming</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/RunService">RunService</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/CollectionService">CollectionService</a> · <a href="https://luau.org/performance/">How we make Luau fast</a> · <a href="https://create.roblox.com/docs/scripting/multithreading">Parallel Luau</a></p></details><details id="F15"><summary>F15 · Diseño comercial y telemetría industrial</summary><h3>Panel</h3><p>Separa tasa teórica, efectiva, inventario y bloqueo. Presenta una causa y una solución próximas. Enseña por qué una ampliación cambiaría el resultado. Mantén iconos y texto junto a color, y reduce movimiento sin perder lectura.</p><aside><b>Caso propuesto · </b>Una máquina parada sigue siendo diagnosticable con animaciones desactivadas.</aside><h3>Economía</h3><p>Usa eventos de economía en entradas y salidas relevantes de divisa. Distingue venta de placas, compra de máquina y movimiento entre depósitos. Agrega indicadores operativos de baja cardinalidad sin crear eventos por partícula o tick. Reconcílialos con el modelo de datos.</p><aside><b>Caso propuesto · </b>Mover mineral a un almacén secundario no aparece como nueva fuente de moneda.</aside><h3>Ritmo</h3><p>Mide tiempo hasta primera venta, primera automatización, primera saturación y tiempo recuperando el bloqueo. Segmenta por versión de balance y duración de ausencia. Las medias de quienes avanzaron pueden esconder a quienes abandonaron antes.</p><aside><b>Caso propuesto · </b>Una producción media mayor con más abandonos en la primera parada activa revisión del tutorial.</aside><h3>Monetización</h3><p>Evalúa cosméticos de máquinas, animaciones de despacho y opciones de presentación. Si se venden multiplicadores documenta orden de aplicación, límites y efecto sobre recursos compartidos. Mantén una solución jugable gratuita al bloqueo básico.</p><aside><b>Caso propuesto · </b>La primera saturación puede solucionarse sin una compra y la tienda no promete rendimiento imposible.</aside><p><a href="https://create.roblox.com/docs/production/game-design/balance-virtual-economies">Balance virtual economies</a> · <a href="https://create.roblox.com/docs/production/analytics/economy-events">Economy events</a> · <a href="https://create.roblox.com/docs/production/analytics/retention">Retention</a> · <a href="https://create.roblox.com/docs/production/analytics/engagement">Engagement</a> · <a href="https://create.roblox.com/docs/production/analytics/custom-events">Custom events</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/AnalyticsService">AnalyticsService</a> · <a href="https://create.roblox.com/docs/production/publishing/accessibility">Accessibility guidelines</a> · <a href="https://create.roblox.com/docs/production/analytics/funnel-events">Funnel events</a></p></details><details id="F16"><summary>F16 · Caso Dársena, límites y criterios futuros</summary><h3>Cálculo ilustrativo</h3><p>Una prensa con 20 minerales, diez cargas de energía y espacio para seis placas parte sin progreso parcial. En 40 segundos caben ocho ciclos temporales. La capacidad limita a seis. Quedan ocho minerales y cuatro cargas, sin progreso acumulado por los diez segundos bloqueados.</p><aside><b>Caso propuesto · </b>Tras vaciar la salida se necesita un nuevo ciclo completo para otra placa.</aside><h3>Corte en viaje</h3><p>Si sale al segundo tres y llega al segundo doce, guarda tres de cinco segundos de progreso y procesa nueve adicionales en destino. Sin restricciones vinculantes se producen dos placas y sobran dos segundos. El recibo evita contabilizar el mismo tramo dos veces.</p><aside><b>Caso propuesto · </b>Una repetición de llegada devuelve el resultado vigente mientras el recibo y el propietario coincidan.</aside><h3>Límites</h3><p>El código de la prensa ilustra una receta, un inventario y un reloj de servidor. La red de transporte, multijugador competitivo, apagados de larga duración y números arbitrarios se diseñan en capítulos propios. No atribuyas todas esas funciones al módulo pequeño.</p><aside><b>Caso propuesto · </b>El equipo distingue lo que exige integración adicional y conserva los límites en la ficha.</aside><h3>Propiedades</h3><p>Prepara casos de conservación de mineral, energía, capacidad y cursor monótono. Dividir un intervalo estable debe conservar el resultado si no se reinicia un límite de ausencia ni se intercalan acciones. Incluye duración extrema y cambio de versión.</p><aside><b>Caso propuesto · </b>Una partición temporal que concede más producción bajo las mismas reglas debe quedar registrada como defecto si se observa.</aside><p><a href="https://create.roblox.com/docs/cloud-services/data-stores">Data stores</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/GlobalDataStore">GlobalDataStore</a> · <a href="https://create.roblox.com/docs/production/game-design/balance-virtual-economies">Balance virtual economies</a> · <a href="https://simpy.readthedocs.io/en/latest/topical_guides/time_and_scheduling.html">Time and Scheduling</a> · <a href="https://gafferongames.com/post/fix_your_timestep/">Fix Your Timestep!</a> · <a href="https://www.kongregate.com/en/pages/the-math-of-idle-games-part-i">The Math of Idle Games, Part I</a> · <a href="https://www.kongregate.com/en/pages/the-math-of-idle-games-part-iii">The Math of Idle Games, Part III</a></p></details></section><section id="source"><h2>Dársena · Código y pruebas pendientes</h2><details><summary>README.md</summary><pre tabindex="0"># Dársena · Sesiones y simulación de fábrica
+
+## Alcance
+Ejemplo de referencia para una expedición que sale de una fábrica individual. Son siete ModuleScripts de servidor y tres especificaciones Luau sin ejecutar. El proyecto Rojo declara únicamente los módulos en ServerScriptService/Darsena. No se conecta, no crea perfiles, no inicia servidores y no expide premios al importar. Travel sí contiene llamadas reales a servicios cuando un integrador las invoque. No actives estas operaciones al consultar la guía.
+
+El destino previsto por el adaptador es un lugar reservado de la misma experiencia en producción con IDs de proceso no vacíos. La llamada usa ReservedServerId según las guías actuales. No hay fallback automático a APIs antiguas. Studio Test y Team Test tienen diferencias documentadas de identidad. Las reglas puras se pueden aislar mediante los spec en el futuro. Los adaptadores de producción no deben relajarse para hacerlos pasar en un entorno simulado.
+
+## Interfaces
+Módulo | Entrada y salida | Responsabilidad que queda fuera
+---|---|---
+Roster | selectGroups(lista, plazas) devuelve elegidos y espera. status(listaDeIds, listosPorId, mínimo, ahora, límite) propone full, waiting, reduced o return | Formación global, antigüedad justa, permisos y decisión persistente de inicio
+Admission | register(mapa, viaje, entradas, mínimo) y mark(mapa, ticket, usuario, etapa) emplean MemoryStoreHashMap | Despachador global, quórum definitivo, abandono y reemplazo de servidor caído
+Press | advance(stock, ahora, ausente) crea nuevo estado y motivo | Aplicar una compra, vender, regalar o cambiar receta
+Prices | build(base, numerador, denominador, niveles) devuelve quote y maximum | Cobro y autorización de nivel en perfil
+Transfer | apply(perfil, orden) transforma un perfil sin modificar el original | Comprobar permiso de quien envía la orden y obtener hora segura
+ProfileStore | commit(almacén, orden) aplica UpdateAsync al perfil existente | Carga inicial, presupuestos de servicio y renovación de propietario activo
+Travel | intent, seal, dispatch, claim, recover preparan el viaje individual o de grupo | Controlador del juego, eventos de fallo, recuperación global y comunicación a usuarios
+
+## Integración futura por orden de autoridad
+1. Elige un único escritor de perfil. Si ya hay un sistema de perfiles, adapta Transfer.apply a su transacción condicional y evita otro DataStore en paralelo. ProfileStore es un ejemplo para claves user_&lt;ID&gt; ya existentes. Conserva metadatos. El esquema ilustrativo se muestra en Perfil.json. No representa una cuenta real. Nunca uses esta plantilla para reemplazar un perfil desconocido.
+2. En servidor resuelve acceso, versión, grupo y lugar permitido. Roster recibe listas densas validadas, tickets únicos e integrantes sin solapamiento. La política de ejemplo toma el primer grupo que cabe y puede posponer grupos grandes. El coordinador de producción debe limitar saltos. El límite local de 50 se usa como cota del ejemplo, no garantiza capacidad en destino.
+3. Crea un único Travel.intent por expedición y conserva su ticket, route, place y deadline en el coordinador. El plazo ilustrativo es 120 segundos. El servidor de cada integrante detiene órdenes nuevas, incorpora todos los cambios locales pendientes mediante el escritor vigente y llama seal con la revisión y generación actuales. Una operación con respuesta incierta requiere recuperar primero el estado autoritativo. No guardes la copia anterior al abandonar.
+4. Crea por cada perfil sellado una entrada de servidor con user, ticket, route, place, origin (PlaceId de salida), epoch y rev del perfil ya sellado. Agrupa todas las entradas. Registra una única vez el roster mediante Admission.register. Su clave es el ticket y su TTL técnico es de 900 segundos. Una colisión exige releer y comparar. No reemplaces una reserva existente. Si faltan integrantes antes del despacho conserva la decisión pendiente y permite recuperar los perfiles afectados al vencer. No hay atomicidad entre varios perfiles y MemoryStore.
+5. Solo tras confirmar registro, verificar vigencia y comparar toda la lista comprometida, cada proceso envía sus perfiles locales sellados con Travel.dispatch. Registra el intento antes de pedir el viaje y correlaciona TeleportInitFailed por jugador y destino. El proyecto no conecta este evento automáticamente. initiated indica solicitud iniciada, no llegada. Ante uncertain concilia registro y perfil antes de decidir si queda tiempo para repetir con el mismo destino.
+6. En destino toma el ticket de GetJoinData solo como pista. Limita formato y frecuencia de consultas. Busca el registro en servidor y comprueba origen admitido, identidad, destino y pertenencia antes de Admission.mark en etapa arriving. Usa el registro devuelto, con roster[tostring(player.UserId)], para obtener la entrada de Travel.claim. El adaptador verifica origen, GameId, lugar, usuario, proceso reservado y operación del perfil. No acepta dinero ni inventario enviado por cliente.
+7. Tras el relevo, instala el perfil devuelto como única copia activa. Solo con personaje y perfil disponibles marca ready. El mapa temporal usa claves de usuario de texto. Roster.status requiere convertirlas a IDs numéricos y conservar solo miembros conectados con perfil vigente. Congela la decisión de inicio una vez en el coordinador. Un resultado de quórum no ordena por sí solo una publicación o un premio.
+8. Recuperación. Si está en tránsito y venció, un proceso autorizado del lugar de origen con el usuario presente puede llamar recover contra la entrada vigente. Si desapareció el índice temporal, reconstruye la entrada solo con estado durable y la lista de orígenes permitidos. La función pura exige revisión, generación y operación exactas. Una reclamación que ya ganó impide recuperar el mismo viaje. Si el destino ya adquirió el perfil pero se cierra antes de ready, procede recuperación del propietario activo mediante el servicio de perfiles, fuera del ejemplo.
+9. Registra un nuevo intento cuando cambie la partida y conserva las condiciones para restaurar a quienes quedaron fuera. Los métodos de Admission cubren embarque temporal. No reemplazan un registro durable de resultados ni un mecanismo de reconexión de ronda activa.
+
+## Tiempo y producción
+Los tiempos se toman en segundos enteros del servidor. Cada perfil posee rev para cualquier escritura y epoch para cambios de propietario. settle aplica tiempo activo y seal liquida antes de congelar. claim y recover aplican la política ausente de la muestra, limitada a ocho horas. Un viaje normal dura menos. Press.advance admite también liquidación de ausencia prolongada, pero el servicio que identifica desconexión, adquisición inicial y cierre normal debe integrarse por separado. Nunca llames settle para liquidar un periodo ausente con tope.
+
+Cada cinco segundos dos minerales y una unidad de energía producen una placa. Se consumen al completar. La prensa bloqueada conserva el progreso parcial previo, sin acumular tiempo extra. Antes de cambiar existencias, liquida el intervalo anterior bajo las condiciones anteriores. El máximo de cada cantidad del ejemplo es mil millones. No hay números arbitrarios, ciclos de varias máquinas o simulación espacial completa en el código. Las guías describen cómo ampliarlo.
+
+Prices define redondeo por recurrencia del precio anterior, distinto de redondear solo la fórmula geométrica final. Limita precio unitario a 100 000 000 000 y total a 10 000 niveles. Verifica el saldo y la versión de precio en la misma operación que confirme la compra.
+
+## Salvaguardas y evidencia
+Las tablas son internas y se suponen construidas por servidores de confianza con formas válidas. No expongas los módulos como remotos ni autorices cambios desde una tabla enviada por un jugador. Mantén claves de servicio, telemetría y permisos independientes. El último recibo protege la repetición inmediata. Para disputas, recuperación histórica o recompensas externas hace falta un libro de operaciones adicional.
+
+Los tres archivos spec están preparados para un entorno Luau con require relativo como Lune. No necesitan servicios de Roblox. Los casos manuales de Escenarios.md cubren dependencias adicionales. No hay resultado de prueba ni evidencia de compatibilidad. No se ha abierto Studio ni ejecutado código del ejemplo.
+</pre></details><details><summary>Sesion.md</summary><pre tabindex="0"># Sesión y transporte
+Proyecto ___ / revisión ___ / modalidad ___ / objetivo ___
+
+## 1 · Investigación
+Lugar, tipo de servidor, versión del motor y referentes ___
+
+Evidencia disponible ___ / decisión ___ / alternativa descartada ___ / pendiente ___
+
+## 2 · Creatividad
+Servidor público frente a expedición reservada ___
+
+Evidencia disponible ___ / decisión ___ / alternativa descartada ___ / pendiente ___
+
+## 3 · Criterio
+Filtros duros, señales blandas, capacidad y quórum ___
+
+Evidencia disponible ___ / decisión ___ / alternativa descartada ___ / pendiente ___
+
+## 4 · Autocrítica
+Carrera de cancelación, llegada parcial y salida segura ___
+
+Evidencia disponible ___ / decisión ___ / alternativa descartada ___ / pendiente ___
+
+## 5 · Memoria
+Revisión de grupo, ticket, generación y estado durable ___
+
+Evidencia disponible ___ / decisión ___ / alternativa descartada ___ / pendiente ___
+
+## 6 · Coherencia
+Productor y consumidor de cada transición entre lugares ___
+
+Evidencia disponible ___ / decisión ___ / alternativa descartada ___ / pendiente ___
+
+## 7 · Aprendizaje de errores
+Fallo, recuperación por persona, evidencia y caso pendiente ___
+
+Evidencia disponible ___ / decisión ___ / alternativa descartada ___ / pendiente ___
+
+## 8 · Dirección autónoma
+Propietario del próximo paso, autoridad y bloqueo ___
+
+Evidencia disponible ___ / decisión ___ / alternativa descartada ___ / pendiente ___
+
+## Contrato
+Fase | Escritor | Condición | Persistencia | Plazo | Salida segura
+---|---|---|---|---|---
+___|___|___|___|___|___
+
+## Continuidad
+Versión anterior ___ / autoridad que prevalece ___ / conciliación ___ / condición de recuperación ___ / próxima decisión ___
+
+Conservar por separado datos del juego y memoria de diseño. No ejecutar pruebas, abrir Studio, trasladar jugadores, tocar perfiles ni desplegar por completar esta ficha.
+</pre></details><details><summary>Fabrica.md</summary><pre tabindex="0"># Simulación de producción
+Proyecto ___ / revisión ___ / modalidad ___ / objetivo ___
+
+## 1 · Investigación
+Referente, unidad mínima, hipótesis económica y dispositivo ___
+
+Evidencia disponible ___ / decisión ___ / alternativa descartada ___ / pendiente ___
+
+## 2 · Creatividad
+Dos cadenas con cuellos de botella distintos ___
+
+Evidencia disponible ___ / decisión ___ / alternativa descartada ___ / pendiente ___
+
+## 3 · Criterio
+Receta, tiempo, energía, capacidad, rendimiento y precio ___
+
+Evidencia disponible ___ / decisión ___ / alternativa descartada ___ / pendiente ___
+
+## 4 · Autocrítica
+Ciclos, saturación, precisión y ausencia prolongada ___
+
+Evidencia disponible ___ / decisión ___ / alternativa descartada ___ / pendiente ___
+
+## 5 · Memoria
+Versión, cursor, residuo, propiedad y recibo ___
+
+Evidencia disponible ___ / decisión ___ / alternativa descartada ___ / pendiente ___
+
+## 6 · Coherencia
+Servidor, UI, inventario y presentación del estado ___
+
+Evidencia disponible ___ / decisión ___ / alternativa descartada ___ / pendiente ___
+
+## 7 · Aprendizaje de errores
+Incidente, invariante, corrección y escenario futuro ___
+
+Evidencia disponible ___ / decisión ___ / alternativa descartada ___ / pendiente ___
+
+## 8 · Dirección autónoma
+Límite de intervención, responsable y siguiente entrega ___
+
+Evidencia disponible ___ / decisión ___ / alternativa descartada ___ / pendiente ___
+
+## Contrato
+Máquina | Entrada | Lote y tiempo | Capacidad | Salida | Bloqueo y ayuda
+---|---|---|---|---|---
+___|___|___|___|___|___
+
+## Continuidad
+Versión anterior ___ / autoridad que prevalece ___ / conciliación ___ / condición de recuperación ___ / próxima decisión ___
+
+Conservar por separado datos del juego y memoria de diseño. No ejecutar pruebas, abrir Studio, trasladar jugadores, tocar perfiles ni desplegar por completar esta ficha.
+</pre></details><details><summary>Escenarios.md</summary><pre tabindex="0"># Integración · Todo pendiente, sin ejecución
+Separar reglas puras, integración aislada de servicios, Studio y entorno publicado de ensayo cuando exista autorización específica. En cada sesión futura registrar versión, lugar, reloj, condición, resultado observado, evidencia, limpieza y responsable. Nunca usar perfiles de producción para comprobar un ejemplo.
+
+Situación | Acción futura | Resultado esperado
+---|---|---
+Grupo distinto del encabezado | Cambiar dificultad | Invalidar preparación anterior
+Grupo demasiado grande | Proponer entrada | No separar sin consentimiento
+Dos colas | Aparece un usuario duplicado | Rechazar composición y conciliar solicitud
+Dos trabajadores | Reclamar el mismo ticket | Una asignación vigente
+Lectura invisible caducada | Reaparece entrada | Consultar ticket y no duplicar
+Última plaza en gracia | Pedir relleno | Mantener derecho hasta el plazo previsto
+Fallo de guardado al salir | Intentar despachar | Esperar conciliación
+Solo algunos perfiles sellados | Vence la reserva | Recuperación por usuario con revisión
+Respuesta positiva de traslado | Ocurre TeleportInitFailed | No contabilizar llegada
+Dos orígenes | Enviar al mismo destino | Mismo identificador, listas locales distintas
+Entrada directa | No hay reserva | Sin acceso al resultado
+Identificador de proceso distinto | Disputar partida | Denegar segunda propiedad sin reconciliación
+Cliente temprano | Aún no recibió perfil | No marcar ready
+Llegada tardía | Reloj igual al límite | No reclamar, habilitar recuperación válida
+Usuario listo desconectado | Calcular quórum | Excluir presencia obsoleta
+Índice temporal vencido | Reingresar a origen | Consultar perfil y reglas de recuperación
+Respuesta de claim perdida | Mismo proceso repite | No acreditar dos veces
+Destino cae tras claim | Reingresar | Recuperación de propietario activo independiente
+Servidor de origen anticuado | Enviar autosave previo | Rechazar por revisión o generación
+Inventario lleno | Liquidar ausencia | Sin energía ni material consumidos de más
+Receta retirada | Reclamar progreso | Conservar perfil pendiente de migración
+Bonificación a mitad de ausencia | Procesar tiempo | Dividir por vigencia documentada
+Dos compras concurrentes | Intentar máximo | Recalcular desde saldo y revisión válidos
+Reloj retrocede | Solicitar producción | Sin creación ni desplazamiento de cursor
+Team Test | IDs diferentes de producción | Usar contrato de entorno aislado
+Cambio de dispositivo | Cancelar desde mando | Recuperar foco y estado visible
+Streaming | Desaparece cinta del cliente | Inventario lógico intacto
+Sobrecarga | Aumentar solicitudes | Preservar datos y limitar nuevas reservas
+</pre></details><details><summary>Admission.luau</summary><pre tabindex="0">-- Registro temporal inyectado (MemoryStoreHashMap). Un registro por ticket.
+-- Actualización condicional por clave. Este índice no es el perfil persistente.
+local function register(map,trip,entries,minimum)
+    assert(#entries&gt;=1 and #entries&lt;=50 and minimum&gt;=1 and minimum&lt;=#entries and minimum%1==0)
+    local roster={}
+    for _,entry in ipairs(entries) do
+        assert(entry.ticket==trip.ticket and entry.place==trip.place and entry.route==trip.route)
+        local id=tostring(entry.user)
+        assert(not roster[id])
+        roster[id]=table.clone(entry)
+    end
+    local record={ticket=trip.ticket,route=trip.route,place=trip.place,deadline=trip.deadline,
+        roster=roster,minimum=minimum,arrived={},ready={},version=1,phase=&quot;boarding&quot;}
+    local ok,r=pcall(function()
+        return map:UpdateAsync(trip.ticket,function(old)
+            if old~=nil then return nil end
+            return record
+        end,900)
+    end)
+    if not ok then return nil,&quot;uncertain&quot; end
+    if not r then return nil,&quot;occupied&quot; end
+    return r,&quot;registered&quot;
+end
+
+-- Reservar un proceso para este ticket antes de reclamar el perfil.
+-- Confirmar ready solo después de claim y de preparar el estado del jugador.
+local function mark(map,ticket,uid,stage)
+    if game.JobId==&quot;&quot; or game.PrivateServerId==&quot;&quot; or game.PrivateServerOwnerId~=0 then
+        return nil,&quot;context&quot;
+    end
+    local id=tostring(uid)
+    if stage~=&quot;arriving&quot; and stage~=&quot;ready&quot; then return nil,&quot;stage&quot; end
+    local ok,r=pcall(function()
+        return map:UpdateAsync(ticket,function(old)
+            if not old or old.ticket~=ticket or not old.roster[id] or old.phase~=&quot;boarding&quot;
+                or old.place~=game.PlaceId or old.route~=game.PrivateServerId
+                or os.time()&gt;=old.deadline or (old.job and old.job~=game.JobId) then return nil end
+            if stage==&quot;ready&quot; and not old.arrived[id] then return nil end
+            if (stage==&quot;ready&quot; and old.ready[id]) or (stage==&quot;arriving&quot; and old.arrived[id]) then
+                return old
+            end
+            local new=table.clone(old)
+            new.job=game.JobId
+            new.version+=1
+            if stage==&quot;ready&quot; then
+                new.ready=table.clone(old.ready)
+                new.ready[id]=true
+            else
+                new.arrived=table.clone(old.arrived)
+                new.arrived[id]=true
+            end
+            return new
+        end,900)
+    end)
+    if not ok then return nil,&quot;uncertain&quot; end
+    if not r then return nil,&quot;denied&quot; end
+    return r,&quot;recorded&quot;
+end
+return table.freeze({register=register,mark=mark})
+</pre></details><details><summary>Factory.spec.luau</summary><pre tabindex="0">local press=require(&quot;./Press&quot;)
+local prices=require(&quot;./Prices&quot;)
+local s={ore=20,energy=10,plates=0,capacity=6,progress=0,cursor=0,recipe=1}
+local r,status=press.advance(s,40,false)
+assert(r.plates==6 and r.ore==8 and r.energy==4 and r.progress==0 and status==&quot;blocked&quot;)
+assert(s.plates==0 and s.cursor==0)
+r.plates=0
+assert(press.advance(r,44,false).plates==0)
+assert(press.advance(r,45,false).plates==1)
+assert(press.advance(r,39,false)==nil)
+assert(press.advance(s,0/0,false)==nil)
+local big={ore=200000,energy=100000,plates=0,capacity=100000,progress=0,cursor=0,recipe=1}
+local offline,reason=press.advance(big,43200,true)
+assert(offline.plates==5760 and offline.cursor==43200 and reason==&quot;capped&quot;)
+assert(press.advance(offline,43200,true).plates==5760)
+for split=0,40 do
+    local head=press.advance(s,split,false)
+    local tail=press.advance(head,40,false)
+    assert(tail.plates==6 and tail.progress==0)
+    assert(tail.ore+2*tail.plates==s.ore and tail.energy+tail.plates==s.energy)
+end
+local shop=prices.build(10,2,1,5)
+assert(shop.quote(0,3)==70)
+local n,cost=shop.maximum(0,69)
+assert(n==2 and cost==30)
+assert(shop.maximum(0,70)==3)
+assert(shop.maximum(5,1000)==0)
+assert(not pcall(shop.quote,4,2))
+local rounded=prices.build(3,3,2,8)
+assert(rounded.quote(0,3)==3+5+8)
+for owned=0,8 do
+    local sum=0
+    for count=1,8-owned do
+        sum+=rounded.quote(owned+count-1,1)
+        assert(rounded.quote(owned,count)==sum)
+        assert(rounded.maximum(owned,sum)==count)
+    end
+end
+</pre></details><details><summary>Press.luau</summary><pre tabindex="0">--!strict
+-- Servidor. Una receta fija de ejemplo. Entrada en segundos de servidor.
+export type Stock = {ore:number, energy:number, plates:number, capacity:number,
+    progress:number, cursor:number, recipe:number}
+local function uint(x:number,limit:number):boolean
+    return type(x)==&quot;number&quot; and x&gt;=0 and x&lt;=limit and x%1==0
+end
+local function advance(s:Stock, now:number, absent:boolean):(Stock?,string)
+    if s.recipe~=1 then return nil,&quot;recipe&quot; end
+    if not uint(now,1e11) or not uint(s.cursor,1e11) or now&lt;s.cursor then return nil,&quot;clock&quot; end
+    if not uint(s.ore,1e9) or not uint(s.energy,1e9) or not uint(s.capacity,1e9)
+        or not uint(s.plates,s.capacity) or not uint(s.progress,4) then return nil,&quot;stock&quot; end
+    local elapsed=now-s.cursor
+    local paid=if absent then math.min(elapsed,28800) else elapsed
+    local limit=math.min(math.floor(s.ore/2),s.energy,s.capacity-s.plates)
+    local total=s.progress+paid
+    local cycles=math.min(limit,math.floor(total/5))
+    local out=table.clone(s)
+    out.ore-=cycles*2
+    out.energy-=cycles
+    out.plates+=cycles
+    out.cursor=now
+    -- Una parada no acumula deuda. Si ya estaba bloqueada, se congela el avance previo.
+    out.progress=if limit==0 then s.progress elseif cycles==limit then 0 else total%5
+    return out,if elapsed&gt;paid then &quot;capped&quot; elseif cycles==limit then &quot;blocked&quot; else &quot;running&quot;
+end
+return table.freeze({advance=advance})
+</pre></details><details><summary>Prices.luau</summary><pre tabindex="0">--!strict
+-- Precio inicial entero. Cada nivel siguiente redondea hacia arriba el precio anterior * P/Q.
+-- Dominio limitado para mantener enteros exactos en las multiplicaciones y sumas.
+local function integer(x:number,low:number,high:number):boolean
+    return type(x)==&quot;number&quot; and x&gt;=low and x&lt;=high and x%1==0
+end
+local function build(base:number,p:number,q:number,levels:number)
+    assert(integer(base,1,1e9) and integer(q,1,1000) and integer(p,q,1000))
+    assert(integer(levels,1,10000))
+    local sums:{number}={0}
+    local cost=base
+    for i=1,levels do
+        assert(cost&lt;=1e11,&quot;unit_limit&quot;)
+        sums[i+1]=sums[i]+cost
+        cost=math.floor((cost*p+q-1)/q)
+    end
+    local function quote(owned:number,count:number):number
+        assert(integer(owned,0,levels) and integer(count,0,levels-owned))
+        return sums[owned+count+1]-sums[owned+1]
+    end
+    local function maximum(owned:number,wallet:number):(number,number)
+        assert(integer(owned,0,levels) and integer(wallet,0,1e15))
+        local lo,hi=0,levels-owned
+        while lo&lt;hi do
+            local mid=math.floor((lo+hi+1)/2)
+            if quote(owned,mid)&lt;=wallet then lo=mid else hi=mid-1 end
+        end
+        return lo,quote(owned,lo)
+    end
+    return table.freeze({quote=quote,maximum=maximum})
+end
+return table.freeze({build=build})
+</pre></details><details><summary>ProfileStore.luau</summary><pre tabindex="0">-- ModuleScript de servidor. Inyectar DataStore existente solo si comparte este contrato.
+-- No inicializa perfiles ni crea otra ruta de guardado.
+local Transfer = require(script.Parent.Transfer)
+
+local function commit(store, command)
+    local cmd=table.clone(command)
+    local uid=cmd.user
+    if type(uid)~=&quot;number&quot; or uid&lt;=0 or uid&gt;=1e11 or uid%1~=0 then return nil,&quot;invalid_user&quot; end
+    local status, replay
+    local ok, result=pcall(function()
+        return store:UpdateAsync(&quot;user_&quot;..tostring(uid),function(old,info)
+            replay=nil
+            local nextProfile,why=Transfer.apply(old,cmd)
+            status=why
+            if why==&quot;replayed&quot; then
+                replay=old
+                return nil
+            end
+            if not nextProfile then return nil end
+            if not info then status=&quot;missing_key_info&quot; return nil end
+            return nextProfile,info:GetUserIds(),info:GetMetadata()
+        end)
+    end)
+    if not ok then return nil,&quot;uncertain&quot; end
+    if status==&quot;replayed&quot; then return replay,status end
+    if status==&quot;applied&quot; and not result then return nil,&quot;uncertain&quot; end
+    return result,status or &quot;unknown&quot;
+end
+return table.freeze({commit=commit})
+</pre></details><details><summary>Roster.luau</summary><pre tabindex="0">--!strict
+-- Selector local puro. Llega una lista ordenada por antigüedad ya filtrada por modo.
+export type Party={ticket:string, users:{number}}
+local function selectGroups(groups:{Party}, seats:number):({Party},{Party})
+    assert(seats&gt;=1 and seats&lt;=50 and seats%1==0)
+    local chosen,waiting={},{}
+    local used:{[number]:boolean}={}
+    local tickets:{[string]:boolean}={}
+    for _,party in ipairs(groups) do
+        assert(#party.ticket&gt;0 and not tickets[party.ticket] and #party.users&gt;0)
+        tickets[party.ticket]=true
+        for _,uid in ipairs(party.users) do
+            assert(uid&gt;0 and uid%1==0 and not used[uid],&quot;roster_conflict&quot;)
+            used[uid]=true
+        end
+        if #party.users&lt;=seats then
+            table.insert(chosen,party)
+            seats-=#party.users
+        else
+            table.insert(waiting,party)
+        end
+    end
+    return chosen,waiting
+end
+local function status(expected:{number}, ready:{[number]:boolean}, minimum:number, now:number, deadline:number):string
+    assert(minimum&gt;=1 and minimum&lt;=#expected and minimum%1==0)
+    local seen:{[number]:boolean}={}
+    local count=0
+    for _,uid in ipairs(expected) do
+        assert(not seen[uid])
+        seen[uid]=true
+        if ready[uid] then count+=1 end
+    end
+    if count==#expected then return &quot;full&quot; end
+    if now&lt;deadline then return &quot;waiting&quot; end
+    return if count&gt;=minimum then &quot;reduced&quot; else &quot;return&quot;
+end
+return table.freeze({selectGroups=selectGroups,status=status})
+</pre></details><details><summary>Roster.spec.luau</summary><pre tabindex="0">local ro=require(&quot;./Roster&quot;)
+local a={ticket=&quot;a&quot;,users={1,2}}
+local b={ticket=&quot;b&quot;,users={3,4}}
+local c={ticket=&quot;c&quot;,users={5}}
+local chosen,waiting=ro.selectGroups({a,b,c},3)
+assert(#chosen==2 and chosen[1]==a and chosen[2]==c and waiting[1]==b)
+assert(not pcall(ro.selectGroups,{a,{ticket=&quot;x&quot;,users={2}}},4))
+assert(not pcall(ro.selectGroups,{a,a},4))
+local ready={[1]=true,[2]=true,[99]=true}
+assert(ro.status({1,2,3},ready,2,9,10)==&quot;waiting&quot;)
+assert(ro.status({1,2,3},ready,2,10,10)==&quot;reduced&quot;)
+assert(ro.status({1,2,3},ready,3,11,10)==&quot;return&quot;)
+ready[3]=true
+assert(ro.status({1,2,3},ready,3,8,10)==&quot;full&quot;)
+</pre></details><details><summary>Transfer.luau</summary><pre tabindex="0">--!strict
+-- El llamador autorizado deriva los IDs reales. No aceptar comandos de cliente.
+local Press = if script then require(script.Parent.Press) else require(&quot;./Press&quot;)
+local function textId(x:any):boolean
+    return type(x)==&quot;string&quot; and #x&gt;0 and #x&lt;=128 and x:match(&quot;%S&quot;)~=nil
+end
+local function valid(x:any):boolean
+    return type(x)==&quot;number&quot; and x&gt;=0 and x&lt;1e11 and x%1==0
+end
+local function apply(p:any,c:any):(any,string)
+    if type(p)~=&quot;table&quot; or p.schema~=1 or not valid(p.rev) or not valid(p.epoch)
+        or not textId(p.owner) or type(p.stock)~=&quot;table&quot; or not valid(p.user) or p.user==0
+        or p.rev&gt;=1e11-1 or p.epoch&gt;=1e11-1 then return nil,&quot;profile&quot; end
+    if type(c)~=&quot;table&quot; or c.user~=p.user or not textId(c.worker) or not valid(c.now)
+        or not valid(c.rev) or not valid(c.epoch) then return nil,&quot;command&quot; end
+    local op=c.op
+    local ticket=c.ticket
+    if op~=&quot;settle&quot; and not textId(ticket) then return nil,&quot;ticket&quot; end
+    -- Una repetición de adquisición no debe liquidar un intervalo adicional.
+    if (op==&quot;claim&quot; or op==&quot;recover&quot;) and p.phase==&quot;active&quot; and p.last==ticket
+        and p.owner==c.worker and p.lastOp==op and p.epoch==c.epoch+1
+        and p.lastRev==c.rev and p.lastPlace==c.place and p.lastRoute==c.route then
+        return p,&quot;replayed&quot;
+    end
+    if c.rev~=p.rev or c.epoch~=p.epoch then return nil,&quot;stale&quot; end
+    local out=table.clone(p)
+    local absent=false
+    if op==&quot;settle&quot; or op==&quot;seal&quot; then
+        if p.phase~=&quot;active&quot; or p.owner~=c.worker then return nil,&quot;writer&quot; end
+        if op==&quot;seal&quot; then
+            if ticket==p.last or not valid(c.place) or c.place&lt;1 or not textId(c.route)
+                or not valid(c.deadline) or c.deadline&lt;=c.now or c.deadline-c.now&gt;300 then
+                return nil,&quot;reservation&quot;
+            end
+            out.phase=&quot;transit&quot;
+            out.trip={ticket=ticket,place=c.place,route=c.route,deadline=c.deadline}
+        end
+    elseif op==&quot;claim&quot; or op==&quot;recover&quot; then
+        local t=p.trip
+        if p.phase~=&quot;transit&quot; or type(t)~=&quot;table&quot; or not valid(t.deadline)
+            or not textId(t.route) or not valid(t.place) or t.ticket~=ticket then return nil,&quot;trip&quot; end
+        if op==&quot;claim&quot; then
+            if c.now&gt;=t.deadline or c.place~=t.place or c.route~=t.route then return nil,&quot;destination&quot; end
+        elseif c.now&lt;t.deadline or c.place~=nil or c.route~=nil then
+            return nil,&quot;too_early&quot;
+        end
+        absent=true
+        out.phase=&quot;active&quot;
+        out.epoch+=1
+        out.owner=c.worker
+        out.trip=nil
+        out.last=ticket
+        out.lastOp=op
+        out.lastPlace=c.place
+        out.lastRoute=c.route
+        out.lastRev=c.rev
+    else
+        return nil,&quot;unknown&quot;
+    end
+    local stock,status=Press.advance(p.stock,c.now,absent)
+    if not stock then return nil,status end
+    out.stock=stock
+    out.rev+=1
+    return out,&quot;applied&quot;
+end
+return table.freeze({apply=apply})
+</pre></details><details><summary>Transfer.spec.luau</summary><pre tabindex="0">local tx=require(&quot;./Transfer&quot;)
+local p={schema=1,user=7,rev=0,epoch=1,owner=&quot;A&quot;,phase=&quot;active&quot;,
+    stock={ore=20,energy=10,plates=0,capacity=6,progress=0,cursor=0,recipe=1}}
+local seal={op=&quot;seal&quot;,ticket=&quot;T&quot;,worker=&quot;A&quot;,user=7,rev=0,epoch=1,now=3,route=&quot;R&quot;,place=20,deadline=90}
+local frozen=tx.apply(p,seal)
+assert(frozen.phase==&quot;transit&quot; and frozen.stock.progress==3)
+assert(p.phase==&quot;active&quot; and p.stock.progress==0)
+assert(tx.apply(frozen,seal)==nil)
+assert(tx.apply(frozen,{op=&quot;settle&quot;,user=7,worker=&quot;A&quot;,rev=1,epoch=1,now=4})==nil)
+local claim={op=&quot;claim&quot;,ticket=&quot;T&quot;,worker=&quot;B&quot;,user=7,rev=1,epoch=1,now=12,route=&quot;R&quot;,place=20}
+for key,value in pairs({user=8,place=21,route=&quot;X&quot;,ticket=&quot;X&quot;,now=90,epoch=2,rev=0}) do
+    local invalid=table.clone(claim)
+    invalid[key]=value
+    assert(tx.apply(frozen,invalid)==nil)
+end
+local destination=tx.apply(frozen,claim)
+assert(destination.stock.plates==2 and destination.stock.progress==2)
+assert(destination.owner==&quot;B&quot; and destination.epoch==2 and destination.rev==2)
+local replay,why=tx.apply(destination,claim)
+assert(replay==destination and why==&quot;replayed&quot;)
+local recover={op=&quot;recover&quot;,ticket=&quot;T&quot;,user=7,worker=&quot;C&quot;,rev=1,epoch=1,now=89}
+assert(tx.apply(frozen,recover)==nil)
+recover.now=90
+assert(tx.apply(destination,recover)==nil)
+local restored=tx.apply(frozen,recover)
+assert(restored.owner==&quot;C&quot; and restored.epoch==2)
+assert(tx.apply(restored,claim)==nil)
+assert(tx.apply(destination,{op=&quot;settle&quot;,user=7,worker=&quot;A&quot;,rev=2,epoch=2,now=13})==nil)
+</pre></details><details><summary>Travel.luau</summary><pre tabindex="0">-- Adaptador explícito, solo servidor. No inicia viajes al importarlo.
+-- El coordinador debe custodiar la asignación y la revisión de origen.
+local Players=game:GetService(&quot;Players&quot;)
+local Http=game:GetService(&quot;HttpService&quot;)
+local Teleports=game:GetService(&quot;TeleportService&quot;)
+local Store=require(script.Parent.ProfileStore)
+
+local function intent(placeId)
+    assert(type(placeId)==&quot;number&quot; and placeId&gt;0 and placeId%1==0)
+    return table.freeze({place=placeId,route=Http:GenerateGUID(false),
+        ticket=Http:GenerateGUID(false),deadline=os.time()+120})
+end
+
+local function seal(store,player,rev,epoch,trip)
+    if game.JobId==&quot;&quot; or player.Parent~=Players then return nil,&quot;context&quot; end
+    return Store.commit(store,{op=&quot;seal&quot;,user=player.UserId,worker=game.JobId,
+        rev=rev,epoch=epoch,now=os.time(),ticket=trip.ticket,place=trip.place,
+        route=trip.route,deadline=trip.deadline})
+end
+
+local function dispatch(trip,profiles)
+    if game.JobId==&quot;&quot; or os.time()&gt;=trip.deadline then return false,&quot;expired&quot; end
+    local localPlayers,seen={},{}
+    for _,p in ipairs(profiles) do
+        local t=p.trip
+        if p.phase~=&quot;transit&quot; or p.owner~=game.JobId or not t or t.ticket~=trip.ticket
+            or t.place~=trip.place or t.route~=trip.route or t.deadline~=trip.deadline
+            or seen[p.user] then return false,&quot;unsealed&quot; end
+        local player=Players:GetPlayerByUserId(p.user)
+        if not player then return false,&quot;absent&quot; end
+        seen[p.user]=true
+        table.insert(localPlayers,player)
+    end
+    if #localPlayers==0 or #localPlayers&gt;50 then return false,&quot;size&quot; end
+    local ok=pcall(function()
+        local options=Instance.new(&quot;TeleportOptions&quot;)
+        options.ReservedServerId=trip.route
+        options:SetTeleportData({ticket=trip.ticket})
+        Teleports:TeleportAsync(trip.place,localPlayers,options)
+    end)
+    return ok, if ok then &quot;initiated&quot; else &quot;uncertain&quot;
+end
+
+-- &#x27;entry&#x27; proviene del coordinador confiable, nunca del cliente ni de TeleportData.
+local function claim(store,player,entry)
+    if player.Parent~=Players or game.JobId==&quot;&quot; or game.PrivateServerId==&quot;&quot;
+        or game.PrivateServerOwnerId~=0 or player.UserId~=entry.user
+        or game.PlaceId~=entry.place or game.PrivateServerId~=entry.route then
+        return nil,&quot;destination&quot;
+    end
+    local data=player:GetJoinData()
+    if data.SourceGameId~=game.GameId or data.SourcePlaceId~=entry.origin
+        or type(data.TeleportData)~=&quot;table&quot; or data.TeleportData.ticket~=entry.ticket then
+        return nil,&quot;source&quot;
+    end
+    return Store.commit(store,{op=&quot;claim&quot;,worker=game.JobId,user=player.UserId,
+        epoch=entry.epoch,rev=entry.rev,now=os.time(),place=game.PlaceId,
+        route=game.PrivateServerId,ticket=entry.ticket})
+end
+
+local function recover(store,player,entry)
+    if player.Parent~=Players or game.JobId==&quot;&quot; or game.PlaceId~=entry.origin
+        or player.UserId~=entry.user then return nil,&quot;origin&quot; end
+    return Store.commit(store,{op=&quot;recover&quot;,worker=game.JobId,user=player.UserId,
+        epoch=entry.epoch,rev=entry.rev,now=os.time(),ticket=entry.ticket})
+end
+return table.freeze({intent=intent,seal=seal,dispatch=dispatch,claim=claim,recover=recover})
+</pre></details><details><summary>Perfil.json</summary><pre tabindex="0">{
+  &quot;schema&quot;: 1,
+  &quot;user&quot;: 7,
+  &quot;rev&quot;: 0,
+  &quot;epoch&quot;: 1,
+  &quot;owner&quot;: &quot;ficticio-origen&quot;,
+  &quot;phase&quot;: &quot;active&quot;,
+  &quot;stock&quot;: {
+    &quot;recipe&quot;: 1,
+    &quot;cursor&quot;: 0,
+    &quot;ore&quot;: 20,
+    &quot;energy&quot;: 10,
+    &quot;plates&quot;: 0,
+    &quot;capacity&quot;: 6,
+    &quot;progress&quot;: 0
+  }
+}
+</pre></details><details><summary>default.project.json</summary><pre tabindex="0">{
+  &quot;name&quot;: &quot;Darsena&quot;,
+  &quot;tree&quot;: {
+    &quot;$className&quot;: &quot;DataModel&quot;,
+    &quot;$ignoreUnknownInstances&quot;: true,
+    &quot;ServerScriptService&quot;: {
+      &quot;$className&quot;: &quot;ServerScriptService&quot;,
+      &quot;$ignoreUnknownInstances&quot;: true,
+      &quot;Darsena&quot;: {
+        &quot;$className&quot;: &quot;Folder&quot;,
+        &quot;$ignoreUnknownInstances&quot;: true,
+        &quot;Press&quot;: {
+          &quot;$path&quot;: &quot;Press.luau&quot;
+        },
+        &quot;Prices&quot;: {
+          &quot;$path&quot;: &quot;Prices.luau&quot;
+        },
+        &quot;Transfer&quot;: {
+          &quot;$path&quot;: &quot;Transfer.luau&quot;
+        },
+        &quot;ProfileStore&quot;: {
+          &quot;$path&quot;: &quot;ProfileStore.luau&quot;
+        },
+        &quot;Travel&quot;: {
+          &quot;$path&quot;: &quot;Travel.luau&quot;
+        },
+        &quot;Admission&quot;: {
+          &quot;$path&quot;: &quot;Admission.luau&quot;
+        },
+        &quot;Roster&quot;: {
+          &quot;$path&quot;: &quot;Roster.luau&quot;
+        }
+      }
+    }
+  }
+}
+</pre></details></section></main><script>
+const q=document.getElementById('q'),area=document.getElementById('area')
+function norm(t){return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function filter(){
+ let n=0
+ for(const group of document.querySelectorAll('.chapters')){
+ let visible=0
+ for(const item of group.querySelectorAll('details')){
+ item.hidden=(area.value&&group.id!==area.value)||!norm(item.textContent).includes(norm(q.value.trim()))
+ if(!item.hidden)visible++
+ }
+ group.hidden=!visible;n+=visible
+ }
+ document.getElementById('count').textContent=n+' capítulos'
+}
+function reveal(){let el=document.getElementById(location.hash.slice(1));if(el&&el.closest('.chapters')){q.value='';area.value='';filter();if(el.tagName==='DETAILS')el.open=true;el.scrollIntoView()}}
+q.oninput=area.onchange=filter;window.addEventListener('hashchange',reveal);filter();reveal()
+</script></html>

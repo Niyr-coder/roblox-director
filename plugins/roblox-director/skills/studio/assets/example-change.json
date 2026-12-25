@@ -1,0 +1,68 @@
+{
+  "project": "refugio-demo",
+  "rev": 0,
+  "actor": "studio",
+  "events": [
+    {
+      "op": "rule",
+      "id": "pet.signal",
+      "area": "global",
+      "value": "La mascota indica la salida con las orejas. Los accesorios deben dejar visible el gesto.",
+      "source": "Brief ficticio de Refugio · v1",
+      "reason": "Mantener la señal sin depender del audio"
+    },
+    {
+      "op": "note",
+      "id": "pet.camera",
+      "area": "art",
+      "text": "Probar la cámara lateral en teléfono antes de aprobar el sombrero.",
+      "source": "Boceto de ejemplo",
+      "status": "proposed",
+      "build": "demo-1"
+    },
+    {
+      "op": "task",
+      "id": "T1",
+      "area": "art",
+      "goal": "Comparar dos perfiles de sombrero",
+      "acceptance": "Las orejas se distinguen al girar en ambas direcciones",
+      "priority": 2,
+      "mode": "local",
+      "deps": [],
+      "rules": [
+        "pet.signal"
+      ],
+      "issues": []
+    },
+    {
+      "op": "task",
+      "id": "T2",
+      "area": "qa",
+      "goal": "Probar el cruce en móvil",
+      "acceptance": "Se reconoce el gesto sin audio y se ve el borde de aterrizaje",
+      "priority": 1,
+      "mode": "local",
+      "deps": [
+        "T1"
+      ],
+      "rules": [
+        "pet.signal"
+      ],
+      "issues": []
+    },
+    {
+      "op": "task",
+      "id": "T3",
+      "area": "studio",
+      "goal": "Publicación controlada",
+      "acceptance": "Confirmación y registro de versión publicada por canal autorizado",
+      "priority": 1,
+      "mode": "external",
+      "deps": [
+        "T2"
+      ],
+      "rules": [],
+      "issues": []
+    }
+  ]
+}

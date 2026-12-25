@@ -1,0 +1,2058 @@
+{
+  "version": "1.0.0",
+  "schema": 1,
+  "identity": "slug",
+  "pathBase": "skills",
+  "capabilities": [
+    "investigar",
+    "crear",
+    "decidir",
+    "revisar",
+    "memoria",
+    "coherencia",
+    "errores",
+    "direccion"
+  ],
+  "policy": [
+    "studio/references/permisos.md",
+    "studio/references/control-pruebas.md"
+  ],
+  "areas": [
+    {
+      "id": "01",
+      "title": "Psicología"
+    },
+    {
+      "id": "02",
+      "title": "Mecánicas"
+    },
+    {
+      "id": "03",
+      "title": "Economía y monetización"
+    },
+    {
+      "id": "04",
+      "title": "Progresión y retención"
+    },
+    {
+      "id": "05",
+      "title": "Bucle y primera partida"
+    },
+    {
+      "id": "06",
+      "title": "Balance y recompensas"
+    },
+    {
+      "id": "07",
+      "title": "Diseño social"
+    },
+    {
+      "id": "08",
+      "title": "LiveOps"
+    },
+    {
+      "id": "09",
+      "title": "Arquitectura Luau"
+    },
+    {
+      "id": "10",
+      "title": "Red y replicación"
+    },
+    {
+      "id": "11",
+      "title": "Persistencia"
+    },
+    {
+      "id": "12",
+      "title": "Inventario y equipo"
+    },
+    {
+      "id": "13",
+      "title": "Seguridad y administración"
+    },
+    {
+      "id": "14",
+      "title": "Rendimiento"
+    },
+    {
+      "id": "15",
+      "title": "QA automatizada"
+    },
+    {
+      "id": "16",
+      "title": "Pipeline de contenido"
+    },
+    {
+      "id": "17",
+      "title": "Entrega y CI/CD"
+    },
+    {
+      "id": "18",
+      "title": "Analítica"
+    },
+    {
+      "id": "19",
+      "title": "Mundo y niveles"
+    },
+    {
+      "id": "20",
+      "title": "Dirección de arte"
+    },
+    {
+      "id": "21",
+      "title": "Modelado 3D"
+    },
+    {
+      "id": "22",
+      "title": "Personajes y criaturas"
+    },
+    {
+      "id": "23",
+      "title": "Animación avanzada"
+    },
+    {
+      "id": "24",
+      "title": "VFX y sensaciones"
+    },
+    {
+      "id": "25",
+      "title": "Interfaz y UX"
+    },
+    {
+      "id": "26",
+      "title": "GFX y marca"
+    },
+    {
+      "id": "27",
+      "title": "Ilustración y sprites"
+    },
+    {
+      "id": "28",
+      "title": "Cinemática y vídeo"
+    },
+    {
+      "id": "29",
+      "title": "IA y compañeros"
+    },
+    {
+      "id": "30",
+      "title": "Combate e interacción"
+    },
+    {
+      "id": "31",
+      "title": "Integración de sistemas"
+    },
+    {
+      "id": "32",
+      "title": "Controlador y cámara"
+    },
+    {
+      "id": "33",
+      "title": "Misiones y diálogo"
+    },
+    {
+      "id": "34",
+      "title": "Generación procedural"
+    },
+    {
+      "id": "35",
+      "title": "Audio interactivo"
+    },
+    {
+      "id": "36",
+      "title": "Accesibilidad y localización"
+    },
+    {
+      "id": "37",
+      "title": "Seguridad del jugador"
+    },
+    {
+      "id": "38",
+      "title": "Crecimiento y descubrimiento"
+    },
+    {
+      "id": "39",
+      "title": "Producción y orquestación"
+    },
+    {
+      "id": "40",
+      "title": "Studio MCP y herramientas"
+    },
+    {
+      "id": "41",
+      "title": "Sesiones y matchmaking"
+    },
+    {
+      "id": "42",
+      "title": "Simulación y tycoons"
+    },
+    {
+      "id": "43",
+      "title": "Comercio y titularidad"
+    },
+    {
+      "id": "44",
+      "title": "Construcción persistente"
+    },
+    {
+      "id": "45",
+      "title": "Vehículos y monturas"
+    }
+  ],
+  "guides": [
+    {
+      "slug": "game-psychology",
+      "role": "principal",
+      "areas": [
+        "01"
+      ],
+      "intent": "Motivación, carga mental y comprensión",
+      "output": "Hipótesis de conducta, explicación alternativa y salida voluntaria",
+      "consult": [
+        {
+          "target": "roblox-ftue",
+          "when": "abandono al empezar"
+        },
+        {
+          "target": "game-analytics",
+          "when": "medir comprensión"
+        }
+      ],
+      "boundary": "Decide dentro de su dominio. Devuelve el contrato al solicitante.",
+      "entry": "game-psychology/SKILL.md"
+    },
+    {
+      "slug": "game-mechanics",
+      "role": "principal",
+      "areas": [
+        "02"
+      ],
+      "intent": "Reglas y verbos jugables",
+      "output": "Condiciones, coste, transición, rechazo y cancelación",
+      "consult": [
+        {
+          "target": "player-controller",
+          "when": "gesto o mando"
+        },
+        {
+          "target": "combat-engineering",
+          "when": "daño"
+        },
+        {
+          "target": "advanced-luau",
+          "when": "implementación"
+        }
+      ],
+      "boundary": "Decide dentro de su dominio. Devuelve el contrato al solicitante.",
+      "entry": "game-mechanics/SKILL.md"
+    },
+    {
+      "slug": "economy",
+      "role": "principal",
+      "areas": [
+        "03"
+      ],
+      "intent": "Monedas, inflación, fuentes y sumideros",
+      "output": "Modelo de flujo por cohorte y límites de emisión",
+      "consult": [
+        {
+          "target": "monetization",
+          "when": "precio real"
+        },
+        {
+          "target": "factory-simulation",
+          "when": "producción acumulada"
+        },
+        {
+          "target": "trade-integrity",
+          "when": "transferencia entre jugadores"
+        }
+      ],
+      "boundary": "Decide dentro de su dominio. Devuelve el contrato al solicitante.",
+      "entry": "economy/SKILL.md"
+    },
+    {
+      "slug": "monetization",
+      "role": "principal",
+      "areas": [
+        "03"
+      ],
+      "intent": "Oferta, Robux, suscripciones y recibos",
+      "output": "Oferta versionada, elegibilidad y derecho prometido",
+      "consult": [
+        {
+          "target": "economy",
+          "when": "impacto sobre saldo"
+        },
+        {
+          "target": "trade-integrity",
+          "when": "recibo o restitución"
+        },
+        {
+          "target": "player-safety",
+          "when": "protección comercial"
+        }
+      ],
+      "boundary": "Decide dentro de su dominio. Devuelve el contrato al solicitante.",
+      "entry": "monetization/SKILL.md"
+    },
+    {
+      "slug": "game-progression",
+      "role": "principal",
+      "areas": [
+        "04"
+      ],
+      "intent": "Experiencia, desbloqueos y prestigio",
+      "output": "Curva, hitos y regla de migración",
+      "consult": [
+        {
+          "target": "data-persistence",
+          "when": "guardado"
+        },
+        {
+          "target": "quest-design",
+          "when": "objetivo narrativo"
+        },
+        {
+          "target": "game-balance",
+          "when": "curva de reto"
+        }
+      ],
+      "boundary": "Decide dentro de su dominio. Devuelve el contrato al solicitante.",
+      "entry": "game-progression/SKILL.md"
+    },
+    {
+      "slug": "player-retention",
+      "role": "principal",
+      "areas": [
+        "04"
+      ],
+      "intent": "Regreso, cohortes y abandono",
+      "output": "Ventana elegible, hipótesis y motivo sano para volver",
+      "consult": [
+        {
+          "target": "game-analytics",
+          "when": "denominador"
+        },
+        {
+          "target": "liveops-content",
+          "when": "reactivación"
+        },
+        {
+          "target": "roblox-ftue",
+          "when": "pérdida inicial"
+        }
+      ],
+      "boundary": "Decide dentro de su dominio. Devuelve el contrato al solicitante.",
+      "entry": "player-retention/SKILL.md"
+    },
+    {
+      "slug": "game-loops",
+      "role": "principal",
+      "areas": [
+        "05"
+      ],
+      "intent": "Ciclo de juego, ritmo y repetición",
+      "output": "Secuencia de decisión, consecuencia y próxima vuelta",
+      "consult": [
+        {
+          "target": "roblox-ftue",
+          "when": "primera vuelta"
+        },
+        {
+          "target": "reward-systems",
+          "when": "cadencia"
+        },
+        {
+          "target": "game-psychology",
+          "when": "presión o fatiga"
+        }
+      ],
+      "boundary": "Decide dentro de su dominio. Devuelve el contrato al solicitante.",
+      "entry": "game-loops/SKILL.md"
+    },
+    {
+      "slug": "roblox-ftue",
+      "role": "principal",
+      "areas": [
+        "05"
+      ],
+      "intent": "Tutorial, primera acción y salto de guía",
+      "output": "Ruta de inicio, omisión, fallo y reanudación",
+      "consult": [
+        {
+          "target": "interface-systems",
+          "when": "ayuda en pantalla"
+        },
+        {
+          "target": "player-controller",
+          "when": "primer gesto"
+        },
+        {
+          "target": "game-analytics",
+          "when": "embudo"
+        }
+      ],
+      "boundary": "Decide dentro de su dominio. Devuelve el contrato al solicitante.",
+      "entry": "roblox-ftue/SKILL.md"
+    },
+    {
+      "slug": "game-balance",
+      "role": "principal",
+      "areas": [
+        "06"
+      ],
+      "intent": "Dificultad, atributos, jefes y equidad",
+      "output": "Parámetros de reto por contexto y límites",
+      "consult": [
+        {
+          "target": "combat-engineering",
+          "when": "ventanas de daño"
+        },
+        {
+          "target": "npc-intelligence",
+          "when": "decisión enemiga"
+        },
+        {
+          "target": "session-routing",
+          "when": "emparejamiento"
+        }
+      ],
+      "boundary": "Decide dentro de su dominio. Devuelve el contrato al solicitante.",
+      "entry": "game-balance/SKILL.md"
+    },
+    {
+      "slug": "reward-systems",
+      "role": "principal",
+      "areas": [
+        "06"
+      ],
+      "intent": "Premios, botín, rareza y garantía",
+      "output": "Tabla versionada y regla de crédito por acción",
+      "consult": [
+        {
+          "target": "inventory-equipment",
+          "when": "copia de objeto"
+        },
+        {
+          "target": "monetization",
+          "when": "azar pagado"
+        },
+        {
+          "target": "trade-integrity",
+          "when": "concesión dudosa"
+        }
+      ],
+      "boundary": "Decide dentro de su dominio. Devuelve el contrato al solicitante.",
+      "entry": "reward-systems/SKILL.md"
+    },
+    {
+      "slug": "social-multiplayer",
+      "role": "principal",
+      "areas": [
+        "07"
+      ],
+      "intent": "Grupos, cooperación y juego social",
+      "output": "Reglas de pertenencia, invitación y salida",
+      "consult": [
+        {
+          "target": "session-routing",
+          "when": "admisión y traslado"
+        },
+        {
+          "target": "player-safety",
+          "when": "chat o abuso"
+        },
+        {
+          "target": "trade-integrity",
+          "when": "intercambio"
+        }
+      ],
+      "boundary": "Decide dentro de su dominio. Devuelve el contrato al solicitante.",
+      "entry": "social-multiplayer/SKILL.md"
+    },
+    {
+      "slug": "liveops-content",
+      "role": "principal",
+      "areas": [
+        "08"
+      ],
+      "intent": "Eventos, temporadas y cadencia",
+      "output": "Calendario, corte, gracia y retirada",
+      "consult": [
+        {
+          "target": "release-engineering",
+          "when": "despliegue"
+        },
+        {
+          "target": "growth-intelligence",
+          "when": "anuncio"
+        },
+        {
+          "target": "reward-systems",
+          "when": "premio vigente"
+        }
+      ],
+      "boundary": "Decide dentro de su dominio. Devuelve el contrato al solicitante.",
+      "entry": "liveops-content/SKILL.md"
+    },
+    {
+      "slug": "advanced-luau",
+      "role": "principal",
+      "areas": [
+        "09"
+      ],
+      "intent": "Arquitectura de módulos, tipos y concurrencia Luau",
+      "output": "Grafo de arranque, dependencias y apagado",
+      "consult": [
+        {
+          "target": "systems-integration",
+          "when": "contrato entre sistemas"
+        },
+        {
+          "target": "network-replication",
+          "when": "remotos"
+        },
+        {
+          "target": "performance-engineering",
+          "when": "coste de ejecución"
+        }
+      ],
+      "boundary": "Decide dentro de su dominio. Devuelve el contrato al solicitante.",
+      "entry": "advanced-luau/SKILL.md"
+    },
+    {
+      "slug": "network-replication",
+      "role": "principal",
+      "areas": [
+        "10"
+      ],
+      "intent": "Remotos, latencia, predicción y replicación",
+      "output": "Protocolo de intención, revisión, reconciliación y descarte",
+      "consult": [
+        {
+          "target": "security-admin",
+          "when": "validación de actor"
+        },
+        {
+          "target": "session-routing",
+          "when": "cambio de servidor"
+        },
+        {
+          "target": "vehicle-physics",
+          "when": "propiedad física"
+        }
+      ],
+      "boundary": "Decide dentro de su dominio. Devuelve el contrato al solicitante.",
+      "entry": "network-replication/SKILL.md"
+    },
+    {
+      "slug": "data-persistence",
+      "role": "principal",
+      "areas": [
+        "11"
+      ],
+      "intent": "Guardado, DataStore, migración y recuperación",
+      "output": "Esquema, escritor exclusivo, revisión y política de recuperación",
+      "consult": [
+        {
+          "target": "session-routing",
+          "when": "relevo"
+        },
+        {
+          "target": "trade-integrity",
+          "when": "operación económica"
+        },
+        {
+          "target": "player-safety",
+          "when": "datos personales"
+        }
+      ],
+      "boundary": "Decide dentro de su dominio. Devuelve el contrato al solicitante.",
+      "entry": "data-persistence/SKILL.md"
+    },
+    {
+      "slug": "inventory-equipment",
+      "role": "principal",
+      "areas": [
+        "12"
+      ],
+      "intent": "Inventario, equipar, pilas y copias",
+      "output": "Identidad de copia, disponibilidad y estado equipado",
+      "consult": [
+        {
+          "target": "data-persistence",
+          "when": "guardado"
+        },
+        {
+          "target": "trade-integrity",
+          "when": "reserva o transferencia"
+        },
+        {
+          "target": "character-design",
+          "when": "apariencia"
+        }
+      ],
+      "boundary": "Decide dentro de su dominio. Devuelve el contrato al solicitante.",
+      "entry": "inventory-equipment/SKILL.md"
+    },
+    {
+      "slug": "security-admin",
+      "role": "principal",
+      "areas": [
+        "13"
+      ],
+      "intent": "Autoridad del servidor, roles y auditoría",
+      "output": "Matriz de capacidades por actor, recurso, alcance y caducidad",
+      "consult": [
+        {
+          "target": "player-safety",
+          "when": "política de sanción"
+        },
+        {
+          "target": "trade-integrity",
+          "when": "restitución"
+        },
+        {
+          "target": "admin",
+          "when": "panel operativo"
+        }
+      ],
+      "boundary": "Decide dentro de su dominio. Devuelve el contrato al solicitante.",
+      "entry": "security-admin/SKILL.md"
+    },
+    {
+      "slug": "performance-engineering",
+      "role": "principal",
+      "areas": [
+        "14"
+      ],
+      "intent": "Presupuesto de CPU, memoria, renderizado y red",
+      "output": "Presupuesto por escena y dispositivo con degradación priorizada",
+      "consult": [
+        {
+          "target": "technical-art",
+          "when": "geometría o materiales"
+        },
+        {
+          "target": "npc-intelligence",
+          "when": "coste de agentes"
+        },
+        {
+          "target": "network-replication",
+          "when": "ancho de banda"
+        }
+      ],
+      "boundary": "Decide dentro de su dominio. Devuelve el contrato al solicitante.",
+      "entry": "performance-engineering/SKILL.md"
+    },
+    {
+      "slug": "automated-qa",
+      "role": "principal",
+      "areas": [
+        "15"
+      ],
+      "intent": "Infraestructura de pruebas y regresiones",
+      "output": "Plan de casos por riesgo, datos aislados y evidencia pendiente",
+      "consult": [
+        {
+          "target": "release-engineering",
+          "when": "condición de salida"
+        },
+        {
+          "target": "studio-tooling",
+          "when": "entorno Studio"
+        },
+        {
+          "target": "systems-integration",
+          "when": "contrato entre sistemas"
+        }
+      ],
+      "boundary": "Decide dentro de su dominio. Devuelve el contrato al solicitante.",
+      "entry": "automated-qa/SKILL.md"
+    },
+    {
+      "slug": "content-pipeline",
+      "role": "principal",
+      "areas": [
+        "16"
+      ],
+      "intent": "Catálogo, importación, derechos y versiones de activos",
+      "output": "Registro de origen, variante, permiso, consumidor y sustituto",
+      "consult": [
+        {
+          "target": "technical-art",
+          "when": "detalle"
+        },
+        {
+          "target": "blender-engineering",
+          "when": "exportación"
+        },
+        {
+          "target": "release-engineering",
+          "when": "promoción entre entornos"
+        }
+      ],
+      "boundary": "Decide dentro de su dominio. Devuelve el contrato al solicitante.",
+      "entry": "content-pipeline/SKILL.md"
+    },
+    {
+      "slug": "release-engineering",
+      "role": "principal",
+      "areas": [
+        "17"
+      ],
+      "intent": "CI/CD, versiones, despliegue y reversión",
+      "output": "Plan por lugar, compatibilidad, responsable y retorno",
+      "consult": [
+        {
+          "target": "automated-qa",
+          "when": "evidencia"
+        },
+        {
+          "target": "data-persistence",
+          "when": "migración"
+        },
+        {
+          "target": "liveops-content",
+          "when": "retirada de evento"
+        }
+      ],
+      "boundary": "Decide dentro de su dominio. Devuelve el contrato al solicitante.",
+      "entry": "release-engineering/SKILL.md"
+    },
+    {
+      "slug": "game-analytics",
+      "role": "principal",
+      "areas": [
+        "18"
+      ],
+      "intent": "Eventos, embudos, cohortes y experimentos",
+      "output": "Diccionario de eventos, unidad, denominador y exclusiones",
+      "consult": [
+        {
+          "target": "player-safety",
+          "when": "privacidad"
+        },
+        {
+          "target": "player-retention",
+          "when": "retorno"
+        },
+        {
+          "target": "growth-intelligence",
+          "when": "atribución"
+        }
+      ],
+      "boundary": "Decide dentro de su dominio. Devuelve el contrato al solicitante.",
+      "entry": "game-analytics/SKILL.md"
+    },
+    {
+      "slug": "world-building",
+      "role": "principal",
+      "areas": [
+        "19"
+      ],
+      "intent": "Mapa, escala, recorrido y orientación",
+      "output": "Plano de recorridos, accesos y límites de cámara",
+      "consult": [
+        {
+          "target": "procedural-worlds",
+          "when": "generación"
+        },
+        {
+          "target": "persistent-building",
+          "when": "edición del jugador"
+        },
+        {
+          "target": "vehicle-physics",
+          "when": "paso de vehículos"
+        }
+      ],
+      "boundary": "Decide dentro de su dominio. Devuelve el contrato al solicitante.",
+      "entry": "world-building/SKILL.md"
+    },
+    {
+      "slug": "art-direction",
+      "role": "principal",
+      "areas": [
+        "20"
+      ],
+      "intent": "Estética, iluminación, color y silueta",
+      "output": "Biblia visual con referencias, escalas y excepciones",
+      "consult": [
+        {
+          "target": "roblox-references",
+          "when": "investigación de formas"
+        },
+        {
+          "target": "global-access",
+          "when": "contraste"
+        },
+        {
+          "target": "technical-art",
+          "when": "coste"
+        }
+      ],
+      "boundary": "Decide dentro de su dominio. Devuelve el contrato al solicitante.",
+      "entry": "art-direction/SKILL.md"
+    },
+    {
+      "slug": "blender-engineering",
+      "role": "principal",
+      "areas": [
+        "21"
+      ],
+      "intent": "Modelado, rig, UV y exportación Blender",
+      "output": "Malla fuente, pivote, pesos y variantes",
+      "consult": [
+        {
+          "target": "character-design",
+          "when": "anatomía"
+        },
+        {
+          "target": "advanced-animation",
+          "when": "deformación"
+        },
+        {
+          "target": "content-pipeline",
+          "when": "importación"
+        }
+      ],
+      "boundary": "Decide dentro de su dominio. Devuelve el contrato al solicitante.",
+      "entry": "blender-engineering/SKILL.md"
+    },
+    {
+      "slug": "character-design",
+      "role": "principal",
+      "areas": [
+        "22"
+      ],
+      "intent": "Personajes, mascotas, anatomía y cosméticos",
+      "output": "Vistas, proporciones, articulaciones y zonas de equipo",
+      "consult": [
+        {
+          "target": "blender-engineering",
+          "when": "volumen 3D"
+        },
+        {
+          "target": "sprite-engineering",
+          "when": "versión dibujada"
+        },
+        {
+          "target": "vehicle-physics",
+          "when": "montura"
+        }
+      ],
+      "boundary": "Decide dentro de su dominio. Devuelve el contrato al solicitante.",
+      "entry": "character-design/SKILL.md"
+    },
+    {
+      "slug": "advanced-animation",
+      "role": "principal",
+      "areas": [
+        "23"
+      ],
+      "intent": "Clips, locomoción, IK y animación procedural",
+      "output": "Capas, apoyos, marcadores y salida por interrupción",
+      "consult": [
+        {
+          "target": "combat-engineering",
+          "when": "golpe"
+        },
+        {
+          "target": "interactive-audio",
+          "when": "sincronía sonora"
+        },
+        {
+          "target": "vehicle-physics",
+          "when": "jinete"
+        }
+      ],
+      "boundary": "Decide dentro de su dominio. Devuelve el contrato al solicitante.",
+      "entry": "advanced-animation/SKILL.md"
+    },
+    {
+      "slug": "effects-audio",
+      "role": "principal",
+      "areas": [
+        "24"
+      ],
+      "intent": "Feedback de impacto, VFX y respuesta sensorial",
+      "output": "Señal por fase con intensidad, caducidad y cancelación",
+      "consult": [
+        {
+          "target": "interactive-audio",
+          "when": "mezcla"
+        },
+        {
+          "target": "player-controller",
+          "when": "sacudida de cámara"
+        },
+        {
+          "target": "global-access",
+          "when": "alternativa sensorial"
+        }
+      ],
+      "boundary": "Decide dentro de su dominio. Devuelve el contrato al solicitante.",
+      "entry": "effects-audio/SKILL.md"
+    },
+    {
+      "slug": "interface-systems",
+      "role": "principal",
+      "areas": [
+        "25"
+      ],
+      "intent": "Componentes, navegación, botones, estados, grid y spacing",
+      "output": "Tabla de vistas, foco, espera, error, salida y tokens",
+      "consult": [
+        {
+          "target": "player-controller",
+          "when": "captura de entrada"
+        },
+        {
+          "target": "global-access",
+          "when": "idioma o accesibilidad"
+        },
+        {
+          "target": "network-replication",
+          "when": "respuesta tardía"
+        }
+      ],
+      "boundary": "Decide dentro de su dominio. Devuelve el contrato al solicitante.",
+      "entry": "interface-systems/SKILL.md"
+    },
+    {
+      "slug": "visual-marketing",
+      "role": "principal",
+      "areas": [
+        "26"
+      ],
+      "intent": "Nombre, portada, miniatura, GFX y marca",
+      "output": "Pieza, promesa verificable, formato y versión",
+      "consult": [
+        {
+          "target": "growth-intelligence",
+          "when": "audiencia o campaña"
+        },
+        {
+          "target": "art-direction",
+          "when": "identidad"
+        },
+        {
+          "target": "cinematic-production",
+          "when": "vídeo"
+        }
+      ],
+      "boundary": "Decide dentro de su dominio. Devuelve el contrato al solicitante.",
+      "entry": "visual-marketing/SKILL.md"
+    },
+    {
+      "slug": "sprite-engineering",
+      "role": "principal",
+      "areas": [
+        "27"
+      ],
+      "intent": "Ilustración 2D, recorte, sprites y atlas",
+      "output": "Capas reconstruidas, pivotes, paleta y atlas",
+      "consult": [
+        {
+          "target": "roblox-pixel",
+          "when": "pixel art"
+        },
+        {
+          "target": "character-design",
+          "when": "anatomía"
+        },
+        {
+          "target": "advanced-animation",
+          "when": "ciclo animado"
+        }
+      ],
+      "boundary": "Decide dentro de su dominio. Devuelve el contrato al solicitante.",
+      "entry": "sprite-engineering/SKILL.md"
+    },
+    {
+      "slug": "cinematic-production",
+      "role": "principal",
+      "areas": [
+        "28"
+      ],
+      "intent": "Tráiler, planos, montaje y motion graphics",
+      "output": "Guion, tiempos, tomas, derechos y salida",
+      "consult": [
+        {
+          "target": "player-controller",
+          "when": "plano jugable"
+        },
+        {
+          "target": "interactive-audio",
+          "when": "mezcla"
+        },
+        {
+          "target": "visual-marketing",
+          "when": "marca"
+        }
+      ],
+      "boundary": "Decide dentro de su dominio. Devuelve el contrato al solicitante.",
+      "entry": "cinematic-production/SKILL.md"
+    },
+    {
+      "slug": "npc-intelligence",
+      "role": "principal",
+      "areas": [
+        "29"
+      ],
+      "intent": "IA, enemigos, mascotas autónomas y navegación",
+      "output": "Modelo de percepción, elección y recuperación",
+      "consult": [
+        {
+          "target": "combat-engineering",
+          "when": "ataque"
+        },
+        {
+          "target": "world-building",
+          "when": "ruta"
+        },
+        {
+          "target": "performance-engineering",
+          "when": "simulación masiva"
+        }
+      ],
+      "boundary": "Decide dentro de su dominio. Devuelve el contrato al solicitante.",
+      "entry": "npc-intelligence/SKILL.md"
+    },
+    {
+      "slug": "combat-engineering",
+      "role": "principal",
+      "areas": [
+        "30"
+      ],
+      "intent": "Combate, habilidades, proyectiles y resolución de daño",
+      "output": "Ventanas, autoridad, crédito y cancelación por vida",
+      "consult": [
+        {
+          "target": "network-replication",
+          "when": "predicción"
+        },
+        {
+          "target": "advanced-animation",
+          "when": "marcador"
+        },
+        {
+          "target": "reward-systems",
+          "when": "botín"
+        }
+      ],
+      "boundary": "Decide dentro de su dominio. Devuelve el contrato al solicitante.",
+      "entry": "combat-engineering/SKILL.md"
+    },
+    {
+      "slug": "systems-integration",
+      "role": "principal",
+      "areas": [
+        "31"
+      ],
+      "intent": "Conectar sistemas y resolver propiedad de estados",
+      "output": "Ficha por función con escritor, consumidores, versión y recuperación",
+      "consult": [
+        {
+          "target": "production-direction",
+          "when": "conflicto de alcance"
+        },
+        {
+          "target": "advanced-luau",
+          "when": "composición"
+        },
+        {
+          "target": "automated-qa",
+          "when": "caso de integración"
+        }
+      ],
+      "boundary": "Decide dentro de su dominio. Devuelve el contrato al solicitante.",
+      "entry": "systems-integration/SKILL.md"
+    },
+    {
+      "slug": "player-controller",
+      "role": "principal",
+      "areas": [
+        "32"
+      ],
+      "intent": "Movimiento, controles, foco de entrada y cámara",
+      "output": "Prioridad por canal, concesión y liberación por contexto",
+      "consult": [
+        {
+          "target": "interface-systems",
+          "when": "modal"
+        },
+        {
+          "target": "vehicle-physics",
+          "when": "asiento"
+        },
+        {
+          "target": "cinematic-production",
+          "when": "cinemática"
+        }
+      ],
+      "boundary": "Decide dentro de su dominio. Devuelve el contrato al solicitante.",
+      "entry": "player-controller/SKILL.md"
+    },
+    {
+      "slug": "quest-design",
+      "role": "principal",
+      "areas": [
+        "33"
+      ],
+      "intent": "Misiones, diálogos, objetivos y consecuencias",
+      "output": "Grafo narrativo versionado, crédito y migración",
+      "consult": [
+        {
+          "target": "global-access",
+          "when": "traducción"
+        },
+        {
+          "target": "data-persistence",
+          "when": "guardado"
+        },
+        {
+          "target": "reward-systems",
+          "when": "premio"
+        }
+      ],
+      "boundary": "Decide dentro de su dominio. Devuelve el contrato al solicitante.",
+      "entry": "quest-design/SKILL.md"
+    },
+    {
+      "slug": "procedural-worlds",
+      "role": "principal",
+      "areas": [
+        "34"
+      ],
+      "intent": "Generación de mapas, semillas y regiones",
+      "output": "Versión de generador, conectividad y cambios persistentes",
+      "consult": [
+        {
+          "target": "world-building",
+          "when": "escala"
+        },
+        {
+          "target": "persistent-building",
+          "when": "parcela"
+        },
+        {
+          "target": "data-persistence",
+          "when": "compatibilidad de semilla"
+        }
+      ],
+      "boundary": "Decide dentro de su dominio. Devuelve el contrato al solicitante.",
+      "entry": "procedural-worlds/SKILL.md"
+    },
+    {
+      "slug": "interactive-audio",
+      "role": "principal",
+      "areas": [
+        "35"
+      ],
+      "intent": "Música interactiva, SFX, voz, mezcla y audio espacial",
+      "output": "Buses, prioridades, tiempos y restauración de mezcla",
+      "consult": [
+        {
+          "target": "effects-audio",
+          "when": "señal perceptiva"
+        },
+        {
+          "target": "global-access",
+          "when": "subtítulos"
+        },
+        {
+          "target": "advanced-animation",
+          "when": "marcador"
+        }
+      ],
+      "boundary": "Decide dentro de su dominio. Devuelve el contrato al solicitante.",
+      "entry": "interactive-audio/SKILL.md"
+    },
+    {
+      "slug": "global-access",
+      "role": "principal",
+      "areas": [
+        "36"
+      ],
+      "intent": "Accesibilidad, idiomas, formatos y movimiento reducido",
+      "output": "Alternativas equivalentes, expansión y formato por región",
+      "consult": [
+        {
+          "target": "interface-systems",
+          "when": "reflujo"
+        },
+        {
+          "target": "interactive-audio",
+          "when": "voz"
+        },
+        {
+          "target": "player-controller",
+          "when": "entrada alternativa"
+        }
+      ],
+      "boundary": "Decide dentro de su dominio. Devuelve el contrato al solicitante.",
+      "entry": "global-access/SKILL.md"
+    },
+    {
+      "slug": "player-safety",
+      "role": "principal",
+      "areas": [
+        "37"
+      ],
+      "intent": "Moderación, privacidad, texto de jugadores y seguridad de la comunidad",
+      "output": "Política, evidencia mínima, conservación y vías de ayuda",
+      "consult": [
+        {
+          "target": "security-admin",
+          "when": "aplicación de permisos"
+        },
+        {
+          "target": "trade-integrity",
+          "when": "disputa"
+        },
+        {
+          "target": "game-analytics",
+          "when": "medición agregada"
+        }
+      ],
+      "boundary": "Decide dentro de su dominio. Devuelve el contrato al solicitante.",
+      "entry": "player-safety/SKILL.md"
+    },
+    {
+      "slug": "growth-intelligence",
+      "role": "principal",
+      "areas": [
+        "38"
+      ],
+      "intent": "Descubrimiento, tendencias, audiencia y campañas",
+      "output": "Hipótesis fechada, público, señal de éxito y retirada",
+      "consult": [
+        {
+          "target": "visual-marketing",
+          "when": "pieza"
+        },
+        {
+          "target": "game-analytics",
+          "when": "atribución"
+        },
+        {
+          "target": "player-retention",
+          "when": "calidad del retorno"
+        }
+      ],
+      "boundary": "Decide dentro de su dominio. Devuelve el contrato al solicitante.",
+      "entry": "growth-intelligence/SKILL.md"
+    },
+    {
+      "slug": "production-direction",
+      "role": "principal",
+      "areas": [
+        "39"
+      ],
+      "intent": "Dirección, orquestación de agentes, conflictos y evidencia compartida",
+      "output": "Plan de dependencias, responsables, contexto y relevo",
+      "consult": [
+        {
+          "target": "systems-integration",
+          "when": "contrato técnico"
+        },
+        {
+          "target": "studio-tooling",
+          "when": "destino o herramientas"
+        },
+        {
+          "target": "release-engineering",
+          "when": "salida"
+        }
+      ],
+      "boundary": "Decide dentro de su dominio. Devuelve el contrato al solicitante.",
+      "entry": "production-direction/SKILL.md"
+    },
+    {
+      "slug": "studio-tooling",
+      "role": "principal",
+      "areas": [
+        "40"
+      ],
+      "intent": "Studio MCP, Rojo, herramientas y compatibilidad entre clientes",
+      "output": "Ficha de capacidades, raíz, lugar, modo y recuperación",
+      "consult": [
+        {
+          "target": "production-direction",
+          "when": "cambio de alcance"
+        },
+        {
+          "target": "release-engineering",
+          "when": "publicación"
+        },
+        {
+          "target": "security-admin",
+          "when": "permisos del proyecto"
+        }
+      ],
+      "boundary": "Decide dentro de su dominio. Devuelve el contrato al solicitante.",
+      "entry": "studio-tooling/SKILL.md"
+    },
+    {
+      "slug": "session-routing",
+      "role": "principal",
+      "areas": [
+        "41"
+      ],
+      "intent": "Matchmaking, colas, teleport y admisión multiservidor",
+      "output": "Ticket, generación, recuperación parcial y relevo",
+      "consult": [
+        {
+          "target": "social-multiplayer",
+          "when": "promesa al grupo"
+        },
+        {
+          "target": "data-persistence",
+          "when": "perfil"
+        },
+        {
+          "target": "factory-simulation",
+          "when": "corte temporal"
+        }
+      ],
+      "boundary": "Decide dentro de su dominio. Devuelve el contrato al solicitante.",
+      "entry": "session-routing/SKILL.md"
+    },
+    {
+      "slug": "factory-simulation",
+      "role": "principal",
+      "areas": [
+        "42"
+      ],
+      "intent": "Idle, tycoon, producción offline, máquinas e incrementales",
+      "output": "Intervalos, receta versionada, límites y liquidación",
+      "consult": [
+        {
+          "target": "economy",
+          "when": "conversión"
+        },
+        {
+          "target": "data-persistence",
+          "when": "persistencia"
+        },
+        {
+          "target": "session-routing",
+          "when": "viaje"
+        }
+      ],
+      "boundary": "Decide dentro de su dominio. Devuelve el contrato al solicitante.",
+      "entry": "factory-simulation/SKILL.md"
+    },
+    {
+      "slug": "trade-integrity",
+      "role": "principal",
+      "areas": [
+        "43"
+      ],
+      "intent": "Trading, recibos inciertos, propiedad y restitución",
+      "output": "Operación identificable, reserva, confirmación y conciliación",
+      "consult": [
+        {
+          "target": "data-persistence",
+          "when": "durabilidad"
+        },
+        {
+          "target": "inventory-equipment",
+          "when": "copia"
+        },
+        {
+          "target": "persistent-building",
+          "when": "ubicación"
+        },
+        {
+          "target": "monetization",
+          "when": "origen pagado"
+        }
+      ],
+      "boundary": "Decide dentro de su dominio. Devuelve el contrato al solicitante.",
+      "entry": "trade-integrity/SKILL.md"
+    },
+    {
+      "slug": "persistent-building",
+      "role": "principal",
+      "areas": [
+        "44"
+      ],
+      "intent": "Vivienda, colocación, parcelas y coedición",
+      "output": "Ocupación, revisión, permiso y deshacer condicionado",
+      "consult": [
+        {
+          "target": "trade-integrity",
+          "when": "venta"
+        },
+        {
+          "target": "procedural-worlds",
+          "when": "terreno"
+        },
+        {
+          "target": "player-safety",
+          "when": "contenido compartido"
+        }
+      ],
+      "boundary": "Decide dentro de su dominio. Devuelve el contrato al solicitante.",
+      "entry": "persistent-building/SKILL.md"
+    },
+    {
+      "slug": "vehicle-physics",
+      "role": "principal",
+      "areas": [
+        "45"
+      ],
+      "intent": "Coches, monturas, vuelo, barcos y conducción",
+      "output": "Modelo de contacto, sesión de piloto, salida y rescate",
+      "consult": [
+        {
+          "target": "player-controller",
+          "when": "cámara"
+        },
+        {
+          "target": "network-replication",
+          "when": "replicación"
+        },
+        {
+          "target": "advanced-animation",
+          "when": "apoyos"
+        },
+        {
+          "target": "trade-integrity",
+          "when": "transferencia de vehículo"
+        },
+        {
+          "target": "persistent-building",
+          "when": "garaje"
+        }
+      ],
+      "boundary": "Decide dentro de su dominio. Devuelve el contrato al solicitante.",
+      "entry": "vehicle-physics/SKILL.md"
+    },
+    {
+      "slug": "studio",
+      "role": "Entrada general",
+      "areas": [
+        "39",
+        "40"
+      ],
+      "intent": "Coordinar una petición amplia de Roblox o una intervención en Studio",
+      "output": "Destino, alcance y decisión principal",
+      "consult": [
+        {
+          "target": "create-game",
+          "when": "inicio o retorno"
+        },
+        {
+          "target": "production-direction",
+          "when": "plan de trabajo"
+        },
+        {
+          "target": "studio-tooling",
+          "when": "operar Studio"
+        }
+      ],
+      "boundary": "Recoge el objetivo y separa consulta de edición. Producción asigna trabajo y tooling gestiona el destino.",
+      "entry": "studio/SKILL.md"
+    },
+    {
+      "slug": "create-game",
+      "role": "Inicio y reanudación",
+      "areas": [
+        "39",
+        "31"
+      ],
+      "intent": "/create-game, explorar una idea o retomar un proyecto",
+      "output": "Brief recuperado, preguntas pendientes y siguiente decisión",
+      "consult": [
+        {
+          "target": "roblox-brief",
+          "when": "falta la idea"
+        },
+        {
+          "target": "growth-intelligence",
+          "when": "buscar oportunidad"
+        },
+        {
+          "target": "production-direction",
+          "when": "planificar"
+        },
+        {
+          "target": "systems-integration",
+          "when": "primera función"
+        }
+      ],
+      "boundary": "Mantener interfaz conversacional y planificador opcional. Evitar un segundo diario.",
+      "entry": "create-game/SKILL.md"
+    },
+    {
+      "slug": "roblox-brief",
+      "role": "Descubrimiento",
+      "areas": [
+        "01",
+        "39"
+      ],
+      "intent": "Aclarar una fantasía de juego y sus límites",
+      "output": "Brief con supuestos y alternativas",
+      "consult": [
+        {
+          "target": "game-psychology",
+          "when": "motivación"
+        },
+        {
+          "target": "design",
+          "when": "visión"
+        },
+        {
+          "target": "growth-intelligence",
+          "when": "demanda"
+        }
+      ],
+      "boundary": "Conservar preguntas y análisis de oportunidades. Entregar un único brief al inicio.",
+      "entry": "roblox-brief/SKILL.md"
+    },
+    {
+      "slug": "design",
+      "role": "Dirección de diseño",
+      "areas": [
+        "01",
+        "02",
+        "05"
+      ],
+      "intent": "Visión del juego y coordinación de decisiones de diseño",
+      "output": "Pilares y prioridad del corte jugable",
+      "consult": [
+        {
+          "target": "game-psychology",
+          "when": "conducta"
+        },
+        {
+          "target": "game-mechanics",
+          "when": "regla"
+        },
+        {
+          "target": "game-loops",
+          "when": "ciclo"
+        }
+      ],
+      "boundary": "Conservar el índice y la visión. Delegar cada regla a su área mediante referencia.",
+      "entry": "design/SKILL.md"
+    },
+    {
+      "slug": "experience-architecture",
+      "role": "Arquitectura de producto",
+      "areas": [
+        "09",
+        "31"
+      ],
+      "intent": "Mapa general de sistemas y actualizaciones",
+      "output": "Fronteras de producto y dependencias",
+      "consult": [
+        {
+          "target": "advanced-luau",
+          "when": "módulos"
+        },
+        {
+          "target": "systems-integration",
+          "when": "contrato"
+        }
+      ],
+      "boundary": "Retener mapa de sistemas y actualizaciones. Una sola ficha por conexión.",
+      "entry": "experience-architecture/SKILL.md"
+    },
+    {
+      "slug": "gameplay",
+      "role": "Acceso rápido",
+      "areas": [
+        "02",
+        "29",
+        "30"
+      ],
+      "intent": "Orientar una interacción todavía sin dominio",
+      "output": "Verbo e intención dominante",
+      "consult": [
+        {
+          "target": "game-mechanics",
+          "when": "regla"
+        },
+        {
+          "target": "npc-intelligence",
+          "when": "elección NPC"
+        },
+        {
+          "target": "combat-engineering",
+          "when": "daño"
+        }
+      ],
+      "boundary": "Distribuir según verbo, decisión del agente o golpe. No replicar reglas del servidor.",
+      "entry": "gameplay/SKILL.md"
+    },
+    {
+      "slug": "luau",
+      "role": "Acceso rápido",
+      "areas": [
+        "09"
+      ],
+      "intent": "Convenciones de scripts y organización inicial",
+      "output": "Ubicación y responsabilidad del módulo",
+      "consult": [
+        {
+          "target": "advanced-luau",
+          "when": "ciclo de vida"
+        },
+        {
+          "target": "network-replication",
+          "when": "remoto"
+        }
+      ],
+      "boundary": "Conservar convenciones mínimas y derivar al diseño de módulos.",
+      "entry": "luau/SKILL.md"
+    },
+    {
+      "slug": "data",
+      "role": "Acceso rápido",
+      "areas": [
+        "11"
+      ],
+      "intent": "Orientar una petición de guardado o recuperación",
+      "output": "Alcance y titular del dato",
+      "consult": [
+        {
+          "target": "data-persistence",
+          "when": "esquema"
+        },
+        {
+          "target": "trade-integrity",
+          "when": "disputa de propiedad"
+        }
+      ],
+      "boundary": "Entrada para guardado y recuperación. Un único esquema vigente por juego.",
+      "entry": "data/SKILL.md"
+    },
+    {
+      "slug": "security",
+      "role": "Acceso rápido",
+      "areas": [
+        "13",
+        "37"
+      ],
+      "intent": "Clasificar un riesgo de seguridad en Roblox",
+      "output": "Activos, actores y frontera de confianza",
+      "consult": [
+        {
+          "target": "security-admin",
+          "when": "validación técnica"
+        },
+        {
+          "target": "player-safety",
+          "when": "seguridad de personas"
+        }
+      ],
+      "boundary": "Separar validación técnica y seguridad de personas.",
+      "entry": "security/SKILL.md"
+    },
+    {
+      "slug": "admin",
+      "role": "Operación",
+      "areas": [
+        "13",
+        "43"
+      ],
+      "intent": "Panel de administración y operación de soporte",
+      "output": "Acciones visibles, confirmación y registro",
+      "consult": [
+        {
+          "target": "security-admin",
+          "when": "permiso efectivo"
+        },
+        {
+          "target": "player-safety",
+          "when": "sanción"
+        },
+        {
+          "target": "trade-integrity",
+          "when": "restitución"
+        }
+      ],
+      "boundary": "Panel y soporte invocan comandos con autorización y auditoría del dominio.",
+      "entry": "admin/SKILL.md"
+    },
+    {
+      "slug": "performance",
+      "role": "Acceso rápido",
+      "areas": [
+        "14"
+      ],
+      "intent": "Clasificar lag, tirones o consumo de recursos",
+      "output": "Hipótesis por escena y dispositivo",
+      "consult": [
+        {
+          "target": "performance-engineering",
+          "when": "presupuesto"
+        },
+        {
+          "target": "network-replication",
+          "when": "latencia"
+        }
+      ],
+      "boundary": "Remitir a los presupuestos del dispositivo y escena.",
+      "entry": "performance/SKILL.md"
+    },
+    {
+      "slug": "qa",
+      "role": "Acceso rápido",
+      "areas": [
+        "15",
+        "17"
+      ],
+      "intent": "Organizar criterios de aceptación y revisión de lanzamiento",
+      "output": "Riesgos y casos pendientes",
+      "consult": [
+        {
+          "target": "automated-qa",
+          "when": "infraestructura"
+        },
+        {
+          "target": "release-engineering",
+          "when": "salida"
+        }
+      ],
+      "boundary": "Separar preparación de casos y autorización de salida.",
+      "entry": "qa/SKILL.md"
+    },
+    {
+      "slug": "live",
+      "role": "Operación",
+      "areas": [
+        "08",
+        "18"
+      ],
+      "intent": "Distinguir operaciones de contenido y medición",
+      "output": "Tipo de evento y calendario",
+      "consult": [
+        {
+          "target": "liveops-content",
+          "when": "contenido temporal"
+        },
+        {
+          "target": "game-analytics",
+          "when": "telemetría"
+        }
+      ],
+      "boundary": "Distinguir evento de producto de evento de telemetría.",
+      "entry": "live/SKILL.md"
+    },
+    {
+      "slug": "world",
+      "role": "Acceso rápido",
+      "areas": [
+        "19",
+        "34"
+      ],
+      "intent": "Decidir cómo abordar el espacio jugable",
+      "output": "Escala y forma del mapa",
+      "consult": [
+        {
+          "target": "world-building",
+          "when": "nivel diseñado"
+        },
+        {
+          "target": "procedural-worlds",
+          "when": "generación"
+        }
+      ],
+      "boundary": "Elegir nivel diseñado, generación o ambos. Compartir escala y navegación.",
+      "entry": "world/SKILL.md"
+    },
+    {
+      "slug": "art",
+      "role": "Dirección transversal",
+      "areas": [
+        "20",
+        "23",
+        "35"
+      ],
+      "intent": "Coordinar identidad audiovisual",
+      "output": "Referencia común y decisiones por disciplina",
+      "consult": [
+        {
+          "target": "art-direction",
+          "when": "estética"
+        },
+        {
+          "target": "advanced-animation",
+          "when": "movimiento"
+        },
+        {
+          "target": "interactive-audio",
+          "when": "sonido"
+        }
+      ],
+      "boundary": "Distribuir por función visual, temporal y sonora. Preservar la misma referencia.",
+      "entry": "art/SKILL.md"
+    },
+    {
+      "slug": "roblox-references",
+      "role": "Investigación visual",
+      "areas": [
+        "20",
+        "27"
+      ],
+      "intent": "Investigar referencias visuales, movimiento, forma y autor original",
+      "output": "Dossier de evidencia visual y derechos",
+      "consult": [
+        {
+          "target": "art-direction",
+          "when": "lenguaje visual"
+        },
+        {
+          "target": "sprite-engineering",
+          "when": "traducción a sprite"
+        }
+      ],
+      "boundary": "Conservar procedencia y observación. Reutilizar el dossier entre especialistas.",
+      "entry": "roblox-references/SKILL.md"
+    },
+    {
+      "slug": "roblox-pixel",
+      "role": "Técnica especializada",
+      "areas": [
+        "27"
+      ],
+      "intent": "Crear o reconstruir pixel art desde referencias",
+      "output": "Silueta anatómica, oclusión, paleta y pivotes",
+      "consult": [
+        {
+          "target": "roblox-references",
+          "when": "buscar fuentes"
+        },
+        {
+          "target": "sprite-engineering",
+          "when": "atlas"
+        },
+        {
+          "target": "advanced-animation",
+          "when": "apoyos"
+        }
+      ],
+      "boundary": "Conservar búsqueda visual, reconstrucción, paleta y anatomía. Compartir pivotes con sprites.",
+      "entry": "roblox-pixel/SKILL.md"
+    },
+    {
+      "slug": "technical-art",
+      "role": "Disciplina transversal",
+      "areas": [
+        "14",
+        "16",
+        "21"
+      ],
+      "intent": "Optimizar geometría, materiales y variantes LOD",
+      "output": "Coste por escena y detalle mínimo legible",
+      "consult": [
+        {
+          "target": "performance-engineering",
+          "when": "presupuesto global"
+        },
+        {
+          "target": "content-pipeline",
+          "when": "versión del activo"
+        },
+        {
+          "target": "blender-engineering",
+          "when": "retopología"
+        }
+      ],
+      "boundary": "Preservar variantes, silueta y medición por escena. No reducir a atajo.",
+      "entry": "technical-art/SKILL.md"
+    },
+    {
+      "slug": "animation-direction",
+      "role": "Dirección temporal",
+      "areas": [
+        "23",
+        "28"
+      ],
+      "intent": "Definir intención temporal, poses y ritmo",
+      "output": "Hoja de poses y tiempos",
+      "consult": [
+        {
+          "target": "advanced-animation",
+          "when": "implementación"
+        },
+        {
+          "target": "cinematic-production",
+          "when": "montaje"
+        }
+      ],
+      "boundary": "Resolver intención y timing antes de elegir técnica o cámara.",
+      "entry": "animation-direction/SKILL.md"
+    },
+    {
+      "slug": "game-juiciness",
+      "role": "Dirección sensorial",
+      "areas": [
+        "24",
+        "35"
+      ],
+      "intent": "Definir intensidad y prioridad de respuesta sensorial",
+      "output": "Jerarquía de señales y límites",
+      "consult": [
+        {
+          "target": "effects-audio",
+          "when": "efecto"
+        },
+        {
+          "target": "interactive-audio",
+          "when": "mezcla"
+        },
+        {
+          "target": "global-access",
+          "when": "reducción"
+        }
+      ],
+      "boundary": "Especificar jerarquía de señales sin crear otra capa emisora.",
+      "entry": "game-juiciness/SKILL.md"
+    },
+    {
+      "slug": "ui",
+      "role": "Acceso rápido",
+      "areas": [
+        "25",
+        "36"
+      ],
+      "intent": "Orientar una petición de interfaz o usabilidad",
+      "output": "Acción principal, salida y dispositivo",
+      "consult": [
+        {
+          "target": "interface-systems",
+          "when": "componente"
+        },
+        {
+          "target": "global-access",
+          "when": "acceso"
+        }
+      ],
+      "boundary": "Reunir criterios de uso y dispositivo. Remitir a los componentes vigentes.",
+      "entry": "ui/SKILL.md"
+    },
+    {
+      "slug": "ui-architecture",
+      "role": "Diseño de estados",
+      "areas": [
+        "25",
+        "31"
+      ],
+      "intent": "Modelar estados de pantallas y navegación compleja",
+      "output": "Transiciones, foco y propietario por estado",
+      "consult": [
+        {
+          "target": "interface-systems",
+          "when": "vista"
+        },
+        {
+          "target": "systems-integration",
+          "when": "contrato de datos"
+        }
+      ],
+      "boundary": "Una sola tabla de transiciones compartida con la ficha de integración.",
+      "entry": "ui-architecture/SKILL.md"
+    },
+    {
+      "slug": "trend-intelligence",
+      "role": "Investigación comercial",
+      "areas": [
+        "38"
+      ],
+      "intent": "Investigar modalidades emergentes y contraejemplos",
+      "output": "Radar fechado e hipótesis de oportunidad",
+      "consult": [
+        {
+          "target": "growth-intelligence",
+          "when": "segmento"
+        },
+        {
+          "target": "game-loops",
+          "when": "viabilidad jugable"
+        }
+      ],
+      "boundary": "Conservar Radar como fuente fechada. Unir hipótesis al cuaderno de crecimiento.",
+      "entry": "trend-intelligence/SKILL.md"
+    },
+    {
+      "slug": "roblox-marketing",
+      "role": "Producción de campaña",
+      "areas": [
+        "26",
+        "28",
+        "38"
+      ],
+      "intent": "Planificar material promocional y rodaje",
+      "output": "Promesa, tomas y permisos por pieza",
+      "consult": [
+        {
+          "target": "visual-marketing",
+          "when": "portada"
+        },
+        {
+          "target": "cinematic-production",
+          "when": "tráiler"
+        },
+        {
+          "target": "growth-intelligence",
+          "when": "campaña"
+        }
+      ],
+      "boundary": "Una única promesa y una hoja de rodaje por pieza con derechos y versión.",
+      "entry": "roblox-marketing/SKILL.md"
+    },
+    {
+      "slug": "audit-game",
+      "role": "Entrada de auditoría",
+      "areas": [
+        "15",
+        "31"
+      ],
+      "intent": "Revisar un juego existente",
+      "output": "Informe en seis áreas con prioridades y evidencia",
+      "consult": [
+        {
+          "target": "systems-integration",
+          "when": "Conflicto entre dominios"
+        }
+      ],
+      "boundary": "Lectura y autoría documental",
+      "entry": "audit-game/SKILL.md"
+    }
+  ],
+  "coordination": {
+    "owner": "production-direction",
+    "guide": "production-direction/references/orquestacion.md",
+    "defaultMode": "sequential",
+    "automaticDispatch": false,
+    "explicitDelegationRequired": true
+  },
+  "continuity": {
+    "guide": "studio/references/continuidad.md",
+    "view": "handoff",
+    "journalSchema": 1,
+    "automaticRepair": false
+  },
+  "planning": {
+    "entry": "create-game/SKILL.md",
+    "guide": "create-game/references/planificacion.md",
+    "documents": [
+      "diseno.md",
+      "decisiones.md"
+    ]
+  },
+  "integrationContracts": {
+    "owner": "systems-integration",
+    "guide": "systems-integration/references/contratos.md",
+    "template": "systems-integration/assets/Funcion.md"
+  },
+  "releasePreparation": "automated-qa/assets/Candidata/Protocolo.md"
+}

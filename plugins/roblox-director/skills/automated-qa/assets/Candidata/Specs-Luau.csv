@@ -1,0 +1,22 @@
+﻿ModuleScript;Disciplina;Estado en 0.43
+interactive-audio/assets/Eco/Access.spec.luau;interactive-audio;Pendiente
+interactive-audio/assets/Eco/Music.spec.luau;interactive-audio;Pendiente
+player-safety/assets/Faro/Rescue.spec.luau;player-safety;Pendiente
+player-safety/assets/Faro/Review.spec.luau;player-safety;Pendiente
+production-direction/assets/Astrolabio/TowContract.spec.luau;production-direction;Pendiente
+quest-design/assets/Deriva/quest.spec.luau;quest-design;Pendiente
+quest-design/assets/Deriva/world.spec.luau;quest-design;Pendiente
+session-routing/assets/Darsena/Factory.spec.luau;session-routing;Pendiente
+session-routing/assets/Darsena/Roster.spec.luau;session-routing;Pendiente
+session-routing/assets/Darsena/Transfer.spec.luau;session-routing;Pendiente
+systems-integration/assets/Contratos/Equipo.spec.luau;systems-integration;Pendiente
+systems-integration/assets/Puente/integration.spec.luau;systems-integration;Pendiente
+systems-integration/assets/Puente/movement.spec.luau;systems-integration;Pendiente
+trade-integrity/assets/Umbral/Home.spec.luau;trade-integrity;Pendiente
+trade-integrity/assets/Umbral/Saga.spec.luau;trade-integrity;Pendiente
+trade-integrity/assets/Umbral/Store.spec.luau;trade-integrity;Pendiente
+trade-integrity/assets/Umbral/Trade.spec.luau;trade-integrity;Pendiente
+vehicle-physics/assets/Estela/Gaits.spec.luau;vehicle-physics;Pendiente
+vehicle-physics/assets/Estela/Motion.spec.luau;vehicle-physics;Pendiente
+vehicle-physics/assets/Estela/Pilot.spec.luau;vehicle-physics;Pendiente
+vehicle-physics/assets/Estela/Road.spec.luau;vehicle-physics;Pendiente

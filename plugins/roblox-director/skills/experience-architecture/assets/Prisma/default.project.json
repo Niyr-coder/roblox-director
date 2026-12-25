@@ -1,0 +1,13 @@
+{
+ "name":"PuertoPrisma",
+ "tree":{
+  "$className":"DataModel",
+  "ReplicatedStorage":{"PrismaRules":{"$path":"Rules.luau"},"PrismaRemote":{"$className":"RemoteEvent"}},
+  "ServerScriptService":{"Prisma":{"$path":"Main.server.luau","$attributes":{"Persist":false,"Season":1,"Open":true}}},
+  "StarterPlayer":{"StarterPlayerScripts":{"PrismaHUD":{"$path":"HUD.client.luau"}}},
+  "Workspace":{
+   "Pier":{"$className":"Part","$properties":{"Anchored":true,"Size":[80,1,80],"Position":[0,0,0],"Color":[0.06,0.18,0.24]}},
+   "PierSpawn":{"$className":"SpawnLocation","$properties":{"Anchored":true,"Position":[0,1,0],"Neutral":true,"Transparency":1}}
+  }
+ }
+}

@@ -1,0 +1,68 @@
+{
+  "rate": 48000,
+  "events": [
+    [
+      0.3333333333333333,
+      "Air",
+      1
+    ],
+    [
+      1.4166666666666667,
+      "Hit",
+      1
+    ],
+    [
+      1.75,
+      "Chime0",
+      1
+    ],
+    [
+      1.9166666666666667,
+      "Chime1",
+      1
+    ],
+    [
+      2.0833333333333335,
+      "Chime2",
+      1
+    ]
+  ],
+  "cues": {
+    "Air": {
+      "samples": 22080,
+      "peakDBFS": -6.51
+    },
+    "Hit": {
+      "samples": 20640,
+      "peakDBFS": -1.41
+    },
+    "Step": {
+      "samples": 6720,
+      "peakDBFS": -4.77
+    },
+    "No": {
+      "samples": 12480,
+      "peakDBFS": -10.14
+    },
+    "Chime0": {
+      "samples": 37920,
+      "peakDBFS": -9.51
+    },
+    "Chime1": {
+      "samples": 37920,
+      "peakDBFS": -9.47
+    },
+    "Chime2": {
+      "samples": 37920,
+      "peakDBFS": -9.53
+    },
+    "JumpMix": {
+      "samples": 192000,
+      "peakDBFS": -1.41
+    },
+    "TrotMix": {
+      "samples": 192000,
+      "peakDBFS": -6.71
+    }
+  }
+}

@@ -1,0 +1,11 @@
+funcion,origen,destino,contrato,fallo,recuperacion,evidencia,estado,responsable
+Captura,HUD,PrismaRemote,snap v1,doble toque,guarda pending,integration.luau,simulado,cliente
+Resolucion,PrismaRemote,Rules.apply,secuencia y edicion,duplicado,instantanea,test.luau,local,servidor
+Presentacion,Main,HUD,rev y resultado,respuesta tardia,read e ignorar obsoleta,integration.luau,simulado,cliente
+Actualizacion,atributos,Main,Open y Season,modo desconocido,cerrar entrada,integration.luau,simulado,operaciones
+Record,Main,DataStore,PrismaBest_v1,fallo guardado,reintento limitado y aviso,solo merge local,pendiente,datos
+Accesibilidad,GUI,hardware,mando y tactil,foco perdido,restaurar seleccion,prueba fisica pendiente,pendiente,QA
+Analitica,Main,AnalyticsService,definir embudo,evento perdido,comparar trazas,sin adaptador,pendiente,datos
+Publicacion,entorno privado,produccion,versiones compatibles,regresion,pausa y reversion,sin despliegue,pendiente,operaciones
+Perfil y compras,diseno,almacen,propiedad y recibos,duplicacion,conciliacion,fuera del prototipo,pendiente,economia
+Contenido social,sala,grupo,entrada y salida,desconexion,reincorporacion,fuera del prototipo,pendiente,multijugador

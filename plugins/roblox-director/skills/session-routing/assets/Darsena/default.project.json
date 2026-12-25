@@ -1,0 +1,36 @@
+{
+  "name": "Darsena",
+  "tree": {
+    "$className": "DataModel",
+    "$ignoreUnknownInstances": true,
+    "ServerScriptService": {
+      "$className": "ServerScriptService",
+      "$ignoreUnknownInstances": true,
+      "Darsena": {
+        "$className": "Folder",
+        "$ignoreUnknownInstances": true,
+        "Press": {
+          "$path": "Press.luau"
+        },
+        "Prices": {
+          "$path": "Prices.luau"
+        },
+        "Transfer": {
+          "$path": "Transfer.luau"
+        },
+        "ProfileStore": {
+          "$path": "ProfileStore.luau"
+        },
+        "Travel": {
+          "$path": "Travel.luau"
+        },
+        "Admission": {
+          "$path": "Admission.luau"
+        },
+        "Roster": {
+          "$path": "Roster.luau"
+        }
+      }
+    }
+  }
+}

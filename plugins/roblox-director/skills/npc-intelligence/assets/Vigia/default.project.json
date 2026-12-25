@@ -1,0 +1,316 @@
+{
+  "name": "Vigia",
+  "tree": {
+    "$className": "DataModel",
+    "Workspace": {
+      "Map": {
+        "$className": "Folder",
+        "Deck": {
+          "$className": "Part",
+          "$properties": {
+            "Anchored": true,
+            "Size": [
+              80,
+              2,
+              80
+            ],
+            "Color": [
+              0.20784313725490197,
+              0.34901960784313724,
+              0.4196078431372549
+            ],
+            "CFrame": [
+              0,
+              -1,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ]
+          }
+        },
+        "Spawn": {
+          "$className": "SpawnLocation",
+          "$properties": {
+            "Anchored": true,
+            "Size": [
+              8,
+              0.5,
+              8
+            ],
+            "Color": [
+              0.5058823529411764,
+              0.8352941176470589,
+              0.7372549019607844
+            ],
+            "Duration": 0,
+            "Neutral": true,
+            "CFrame": [
+              0,
+              0.25,
+              24,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ]
+          }
+        },
+        "side-1": {
+          "$className": "Part",
+          "$properties": {
+            "Anchored": true,
+            "Size": [
+              2,
+              10,
+              80
+            ],
+            "Color": [
+              0.09411764705882353,
+              0.1803921568627451,
+              0.27058823529411763
+            ],
+            "CFrame": [
+              -40,
+              5,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ]
+          }
+        },
+        "end-1": {
+          "$className": "Part",
+          "$properties": {
+            "Anchored": true,
+            "Size": [
+              80,
+              10,
+              2
+            ],
+            "Color": [
+              0.09411764705882353,
+              0.1803921568627451,
+              0.27058823529411763
+            ],
+            "CFrame": [
+              0,
+              5,
+              -40,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ]
+          }
+        },
+        "cover-1": {
+          "$className": "Part",
+          "$properties": {
+            "Anchored": true,
+            "Size": [
+              14,
+              8,
+              5
+            ],
+            "Color": [
+              0.9529411764705882,
+              0.7333333333333333,
+              0.4745098039215686
+            ],
+            "CFrame": [
+              -16,
+              4,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ]
+          }
+        },
+        "side1": {
+          "$className": "Part",
+          "$properties": {
+            "Anchored": true,
+            "Size": [
+              2,
+              10,
+              80
+            ],
+            "Color": [
+              0.09411764705882353,
+              0.1803921568627451,
+              0.27058823529411763
+            ],
+            "CFrame": [
+              40,
+              5,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ]
+          }
+        },
+        "end1": {
+          "$className": "Part",
+          "$properties": {
+            "Anchored": true,
+            "Size": [
+              80,
+              10,
+              2
+            ],
+            "Color": [
+              0.09411764705882353,
+              0.1803921568627451,
+              0.27058823529411763
+            ],
+            "CFrame": [
+              0,
+              5,
+              40,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ]
+          }
+        },
+        "cover1": {
+          "$className": "Part",
+          "$properties": {
+            "Anchored": true,
+            "Size": [
+              14,
+              8,
+              5
+            ],
+            "Color": [
+              0.9529411764705882,
+              0.7333333333333333,
+              0.4745098039215686
+            ],
+            "CFrame": [
+              16,
+              4,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ]
+          }
+        },
+        "Beacon": {
+          "$className": "Part",
+          "$properties": {
+            "Anchored": true,
+            "Size": [
+              3,
+              4,
+              3
+            ],
+            "Color": [
+              0.47843137254901963,
+              1,
+              0.7372549019607844
+            ],
+            "CFrame": [
+              -25,
+              2,
+              22,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "ProximityPrompt": {
+            "$className": "ProximityPrompt",
+            "$properties": {
+              "ActionText": "Recuperar vida",
+              "ObjectText": "Baliza",
+              "MaxActivationDistance": 9,
+              "KeyboardKeyCode": "R",
+              "GamepadKeyCode": "ButtonR1"
+            }
+          }
+        }
+      }
+    },
+    "ReplicatedStorage": {
+      "Action": {
+        "$className": "RemoteEvent"
+      }
+    },
+    "ServerScriptService": {
+      "Brain": {
+        "$path": "Brain.luau"
+      },
+      "Combat": {
+        "$path": "Combat.luau"
+      },
+      "Arena": {
+        "$path": "Arena.server.luau"
+      }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "Controls": {
+          "$path": "Controls.client.luau"
+        }
+      }
+    }
+  }
+}

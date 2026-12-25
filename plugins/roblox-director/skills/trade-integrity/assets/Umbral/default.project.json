@@ -1,0 +1,36 @@
+{
+  "name": "Umbral",
+  "tree": {
+    "$className": "DataModel",
+    "$ignoreUnknownInstances": true,
+    "ServerScriptService": {
+      "$className": "ServerScriptService",
+      "$ignoreUnknownInstances": true,
+      "Umbral": {
+        "$className": "Folder",
+        "$ignoreUnknownInstances": true,
+        "Grid": {
+          "$path": "Grid.luau"
+        },
+        "Home": {
+          "$path": "Home.luau"
+        },
+        "Ledger": {
+          "$path": "Ledger.luau"
+        },
+        "Trade": {
+          "$path": "Trade.luau"
+        },
+        "Saga": {
+          "$path": "Saga.luau"
+        },
+        "Store": {
+          "$path": "Store.luau"
+        },
+        "Placement": {
+          "$path": "Placement.luau"
+        }
+      }
+    }
+  }
+}

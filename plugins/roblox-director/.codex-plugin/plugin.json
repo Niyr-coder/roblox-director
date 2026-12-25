@@ -1,0 +1,11 @@
+{
+  "name": "roblox-director",
+  "version": "1.0.0",
+  "description": "Desarrollo de experiencias de Roblox con Studio MCP y guías de producción en español.",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Roblox Director",
+    "shortDescription": "Diseño y desarrollo Roblox con rutas por decisión."
+  }
+}

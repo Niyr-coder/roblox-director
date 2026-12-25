@@ -1,0 +1,11 @@
+# Ensayo de experiencia
+- Pedido, versión y decisión que se quiere tomar.
+- Conducta observada, población elegible y fuente.
+- Explicación psicológica posible y alternativa técnica o contextual.
+- Mecanismo que permitiría distinguirlas y comparable con su límite.
+- Variante A, variante B, variable aislada y qué permanece igual.
+- Unidad de asignación, denominadores, ventana y exclusiones.
+- Resultado buscado, daño a evitar y qué observación refutaría la explicación.
+- Evidencia realmente obtenida, incertidumbre y segmentos que faltan.
+- Decisión previa que se conserva, incidencia vinculada y prueba que se repetirá.
+- Responsable y siguiente acción permitida.

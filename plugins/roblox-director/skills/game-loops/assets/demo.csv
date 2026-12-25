@@ -1,0 +1,8 @@
+key,outcome,choice,started
+a,won,again,1
+b,won,again,0
+c,won,exit,0
+d,won,auto,1
+e,failed,retry,1
+f,unfinished,none,0
+g,won,idle,0

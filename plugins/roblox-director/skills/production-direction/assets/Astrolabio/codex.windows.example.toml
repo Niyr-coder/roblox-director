@@ -1,0 +1,5 @@
+[mcp_servers.Roblox_Studio]
+command = "cmd.exe"
+args = ["/c","%LOCALAPPDATA%\\Roblox\\mcp.bat"]
+enabled = false
+enabled_tools = ["list_roblox_studios","get_studio_state","search_game_tree","inspect_instance","script_read","script_search","script_grep"]

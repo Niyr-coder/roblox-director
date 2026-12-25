@@ -1,0 +1,14 @@
+{
+  "name": "Astrolabio",
+  "tree": {
+    "$className": "DataModel",
+    "$ignoreUnknownInstances": true,
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "$ignoreUnknownInstances": true,
+      "TowContract": {
+        "$path": "TowContract.luau"
+      }
+    }
+  }
+}

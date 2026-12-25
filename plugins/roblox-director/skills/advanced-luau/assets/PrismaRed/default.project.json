@@ -1,0 +1,72 @@
+{
+  "name": "PrismaRed",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "PrismaProtocol": {
+        "$path": "Protocol.luau"
+      },
+      "PrismaScope": {
+        "$path": "Scope.luau"
+      },
+      "PrismaWire": {
+        "$className": "RemoteEvent"
+      }
+    },
+    "ServerScriptService": {
+      "Round": {
+        "$path": "Round.luau"
+      },
+      "Prisma": {
+        "$path": "Server.server.luau",
+        "$attributes": {
+          "Open": true,
+          "Season": 1
+        }
+      }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "PrismaHUD": {
+          "$path": "HUD.client.luau"
+        }
+      }
+    },
+    "Workspace": {
+      "Pier": {
+        "$className": "Part",
+        "$properties": {
+          "Anchored": true,
+          "Size": [
+            80,
+            1,
+            80
+          ],
+          "Position": [
+            0,
+            0,
+            0
+          ],
+          "Color": [
+            0.06,
+            0.18,
+            0.24
+          ]
+        }
+      },
+      "PierSpawn": {
+        "$className": "SpawnLocation",
+        "$properties": {
+          "Anchored": true,
+          "Position": [
+            0,
+            1,
+            0
+          ],
+          "Neutral": true,
+          "Transparency": 1
+        }
+      }
+    }
+  }
+}

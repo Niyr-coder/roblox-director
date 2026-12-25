@@ -1,0 +1,50 @@
+{
+  "Cerca.glb": {
+    "triangles": 1176,
+    "bones": 6,
+    "maxWeights": 2,
+    "loopGap": 0.0,
+    "swing": 1.4335,
+    "span": [
+      1.76,
+      3.027,
+      2.58
+    ]
+  },
+  "Cerca.fbx": {
+    "triangles": 1176,
+    "bones": 6,
+    "maxWeights": 2,
+    "loopGap": 0.0,
+    "swing": 1.4341,
+    "span": [
+      1.76,
+      3.027,
+      2.58
+    ]
+  },
+  "Lejos.glb": {
+    "triangles": 568,
+    "bones": 6,
+    "maxWeights": 2,
+    "loopGap": 0.0,
+    "swing": 1.4329,
+    "span": [
+      1.76,
+      3.027,
+      2.58
+    ]
+  },
+  "Lejos.fbx": {
+    "triangles": 568,
+    "bones": 6,
+    "maxWeights": 2,
+    "loopGap": 0.0,
+    "swing": 1.4334,
+    "span": [
+      1.76,
+      3.027,
+      2.58
+    ]
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "name": "PrismaVault",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "PrismaProtocol": {
+        "$path": "Protocol.luau"
+      },
+      "PrismaScope": {
+        "$path": "Scope.luau"
+      },
+      "PrismaWire": {
+        "$className": "RemoteEvent"
+      },
+      "VaultWire": {
+        "$className": "RemoteEvent"
+      }
+    },
+    "ServerScriptService": {
+      "Round": {
+        "$path": "Round.luau"
+      },
+      "Prisma": {
+        "$path": "Server.server.luau",
+        "$attributes": {
+          "Open": true,
+          "Season": 1
+        }
+      },
+      "Inventory": {
+        "$path": "Inventory.luau"
+      },
+      "Profile": {
+        "$path": "Profile.luau"
+      },
+      "Inbox": {
+        "$path": "Inbox.luau"
+      },
+      "Vault": {
+        "$path": "Vault.server.luau",
+        "$attributes": {
+          "Persist": false
+        }
+      }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "PrismaHUD": {
+          "$path": "HUD.client.luau"
+        },
+        "Bag": {
+          "$path": "Bag.client.luau"
+        }
+      }
+    },
+    "Workspace": {
+      "Pier": {
+        "$className": "Part",
+        "$properties": {
+          "Anchored": true,
+          "Size": [
+            80,
+            1,
+            80
+          ],
+          "Position": [
+            0,
+            0,
+            0
+          ],
+          "Color": [
+            0.06,
+            0.18,
+            0.24
+          ]
+        }
+      },
+      "PierSpawn": {
+        "$className": "SpawnLocation",
+        "$properties": {
+          "Anchored": true,
+          "Position": [
+            0,
+            1,
+            0
+          ],
+          "Neutral": true,
+          "Transparency": 1
+        }
+      }
+    }
+  }
+}

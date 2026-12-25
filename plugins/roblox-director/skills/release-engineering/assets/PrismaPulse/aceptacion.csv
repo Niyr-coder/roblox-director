@@ -1,0 +1,8 @@
+id,escenario,criterio,evidencia,estado
+01,Servidor y dos clientes,Una mascota visible por dueño equipado y ninguna al retirar,vídeo y trazas,pendiente
+02,Reconexión y permisos en entorno aislado,Sin escritura de producción ni concesiones duplicadas,registro de transacciones,pendiente
+03,Móvil mínimo y mando,Sin bloqueo de foco ni regresión frente a línea base,capturas y perfil,pendiente
+04,Importar FBX y GLB por separado,Escala y orientación válidas y permisos probados como jugador,árbol y capturas,pendiente
+05,Revertir presentación con inventario activo,Propiedad conservada y vista anterior recuperada,perfil y vídeo,pendiente
+06,Embudo en experiencia privada autorizada,Cuatro hitos por conexión válida y una apertura tras reconexión,panel y revisión,pendiente
+07,Simular retirada,Perfil compatible y derechos intactos antes y después,cronología de revisión,pendiente

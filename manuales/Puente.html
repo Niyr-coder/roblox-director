@@ -1,0 +1,786 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Puente · Roblox Director 0.26</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f6f3e9;color:#162d39;font:17px/1.56 system-ui;width:min(1110px,92vw)}header,nav,.line{display:flex;gap:15px;flex-wrap:wrap;align-items:center}header{padding:24px 0;justify-content:space-between;font-size:15px}a{color:#005d5a;text-underline-offset:4px}h1,h2,h3,p{margin:0 0 15px}h1,h2{line-height:1.07;letter-spacing:-.045em}h1{font-size:clamp(56px,8vw,96px)}h2{font-size:clamp(30px,4vw,46px);max-width:28ch}section{margin:46px 0}.hero{background:#132f3c;color:#fff5db;border-radius:22px;padding:clamp(24px,5vw,58px);display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}.tag{color:#ffa985;letter-spacing:.09em;font:bold 14px monospace}.flow div{border-left:3px solid #78e0c4;padding:9px 18px;margin-bottom:8px;background:#1e414c}.flow b{color:#a1e9d9}.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{padding:22px;background:white;border-radius:15px}.card h3{margin-top:0}.card a{display:block;margin:8px 0}b{color:#005d5a}p{max-width:79ch}details{border-top:1px solid #b9c5c6;padding:16px 0;overflow-wrap:anywhere}summary{cursor:pointer;font-size:19px;font-weight:650}h3{margin-top:24px}aside{background:#e0ece5;padding:14px 18px;margin:12px 0;border-radius:10px;max-width:85ch}input,select{font:inherit;border-radius:10px;padding:10px 14px;background:white;color:inherit;max-width:100%;border:1px solid #7e939b}pre{background:#102935;color:#e0f5f3;white-space:pre;overflow:auto;padding:18px;border-radius:12px;font:14px/1.6 monospace;max-height:70vh}details a{font-size:15px}footer{padding:24px 0 48px}:focus-visible{outline:3px solid #c6522c;outline-offset:3px}
+@media(max-width:750px){.hero,.cards{grid-template-columns:1fr}nav{gap:11px}.line{align-items:stretch}section{margin:32px 0}}
+</style>
+<header><strong>ROBLOX DIRECTOR　/　0.26</strong><nav><a href="#integration">31 · Integración</a><a href="#control">32 · Control</a><a href="#source">Código y casos</a></nav></header>
+<main><div class="hero"><div><p class="tag">CUADERNO DE PRODUCCIÓN</p><h1>Puente</h1><p>¿Quién conserva la selección de Bruma cuando cierras la mochila? ¿Quién devuelve la cámara si el personaje reaparece durante un plano?</p><p class="tag">24 CAPÍTULOS　/　96 DECISIONES</p></div>
+<div class="flow"><div><b>01　Intención</b><br>El jugador elige a Bruma.</div><div><b>02　Resolución</b><br>El servidor decide y emite una revisión.</div><div><b>03　Presentación</b><br>La UI actualiza el estado sin reabrirse.</div><div><b>04　Continuidad</b><br>La cámara vuelve al contexto vigente.</div></div></div>
+<section><h2>Dos recorridos conectados</h2><div class="cards"><div class="card"><h3>31 · Desde el brief hasta la entrega</h3>La unidad de trabajo es una acción del jugador con un responsable, dependencias, respuesta ante fallos y una versión que se pueda retirar.<a href="#I07">Ver el caso de equipamiento →</a></div><div class="card"><h3>32 · Quién tiene el control</h3>Un menú, una mira y una cinemática pueden competir por el mismo gesto. La prioridad de entrada y el dueño de cámara se resuelven por separado.<a href="#J03">Ver el arbitraje de estados →</a></div></div></section>
+<section><h2>Las ocho capacidades</h2><p>Investiga la fuente y sus límites. Propón alternativas. Elige con un criterio explícito. Expón la objeción más fuerte. Recupera la memoria vigente. Resuelve incompatibilidades entre áreas. Convierte los errores en casos de regresión pendientes. Avanza solo dentro del alcance autorizado.</p><aside><b>Pruebas preparadas, sin ejecutar.</b> Los resultados de cada caso son expectativas. El código se muestra como texto. Este manual no abre Studio, no inicia simulaciones y no publica recursos.</aside></section>
+<section><h2>Biblioteca técnica</h2><p>Busca entre las dos especializaciones y sus 72 fuentes. Los valores numéricos son ejemplos salvo cuando se identifica una restricción del motor.</p><div class="line"><input id="q" type="search" placeholder="Ej. apoyo, conflicto, dash…" aria-label="Buscar"><select id="area" aria-label="Especialidad"><option value="">Ambas especializaciones</option><option value="integration">31 · Integración</option><option value="control">32 · Control y cámara</option></select><output id="count" aria-live="polite"></output></div></section>
+<section class="chapters" id="integration"><h2>31 · Game Systems Integration &amp; Production Orchestration</h2><details id="I01"><summary>I01 · Del deseo a una función entregable</summary><h3>Acción y evidencia</h3><p>Expresa la intención como verbo, objeto, condición y cambio visible. «Quiero sentir que esta mascota es mía» se concreta en elegir una instancia y reconocerla al volver a abrir la mochila. Distingue seleccionar, previsualizar y equipar. Cada verbo altera un estado diferente.</p><aside><b>Caso propuesto · </b>Una ficha muestra un retrato aunque el servidor rechace el equipamiento. La especificación debe indicar qué sigue siendo vista previa y qué etiqueta desaparece.</aside><h3>Alcance mínimo</h3><p>El primer recorrido atraviesa los componentes indispensables para la promesa. Para una experiencia de colección, prioriza identidad y recuperación de selección. Aplaza cría, intercambio y beneficios si no afectan a ese primer resultado. Declara si «volver» significa reabrir, reaparecer o reconectar.</p><aside><b>Caso propuesto · </b>Comparar una versión de sesión y una con guardado. Si el brief promete continuidad entre días, marcar el ejemplo de memoria volátil como insuficiente.</aside><h3>Comparables y alternativas</h3><p>La publicación Better Backpack de Adopt Me! documenta agrupación y favoritos. Úsala para investigar cómo encontrar un objeto. Compara lista por instancia frente a pila con selector de variante. No atribuyas su implementación interna al juego. Decide según la pérdida de identidad tolerable.</p><aside><b>Caso propuesto · </b>Dos ejemplares del mismo tipo tienen apodos distintos. El diseño debe permitir recuperar y equipar el elegido sin depender del orden de la lista.</aside><h3>Criterio de salida</h3><p>Para cada función F registra versión, prioridad, usuario, condición observable, alcance excluido, dependencias y evidencia futura. Una métrica de clic no demuestra que el resultado apareció. Diferencia estado diseñado, escrito, conectado, observado y retirado.</p><aside><b>Caso propuesto · </b>Clasificar una función con servidor escrito y pantalla simulada. Debe permanecer pendiente de integración y de evidencia, aunque exista un botón.</aside><p><a href="https://create.roblox.com/docs/projects/client-server">Cliente y servidor</a> · <a href="https://create.roblox.com/docs/production/analytics/custom-events">Eventos personalizados</a> · <a href="https://create.roblox.com/docs/production/analytics/funnel-events">Embudos</a> · <a href="https://www.roblox.com/games/920587237/Adopt-Me">Adopt Me!</a> · <a href="https://www.playadopt.me/news/better-backpack">Uplift Games · Better Backpack</a> · <a href="https://docs.cloud.google.com/architecture/architecture-decision-records?hl=en">Google Cloud · Decisiones de arquitectura</a></p></details><details id="I02"><summary>I02 · Dirección de producción y relevos entre agentes</summary><h3>Selección por necesidad</h3><p>Deriva roles de los riesgos. Una recompensa duradera necesita diseño de reglas, propietario de datos, presentación y recuperación. Una ilustración aislada no necesita una economía. Cargar únicamente las guías relevantes evita decisiones contradictorias y trabajo duplicado.</p><aside><b>Caso propuesto · </b>Para un obby sin inventario, retirar rutas de comercio y conservar control, checkpoints y continuidad. Justificar cada dependencia que permanezca.</aside><h3>Responsabilidad única</h3><p>Distingue quien decide, implementa, consulta y recibe. Un agente puede cubrir varios roles. Nombrar un responsable por cambio no concede permisos de publicación o para invocar herramientas. Establece quién arbitra cuando arte y rendimiento difieren.</p><aside><b>Caso propuesto · </b>UI pide una copia local editable del inventario. Asignar al servidor la decisión de propiedad y a la vista el borrador pendiente. Documentar la frontera.</aside><h3>Paquete de relevo</h3><p>Incluye ID de función y decisión, versión base, archivos reservados, entradas, salida, restricciones, fallos esperados y preguntas. Devuelve diferencia, dependencias nuevas y evidencia pendiente. Reutiliza el diario del proyecto. No inicies colaboradores ni tareas externas por la mera existencia de roles.</p><aside><b>Caso propuesto · </b>Un especialista retoma con otra herramienta. Desde la ficha debe distinguir qué puede modificar y qué contrato pertenece a otro responsable.</aside><h3>Conflictos</h3><p>Si dos tareas cambian la misma estructura, acordar primero ejemplos de mensajes y valores por defecto. Serializar cambios incompatibles. Para trabajo independiente separar archivos, asignar integración final y comparar el estado base antes de combinar.</p><aside><b>Caso propuesto · </b>Un diseñador cambia ranuras de una a tres mientras UI supone una. Resolver la cardinalidad y una migración antes de modificar la representación.</aside><p><a href="https://create.roblox.com/docs/projects/client-server">Cliente y servidor</a> · <a href="https://create.roblox.com/docs/scripting/locations">Ubicación de scripts</a> · <a href="https://rojo.space/docs/v7/project-format/">Formato de proyecto Rojo</a> · <a href="https://docs.cloud.google.com/architecture/architecture-decision-records?hl=en">Google Cloud · Decisiones de arquitectura</a></p></details><details id="I03"><summary>I03 · Mapa de dependencias y arranque</summary><h3>Jerarquía de ejecución</h3><p>Mantén reglas privadas en ServerScriptService, definiciones compartidas sin secretos en ReplicatedStorage y enlaces de entrada en cliente. El árbol de Rojo asigna instancias, pero no asegura el orden de disponibilidad de dependencias dinámicas. Especifica requisito, plazo y sustituto.</p><aside><b>Caso propuesto · </b>Un consumidor recibe una instancia replicada sin los hijos esperados. Debe esperar solo lo necesario y mostrar una salida si el servicio no aparece.</aside><h3>Grafo de módulos</h3><p>Distingue dependencia de construcción y conexión de eventos. Evita require circular extrayendo contratos puros o inyectando una función. La caché de un ModuleScript pertenece a su entorno de ejecución. Compartir el archivo entre cliente y servidor no comparte su tabla mutable.</p><aside><b>Caso propuesto · </b>Dibujar A requiere B y B requiere A. Services.order debe detectar el ciclo declarado antes del primer inicio. Los require internos también necesitan diseño sin ciclos.</aside><h3>Composición</h3><p>Divide construcción, inicialización y exposición al tráfico. Services.start calcula orden, recoge limpiezas y deshace en orden inverso. El inicializador que falla debe retirar por sí mismo cualquier recurso adquirido antes de devolver su limpieza. Mantén esa zona pequeña y sin esperas implícitas.</p><aside><b>Caso propuesto · </b>Fallar después de iniciar datos y antes de abrir el remoto. No deben quedar conexiones de datos ni una interfaz aparentando disponibilidad.</aside><h3>Cierre</h3><p>Deja de aceptar solicitudes nuevas, cancela trabajos obsoletos, registra pendientes y libera suscripciones antes de retirar dependencias. Distingue muerte del personaje, salida del usuario y cierre del servidor. Un cierre tardío no sustituye el guardado periódico.</p><aside><b>Caso propuesto · </b>Dos señales solicitan apagar el mismo servicio. El segundo cierre no debe repetir la concesión ni fallar por un recurso ya liberado.</aside><p><a href="https://create.roblox.com/docs/scripting/locations">Ubicación de scripts</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/ModuleScript">ModuleScript</a> · <a href="https://create.roblox.com/docs/scripting/events/deferred">Eventos diferidos</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/DataModel">Cierre del servidor</a> · <a href="https://rojo.space/docs/v7/project-format/">Formato de proyecto Rojo</a></p></details><details id="I04"><summary>I04 · Autoridad y propiedad de estado</summary><h3>Fuente de verdad</h3><p>Separa definición de contenido, ejemplar poseído, conjunto equipado y representación. Para cada campo define único escritor, lectores, duración y recuperación. En Puente el servidor guarda el ID y refleja un atributo. La pantalla nunca autoriza el uso desde ese atributo.</p><aside><b>Caso propuesto · </b>Si desaparece la representación, el derecho sigue existiendo. Si desaparece el derecho, la siguiente resolución retira el efecto según política.</aside><h3>Identidad</h3><p>Usa ID de definición para catálogo, ID de instancia para propiedad, generación para vida y revisión para estado. Los índices de UI y nombres traducidos no identifican ejemplares. Reserva explícitamente cualquier valor centinela como none.</p><aside><b>Caso propuesto · </b>Cambiar idioma, ordenar la mochila y reaparecer mientras llega una respuesta. Ningún cambio debe equipar otro ejemplar de la misma especie.</aside><h3>Límite de confianza</h3><p>Deriva actor de OnServerEvent. Valida instancia de vida, elegibilidad, esquema, tamaño, finitud, frecuencia y reglas en servidor. Una posición replicada de una pieza simulada por el cliente requiere contexto adicional para decisiones competitivas.</p><aside><b>Caso propuesto · </b>Una solicitud con personaje ajeno, ID inesperado o revisión futura no crea derechos. Un descarte silencioso debe tener una vía de recuperación en la pantalla.</aside><h3>Modelo de lectura</h3><p>Proyecta un subconjunto apto para quien recibe. Una revisión ordena cambios del dominio que la emite. No compares relojes de inventario con contador de cinemáticas. Evita que eventos y atributos compitan por la misma actualización de vista.</p><aside><b>Caso propuesto · </b>El evento de equipo llega antes que el modelo visual replicado. La UI reconoce la selección y la representación se reconstruye cuando llegue el recurso.</aside><p><a href="https://create.roblox.com/docs/projects/client-server">Cliente y servidor</a> · <a href="https://create.roblox.com/docs/scripting/events/remote">Remotos</a> · <a href="https://create.roblox.com/docs/scripting/security/client-server-boundary">Frontera cliente-servidor</a> · <a href="https://create.roblox.com/docs/cloud-services/data-stores/player-data-purchasing">Sesiones y compras</a> · <a href="https://create.roblox.com/docs/physics/network-ownership">Propiedad de red</a></p></details><details id="I05"><summary>I05 · Contratos de integración y compatibilidad</summary><h3>Esquema explícito</h3><p>Describe dirección, versión, actor, intención, campos, límites, unidades, privacidad y significado de ausencia. Puente usa versión 1, personaje, verbo, secuencia, revisión base e ID. Una lectura pide estado actual sin modificarlo. Una escritura fija un valor deseado, no alterna a ciegas.</p><aside><b>Caso propuesto · </b>Repetir «equipar Bruma» debe conservar una sola selección. Repetir «alternar» podría invertir el resultado y exige otro contrato.</aside><h3>Respuesta</h3><p>Diferencia resultado aplicado, sin cambio, denegado, obsoleto, conflicto, inválido y resincronización. En cada caso indica si se consumió secuencia, si cambió revisión y quién puede reintentar. Acota los mensajes devueltos al cliente.</p><aside><b>Caso propuesto · </b>Una base antigua consume la siguiente secuencia bien formada pero no cambia revisión. La lectura de recuperación permite al jugador decidir de nuevo.</aside><h3>Transporte</h3><p>Usa comunicación local directa para lógica pura, señales para notificaciones y remotos para cruzar la frontera. Diseña respuesta diferida con caducidad si la interacción no puede quedar bloqueada. Los efectos prescindibles no deben sostener el estado crítico.</p><aside><b>Caso propuesto · </b>Una estela visual se pierde. La vida del enemigo debe converger por la ruta autoritativa. Una notificación duplicada no genera un segundo premio.</aside><h3>Evolución</h3><p>Añade campos opcionales con valores anteriores definidos. Para cambios incompatibles permite lectura de ambos formatos, migra emisores y retira el formato anterior cuando ya no sea necesario para revertir. Versiona el esquema persistido por separado.</p><aside><b>Caso propuesto · </b>Un cliente antiguo recibe una tercera ranura. Debe ocultar la función que no entiende sin enviar una escritura que borre las demás.</aside><p><a href="https://create.roblox.com/docs/scripting/events/remote">Remotos</a> · <a href="https://create.roblox.com/docs/scripting/security/client-server-boundary">Frontera cliente-servidor</a> · <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">AWS · Idempotencia</a> · <a href="https://martinfowler.com/bliki/ParallelChange.html">Fowler · Cambios compatibles</a></p></details><details id="I06"><summary>I06 · Ciclo de sesión, traslados y reaparición</summary><h3>Entrada</h3><p>Conecta altas y contempla jugadores ya presentes. Asocia cada carga a la sesión que la inició. Separa perfil cargando, disponible, solo lectura y error recuperable. Si falla la lectura duradera, no guardes datos provisionales sobre el perfil anterior.</p><aside><b>Caso propuesto · </b>El jugador sale antes de terminar la carga. El resultado tardío debe descartarse o liberar su reserva sin crear una sesión huérfana.</aside><h3>Vida del avatar</h3><p>Haz que inventario y progreso sobrevivan a la muerte cuando lo requiera el diseño. Los anclajes, controles y efectos físicos son de la vida actual. Desconecta Died y referencias anteriores, y espera el nuevo Humanoid con una salida explícita.</p><aside><b>Caso propuesto · </b>Un golpe preparado para la vida anterior no afecta al nuevo cuerpo. La selección de mascota de la sesión se vuelve a consultar.</aside><h3>Cambio de lugar</h3><p>Distingue solicitud, inicio, llegada y confirmación. Lleva datos sensibles en servicios autorizados. Trata información del traslado como contexto que debe verificarse. Define relevo de sesión, plaza y recuperación si la partida anterior continúa.</p><aside><b>Caso propuesto · </b>El transporte de un grupo falla para un miembro. Mantener una ruta de reingreso y no conceder dos veces el premio de entrada.</aside><h3>Desconexión y cierre</h3><p>Define qué es durable antes de confirmar. Para acciones valiosas documenta exclusividad, orden de escrituras y recuperación de resultado desconocido. La muestra Puente descarta datos al salir deliberadamente para no habilitar servicios en un ejemplo.</p><aside><b>Caso propuesto · </b>Distinguir reconexión a otro servidor de reaparecer en el mismo. Solo la segunda conserva el equipo del ejemplo.</aside><p><a href="https://create.roblox.com/docs/cloud-services/data-stores/player-data-purchasing">Sesiones y compras</a> · <a href="https://create.roblox.com/docs/cloud-services/data-stores/best-practices">Persistencia</a> · <a href="https://create.roblox.com/docs/cloud-services/data-stores-vs-memory-stores">Datos temporales y durables</a> · <a href="https://create.roblox.com/docs/projects/teleport">Teletransporte</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/Player">Player</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/Players">Players</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/DataModel">Cierre del servidor</a></p></details><details id="I07"><summary>I07 · Una función conectada de principio a fin</summary><h3>Entrada y vista</h3><p>La vista emite la intención sobre un ID estable y deja visible cómo volver. El controlador conserva pendiente, última revisión y solicitud. Un cambio de pantalla no debe cancelar por accidente una operación ya recibida por servidor.</p><aside><b>Caso propuesto · </b>Abrir mochila, elegir compañero y cerrar antes de recibir respuesta. La selección se actualiza sin reabrir la mochila.</aside><h3>Decisión autoritativa</h3><p>Verifica versión, identidad de vida y frecuencia. En Equipment.apply resuelve el orden y la propiedad de forma síncrona. Solo changed habilita la actualización del atributo de presentación. La función no emite compras ni concesiones.</p><aside><b>Caso propuesto · </b>Dos solicitudes idénticas devuelven estado compatible, pero una sola produce el cambio. Un ID inexistente se rechaza aunque la UI lo muestre.</aside><h3>Consumo y reconstrucción</h3><p>Un servicio de compañero real debería reconciliar ID deseado y modelo actual, reutilizar coincidencias, retirar instancias huérfanas y comprobar generación tras cargar arte. La muestra se detiene en atributo y HUD. Ni crea el NPC ni activa habilidades.</p><aside><b>Caso propuesto · </b>Si falla el modelo, usar retrato o nombre de sustitución. La falta de arte no descuenta el objeto ni otorga más poder.</aside><h3>Medición</h3><p>Distingue intención, aceptación del servidor, cambio visible y primer uso. Define denominador por actor o por intento coherente y registra versión de función. No trates una reapertura como otra concesión. Puente no envía telemetría real.</p><aside><b>Caso propuesto · </b>Una respuesta de servidor aceptada sin confirmación visual indica una brecha de presentación. Mantenerla separada de una denegación por propiedad.</aside><p><a href="https://create.roblox.com/docs/scripting/events/remote">Remotos</a> · <a href="https://create.roblox.com/docs/cloud-services/data-stores/player-data-purchasing">Sesiones y compras</a> · <a href="https://create.roblox.com/docs/production/analytics/custom-events">Eventos personalizados</a> · <a href="https://create.roblox.com/docs/production/analytics/funnel-events">Embudos</a> · <a href="https://create.roblox.com/docs/ui/buttons">Roblox · Botones</a> · <a href="https://www.roblox.com/games/920587237/Adopt-Me">Adopt Me!</a></p></details><details id="I08"><summary>I08 · Concurrencia, duplicados y fallos parciales</summary><h3>Orden</h3><p>Secuencia ordena intentos y revisión ordena mutaciones. En Puente se conserva el último intento por sesión. Un duplicado más antiguo exige lectura. No es un libro de recibos duradero. Se requiere otra estructura para compras con reintentos entre servidores.</p><aside><b>Caso propuesto · </b>Enviar secuencias 1, 1, 3 y 2. La repetición no vuelve a mutar y el salto de 3 solicita resincronización antes de continuar con 2.</aside><h3>Plazos</h3><p>Timeout significa resultado desconocido. Separa cerrar presentación de confirmar el cambio. En el ejemplo tras tres segundos el botón pasa a consulta. Para fallos transitorios admite solo reintentos acotados de operaciones seguras, con espera creciente y variación.</p><aside><b>Caso propuesto · </b>Un servidor aplica el cambio justo al vencer el plazo. Leer antes de volver a escribir evita alternar o devolver un objeto de manera errónea.</aside><h3>Secciones críticas</h3><p>Antes de ceder ejecución toma versión y reserva. Al reanudar compara ambas. En UpdateAsync una transformación repetible no debe disparar efectos externos. Serializa escrituras por entidad y evita que una respuesta vieja sobrescriba una versión reciente.</p><aside><b>Caso propuesto · </b>Insertar una segunda modificación mientras se espera una lectura. La primera debe recalcular desde estado vigente o devolver conflicto.</aside><h3>Compensación</h3><p>Para operaciones distribuidas registra intención durable, pasos confirmados y una acción compensatoria por frontera. Una saga es un patrón de coordinación, no una transacción atómica entre perfiles. Si devolver automáticamente duplica propiedad, deriva el caso a conciliación.</p><aside><b>Caso propuesto · </b>Un intercambio descuenta al primer jugador y el segundo servidor deja de responder. Congelar las reservas y resolver desde un registro estable, sin conceder por mera ausencia de respuesta.</aside><p><a href="https://create.roblox.com/docs/scripting/events/deferred">Eventos diferidos</a> · <a href="https://create.roblox.com/docs/cloud-services/data-stores/player-data-purchasing">Sesiones y compras</a> · <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">AWS · Idempotencia</a> · <a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/rel05-bp03.html">AWS · Reintentos</a> · <a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/saga">Microsoft · Saga</a></p></details><details id="I09"><summary>I09 · Contenido, permisos y presentación</summary><h3>Manifiesto</h3><p>Registra ID lógico, recurso, variante de calidad, propietario, permisos, versión, tamaño esperado, pivote, escala, anclajes, icono y clave traducible. Vincula a la versión del catálogo. Un modelo retirado puede seguir siendo propiedad válida.</p><aside><b>Caso propuesto · </b>Sustituir el modelo por otro con distinto origen. Documentar ajustes de anclaje y cámara antes de propagarlo a todas las variantes.</aside><h3>Investigación visual</h3><p>Partir de referencias del proyecto, Pinterest si está permitido, imágenes de construcción, movimiento y fuente original. Guardar qué forma, valor, ángulo y ritmo se trasladan. Para una mascota, comparar silueta del icono, cuerpo, sombra y animación con cámara de juego.</p><aside><b>Caso propuesto · </b>Una miniatura promete una cola luminosa ausente en juego. Cambiar la pieza promocional o declarar la dependencia pendiente. No presentar un concepto como contenido habilitado.</aside><h3>Carga y streaming</h3><p>Distingue llegada de instancia y disponibilidad del contenido. Precarga solo activos necesarios para el primer gesto, fuera de tareas críticas de render. Prepara una alternativa local y descarta resultados si cambia la entidad. No trates una descarga de streaming como destrucción lógica.</p><aside><b>Caso propuesto · </b>La mascota sale del radio y regresa. Debe volver una representación por ID, conservando la propiedad y sin repetir su ceremonia de obtención.</aside><h3>Marcadores</h3><p>Vincula animación, sonido, partículas y texto a una identidad de acción. Los marcadores orientan señales locales. La recompensa la resuelve el servicio autorizado. El contenido traducido debe poder crecer sin cambiar la clave funcional.</p><aside><b>Caso propuesto · </b>Una animación nueva carece de la marca de impacto. El estado de juego sigue siendo correcto y la vista muestra una alternativa legible.</aside><p><a href="https://create.roblox.com/docs/projects/assets/packages">Paquetes</a> · <a href="https://create.roblox.com/docs/projects/assets">Activos</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/ContentProvider">ContentProvider</a> · <a href="https://create.roblox.com/docs/workspace/streaming">Streaming</a> · <a href="https://create.roblox.com/docs/animation/events">Marcadores</a> · <a href="https://create.roblox.com/docs/production/localization">Roblox · Traducción</a> · <a href="https://www.playadopt.me/news/better-backpack">Uplift Games · Better Backpack</a></p></details><details id="I10"><summary>I10 · Capacidad, coste y crecimiento</summary><h3>Escenarios</h3><p>Parte de jugadores por servidor, compañeros por jugador, consultas por entidad y frecuencia. 24 jugadores con tres mascotas a cinco decisiones por segundo implican 360 decisiones por segundo. Eso no incluye navegación, render ni red. Es una previsión de trabajo.</p><aside><b>Caso propuesto · </b>Duplicar población y distinguir costes lineales de comparaciones entre todos los pares. Señalar la primera dependencia que supera su presupuesto propuesto.</aside><h3>Prioridad</h3><p>Reserva capacidad para autoridad, estado esencial y recuperación. Escalona percepción, agrupa presentaciones repetidas y reduce detalle cosmético lejano. Establece antigüedad máxima aceptable de información por tipo. Nunca reduzcas la fiabilidad del inventario para recuperar cuadros.</p><aside><b>Caso propuesto · </b>Una apertura de colección coincide con una oleada. Limitar celebraciones simultáneas y conservar todos los cambios de propiedad.</aside><h3>Distribución</h3><p>Crea una tabla por cliente, servidor y servicio externo con unidad, coste previsto, responsable y punto de medición. Antes de paralelizar, descarta trabajo innecesario. Para Actor usa datos independientes y respeta la seguridad de API por fase.</p><aside><b>Caso propuesto · </b>Si una decisión calculada en paralelo llega tras cambiar la escena, rechazar su versión antes de aplicar. Preparar comparación futura con ejecución serial.</aside><h3>Presupuesto de producción</h3><p>Una variante añade modelado, traducción, animaciones, catálogo, soporte y mantenimiento. Estima coste por familia y por excepción. Reserva tiempo para migraciones, retirada y soporte. Diferencia previsión de coste técnico de cifras medidas.</p><aside><b>Caso propuesto · </b>Una temporada exige veinte mascotas. Determinar cuáles comparten rig y movimientos, qué excepciones dominan el coste y qué recortar primero.</aside><p><a href="https://create.roblox.com/docs/cloud-services/data-stores-vs-memory-stores">Datos temporales y durables</a> · <a href="https://create.roblox.com/docs/performance-optimization/microprofiler">MicroProfiler</a> · <a href="https://create.roblox.com/docs/performance-optimization/test-on-hardware">Hardware objetivo</a> · <a href="https://create.roblox.com/docs/performance-optimization/microprofiler/task-scheduler">Planificador</a> · <a href="https://create.roblox.com/docs/scripting/multithreading">Paralelismo</a></p></details><details id="I11"><summary>I11 · Actualizaciones, migraciones y retirada</summary><h3>Cambios aditivos</h3><p>Clasifica cambios en datos, contrato de red, contenido y configuración. Primero lectores compatibles, después emisores, luego migración y por último retirada. Conserva la ruta anterior mientras haya servidores con el lector antiguo.</p><aside><b>Caso propuesto · </b>Migrar de equippedId a varias ranuras. Una escritura del formato anterior no debe descartar ranuras nuevas. Si no hay combinación segura, restringir temporalmente la escritura antigua.</aside><h3>Configuración</h3><p>Guarda versión, propietario, valor por defecto, ámbito y fecha de retirada de cada bandera. Una activación remota no instala código ausente. Mantén parámetros de una acción iniciada aunque otra versión llegue durante la ejecución.</p><aside><b>Caso propuesto · </b>Deshabilitar una habilidad mientras está activa. La anterior termina o se cancela según contrato y las nuevas quedan bloqueadas sin perder propiedad.</aside><h3>Reversión</h3><p>Distingue volver al código anterior de deshacer datos ya escritos. Diseña lectura conservadora y ruta de reparación. No sobrescribas perfiles modernos con copias antiguas para revertir una textura. Documenta decisión y autoridad para cada paso.</p><aside><b>Caso propuesto · </b>Un catálogo nuevo se retira con mascotas ya compradas. Mantener identificadores, acceso a derechos y alternativa visual compatible.</aside><h3>Dependencias ocultas</h3><p>Un cambio de pivote afecta cámara, animación, hitboxes y retratos. Uno de atributo puede afectar UI, economía y analítica. Une activos y consumidores por ID para que la solicitud de cambio revele lo que debe revisarse.</p><aside><b>Caso propuesto · </b>La presentación pasa de esfera a criatura alargada. Incluir navegación, radio, encuadre y presupuesto de copias entre los dependientes antes de estimar.</aside><p><a href="https://create.roblox.com/docs/cloud-services/data-stores/best-practices">Persistencia</a> · <a href="https://create.roblox.com/docs/projects/assets/packages">Paquetes</a> · <a href="https://create.roblox.com/docs/production/configs">Configuración dinámica</a> · <a href="https://martinfowler.com/bliki/ParallelChange.html">Fowler · Cambios compatibles</a></p></details><details id="I12"><summary>I12 · Memoria, entrega y aprendizaje</summary><h3>Decisión trazable</h3><p>Guarda ID, contexto, restricciones, alternativas, elección, consecuencias y cuándo reconsiderarla. Vincula el registro a una función y versión. Conserva la primera razón incluso si luego se sustituye. No marques como validado lo que solo está escrito.</p><aside><b>Caso propuesto · </b>Tras cambiar de asistente, localizar por qué se eligió sesión volátil y qué condición obligaría a introducir persistencia.</aside><h3>Mapa de estado</h3><p>Usa una fila por conexión, con productor, consumidor, versión, propietario, fallo y recuperación. Separa estado documental de evidencia de ejecución. Una ficha puede estar escrita y tener todas sus observaciones pendientes.</p><aside><b>Caso propuesto · </b>Una conexión depende de permiso de audio. Marcar el permiso pendiente y conservar guía de sustitución. No bloquear otra acción independiente.</aside><h3>Aprendizaje de errores</h3><p>Asocia cada síntoma a reproducción propuesta, causa conocida o hipótesis y corrección mínima. Para actualizaciones tardías revisa identidad, revisión y destino antes de alterar el tween. Evita extrapolar una corrección de un dominio a otro.</p><aside><b>Caso propuesto · </b>Si reaparece la ventana al cerrar, distinguir un callback antiguo de una escritura válida que actualizó el inventario. Conservar la incidencia abierta hasta que exista evidencia autorizada.</aside><h3>Cierre responsable</h3><p>Entrega lo cambiado, decisiones, archivos, límites, casos preparados y siguiente paso permitido. El usuario decide la ejecución. Las herramientas de CI, Studio, MCP y multijugador son fases separadas. Una guía de integración no inicia agentes ni publica.</p><aside><b>Caso propuesto · </b>Al cerrar la tarea sin permiso de ejecución, el registro indica pendiente y describe qué decisión dependería del resultado.</aside><p><a href="https://create.roblox.com/docs/production/analytics/custom-events">Eventos personalizados</a> · <a href="https://rojo.space/docs/v7/project-format/">Formato de proyecto Rojo</a> · <a href="https://create.roblox.com/docs/studio/testing-modes">Modos de Studio</a> · <a href="https://create.roblox.com/docs/studio/network-simulator">Simulador de red</a> · <a href="https://docs.cloud.google.com/architecture/architecture-decision-records?hl=en">Google Cloud · Decisiones de arquitectura</a></p></details></section><section class="chapters" id="control"><h2>32 · Player Controller, Locomotion &amp; Gameplay Camera Engineering</h2><details id="J01"><summary>J01 · Sensación de control y elección del motor</summary><h3>Verbo dominante</h3><p>Define qué debe dominar el jugador. Para un obby interesa leer el borde y anticipar la caída. En combate importa orientar el cuerpo sin perder al rival. En recolección, aproximarse y seleccionar sin sobrepasar el objeto. Las fichas de Tower of Hell y RIVALS sirven como referencias de género, no como evidencia de sus valores internos.</p><aside><b>Caso propuesto · </b>Especificar una curva para aterrizar sobre una plataforma y otra para desplazamiento lateral con mira. Explicar qué cambia y por qué.</aside><h3>Medidas de tacto</h3><p>Describe velocidad en studs por segundo, tiempo hasta el máximo, distancia de frenado, error lateral, giro de 180 grados y demora hasta respuesta visible. Para aceleración constante desde reposo, t=v/a y d=v²/(2a). A 12 con aceleración 24, t=0,5 y d=3. Valores ilustrativos.</p><aside><b>Caso propuesto · </b>Distinguir demora del dispositivo, espera de simulación y transición visual. Si el avatar se mueve pronto pero el pie tarda, la solución puede estar en animación.</aside><h3>Selección tecnológica</h3><p>Compara Humanoid y controles predeterminados, Character Controller Library y un motor propio. La documentación consultada presenta CCL en beta. Confirmar disponibilidad y compatibilidad en el proyecto cuando proceda. Para Puente se conserva el comportamiento normal del avatar y se entrega el motor plano como cálculo independiente.</p><aside><b>Caso propuesto · </b>Un proyecto existente usa controles propios de vehículo. Especificar cómo ceden el movimiento a pie sin habilitar dos escritores ni exigir una beta.</aside><h3>Ficha por modo</h3><p>Registra cámara, orientación, movimiento permitido, fuente de entrada, acción principal, corrección de red y responsable de salida. Las cifras de referencia pertenecen a un modo y dispositivo. Cambiar peso aparente sin revisar animación puede producir patinaje.</p><aside><b>Caso propuesto · </b>Describir qué ocurre al pasar de exploración a puntería y al cancelar. El modo anterior conserva solo las preferencias autorizadas, no una entrada retenida.</aside><p><a href="https://create.roblox.com/docs/reference/engine/classes/Humanoid">Humanoid</a> · <a href="https://create.roblox.com/docs/characters/character-controller-library">CCL</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/ControllerManager">ControllerManager</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/GroundController">GroundController</a> · <a href="https://www.celestegame.com/changelog.html">Celeste · Cambios de movimiento</a> · <a href="https://www.roblox.com/games/1962086868/Tower-of-Hell">Tower of Hell</a> · <a href="https://www.roblox.com/games/17625359962/RIVALS">RIVALS</a></p></details><details id="J02"><summary>J02 · Intención, dispositivos y arbitraje de entrada</summary><h3>Capa de acciones</h3><p>Define acciones semánticas Move, Look, Jump, Use, Aim y Cancel. Cada una indica valor, inicio, cambio, fin y cancelación. El sistema de acciones ofrece contextos y enlaces. Si se usa ContextActionService por compatibilidad, asigna un único dueño a cada intención y documenta cuándo la consume.</p><aside><b>Caso propuesto · </b>La misma tecla confirma un diálogo o interactúa en el mundo. Al abrir el menú el gesto solo debe llegar al consumidor con prioridad.</aside><h3>Stick y teclado</h3><p>Para magnitud m y zona muerta d, devuelve cero si m≤d. En otro caso usa la dirección normalizada multiplicada por (min(m,1)−d)/(1−d). Limita diagonales y aplica curvas después de la zona muerta. El desplazamiento de ratón ya acumulado y una velocidad angular de stick requieren integraciones distintas.</p><aside><b>Caso propuesto · </b>Con d=0,2 y m=0,6 la salida radial debe medir 0,5. Una diagonal de teclado debe medir como máximo 1. Comparar stick fino y giro máximo.</aside><h3>Táctil</h3><p>Distingue seguimiento de dedos por identidad, cámara y botón de acción. Un dedo que inicia arrastre sobre UI no debe girar la vista al cruzar el borde. Respeta áreas seguras, controles nativos y postura de pulgares. Ofrece alternativa a gestos complejos.</p><aside><b>Caso propuesto · </b>Mantener movimiento, girar y saltar con entradas solapadas. Al levantar un dedo los demás mantienen su función y la cámara no captura un toque de menú.</aside><h3>Cambio en caliente</h3><p>PreferredInput orienta glifos y ayudas. No equivale a desconectar dispositivos. Al perder foco, entrar en un campo de texto o cambiar contexto, cancela acciones retenidas y limpia deltas. Diferencia botón mantenido de preferencia persistente.</p><aside><b>Caso propuesto · </b>Conectar un mando durante carga de ataque y después abrir chat. No disparar al recuperar foco. Volver a mostrar la acción correcta sin duplicar enlaces.</aside><p><a href="https://create.roblox.com/docs/input/input-action-system">Sistema de acciones</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/InputContext">InputContext</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/InputAction">InputAction</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/ContextActionService">ContextActionService</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/UserInputService">UserInputService</a> · <a href="https://create.roblox.com/docs/input/mobile">Controles móviles</a> · <a href="https://create.roblox.com/docs/input/gamepad">Mando</a> · <a href="https://create.roblox.com/docs/ui/buttons">Roblox · Botones</a></p></details><details id="J03"><summary>J03 · Estados del jugador y propiedad compartida</summary><h3>Capas independientes</h3><p>Distingue vida, locomoción, habilidad, foco y cámara. Evita un estado por combinación posible. Una tabla de prioridades decide quién escribe el canal y quién recibe acciones. En Puente el orden local es muerte, plano, mochila, apuntado, juego. No es una regla de todos los géneros.</p><aside><b>Caso propuesto · </b>Abrir el menú al apuntar. El apuntado retenido se cancela. Sobreponer un plano y volver. El menú sigue ahí y no se dispara al cerrar.</aside><h3>Tokens de propiedad</h3><p>Al adquirir un canal emite un identificador único. La liberación compara el identificador actual y descarta callbacks obsoletos. Nunca reinicies el contador al cambiar de vida. Recalcula el siguiente dueño desde las solicitudes vigentes.</p><aside><b>Caso propuesto · </b>Iniciar un plano, omitirlo e iniciar otro. El temporizador del primero no puede acabar el segundo aunque los dos sean del mismo tipo.</aside><h3>Interrupciones</h3><p>Para cada par de estados especifica permitir, aplazar, cancelar o mezclar. Define qué se conserva al cancelar. No dejes que una notificación promocional robe cámara durante un salto de precisión. Si hay un menú de sistema, el juego debe respetar su foco.</p><aside><b>Caso propuesto · </b>Una esquiva empieza al abrirse una mochila. Documentar el punto de compromiso y qué componente decide gasto y liberación de controles.</aside><h3>Vida y limpieza</h3><p>Suscribe CharacterAdded y CharacterRemoving y trata el personaje ya existente. Tras esperar Humanoid vuelve a comparar la instancia. Libera cámara, señales y restricciones ligadas a la vida anterior. Si el personaje aún no existe, ofrece un estado de espera recuperable.</p><aside><b>Caso propuesto · </b>Muerte durante cinemática con mochila pendiente. La respuesta antigua no toca la vida nueva. El dato válido de sesión vuelve por lectura actual.</aside><p><a href="https://create.roblox.com/docs/reference/engine/classes/Player">Player</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/InputContext">InputContext</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/ContextActionService">ContextActionService</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/Camera">Camera</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/GuiService">GuiService</a></p></details><details id="J04"><summary>J04 · Movimiento base, orientación y pendientes</summary><h3>Espacios de referencia</h3><p>Proyecta frente de cámara sobre el plano de movimiento, normalízalo y calcula derecha perpendicular. Si mira casi vertical, utiliza el último frente horizontal válido. Convierte intención local a coordenadas de mundo una vez. Locomotion.step espera componentes X y Z ya transformadas.</p><aside><b>Caso propuesto · </b>Girar la cámara 90 grados manteniendo adelante. Determinar si debe cambiar el rumbo instantáneamente o conservarlo hasta soltar según género.</aside><h3>Aceleración vectorial</h3><p>Avanza desde velocidad actual hacia velocidad deseada como máximo a×dt en longitud vectorial. Diferencia aceleración, freno y control aéreo. Limitar cada eje por separado cambia el módulo según la diagonal. Separa velocidad relativa del soporte.</p><aside><b>Caso propuesto · </b>Invertir desde carrera máxima. Describir si debe frenar a cero antes de acelerar o girar con impulso. Un pico temporal no debe crear velocidad superior a la deseada por interpolación.</aside><h3>Giro y strafe</h3><p>En exploración el cuerpo puede orientarse al avance. Con mira puede seguir al objetivo mientras se desplaza lateralmente. Humanoid.AutoRotate y el controlador de orientación no deben competir. Calcula el arco corto con atan2 del producto cruzado y el escalar sobre el plano.</p><aside><b>Caso propuesto · </b>Cambiar de 179 grados a −179. La transición debería recorrer dos grados por la ruta corta. Al liberar la mira devolver la política anterior solo si conserva propiedad.</aside><h3>Pendientes</h3><p>Para normal unitaria n y dirección d, proyecta d−n(d·n). Reescalar después conserva rapidez tangencial pero cambia avance horizontal. Decide límite de inclinación, deslizamiento y transición en crestas. Evita normalizar cuando la proyección se anula.</p><aside><b>Caso propuesto · </b>Subir en diagonal y cambiar de una rampa al suelo. Si aumenta la velocidad, localizar suma doble de velocidad o compensación de pendiente.</aside><p><a href="https://create.roblox.com/docs/reference/engine/classes/Humanoid">Humanoid</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/ControllerManager">ControllerManager</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/GroundController">GroundController</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/BasePart">BasePart</a> · <a href="https://create.roblox.com/docs/physics/assemblies">Ensamblajes</a> · <a href="https://gafferongames.com/post/fix_your_timestep/">Gaffer · Paso temporal</a></p></details><details id="J05"><summary>J05 · Salto, tolerancias y caída</summary><h3>Diseño de arco</h3><p>En trayectoria balística sin fuerza adicional, gravedad positiva g y altura h dan velocidad inicial √(2gh) y tiempo de subida v/g. Para definir altura y tiempo de subida, g=2h/t² y v=2h/t. Un controlador existente puede añadir fuerzas. No cambies la gravedad global para una sola habilidad.</p><aside><b>Caso propuesto · </b>Con h=4 y t=0,4, el modelo ideal requiere g=50 y v=20. Documentar cómo se traduce al controlador elegido sin asegurar ese resultado en el motor.</aside><h3>Salida de borde</h3><p>Registra el instante de transición de apoyo a aire. Permite un salto durante una tolerancia breve si sigue armado. Consumir una vez y rearmar tras recuperar apoyo válido. Distingue caminar fuera de plataforma de expulsión, teletransporte o caída forzada.</p><aside><b>Caso propuesto · </b>Con gracia de 0,125 s y salida en t=1, el ejemplo acepta 1,125. Una segunda pulsación sin aterrizar no activa otro salto.</aside><h3>Entrada anticipada</h3><p>Guarda la pulsación, no el estado sostenido, y consúmela al aterrizar dentro de la ventana. Cancela la cola al abrir menú o perder foco según política. Si un sensor oscila al borde, usa estabilidad de apoyo antes de rearmar.</p><aside><b>Caso propuesto · </b>Pulsar 0,1 s antes del suelo con ventana 0,125. Debe dispararse una vez. Si hay una interrupción entre pulsación y aterrizaje el salto no debe sobrevivir al menú.</aside><h3>Altura variable y aterrizaje</h3><p>Para salto variable define qué ocurre al soltar durante el ascenso. Limita la influencia aérea y separa aterrizaje visual de daño por caída. Calcula impacto relativo al soporte con estado autorizado y excluye estados como natación o transporte previsto.</p><aside><b>Caso propuesto · </b>Aterrizar en una plataforma ascendente y otra descendente. El efecto debe responder a velocidad relativa. No generar dos eventos al pasar inmediatamente de suelo a carrera.</aside><p><a href="https://create.roblox.com/docs/reference/engine/classes/Humanoid">Humanoid</a> · <a href="https://create.roblox.com/docs/reference/engine/enums/HumanoidStateType">Estados de Humanoid</a> · <a href="https://create.roblox.com/docs/characters/character-controller-library">CCL</a> · <a href="https://www.celestegame.com/changelog.html">Celeste · Cambios de movimiento</a> · <a href="https://gafferongames.com/post/fix_your_timestep/">Gaffer · Paso temporal</a></p></details><details id="J06"><summary>J06 · Plataformas, obstáculos y modos ambientales</summary><h3>Escalones y techos</h3><p>Consulta frente, espacio superior y suelo de destino con una envolvente parecida al avatar. Un rayo puntual puede pasar por un hueco imposible. Considera solapamiento inicial por separado, pues un barrido desde dentro puede no detectar esa pieza.</p><aside><b>Caso propuesto · </b>Diseñar escalón justo bajo el límite y techo bajo. Aunque exista apoyo encima, rechazar la subida si el volumen no cabe o la salida queda encerrada.</aside><h3>Plataformas móviles</h3><p>Usa velocidad en el punto de contacto, incluida la rotación, mediante GetVelocityAtPosition cuando corresponda. Para plataformas animadas por transformaciones puede ser necesario conservar el punto local y obtener el delta de pose. No sumes de nuevo la herencia que ya aporta el motor.</p><aside><b>Caso propuesto · </b>En un disco que gira, el borde y el centro tienen velocidades diferentes. Separar el desplazamiento relativo del personaje de la velocidad que se hereda al despegar.</aside><h3>Agua y escalada</h3><p>Define condiciones de entrada y salida distintas para evitar cambios de estado en la orilla. Natación necesita eje vertical y límites de cámara. Escalada necesita superficie válida, normal, salida superior y forma de soltar. Conserva atajos accesibles.</p><aside><b>Caso propuesto · </b>Entrar y salir del agua manteniendo salto. Determinar si asciende o salta y cómo se limpia la intención. Una escalera retirada debe devolver un estado válido.</aside><h3>Agarres y portales</h3><p>Para salientes busca borde, punto de manos, espacio de torso y superficie final. Guarda ancla relativa si el soporte se mueve. Ante un traslado invalida contactos, velocidad heredada y temporizadores que pertenecen al lugar anterior.</p><aside><b>Caso propuesto · </b>Destruir la cornisa mientras se reproduce la subida. Cancelar restricciones y devolver control. Nunca resolver el agarre en coordenadas antiguas.</aside><p><a href="https://create.roblox.com/docs/reference/engine/classes/Humanoid">Humanoid</a> · <a href="https://create.roblox.com/docs/reference/engine/enums/HumanoidStateType">Estados de Humanoid</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/BasePart">BasePart</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/WorldRoot">WorldRoot</a> · <a href="https://create.roblox.com/docs/workspace/raycasting">Rayos</a> · <a href="https://create.roblox.com/docs/workspace/collisions">Colisiones</a></p></details><details id="J07"><summary>J07 · Carrera, dash, esquiva y fuerzas externas</summary><h3>Carrera</h3><p>Distingue intención de correr, permiso, consumo y velocidad real. Define prioridad respecto a apuntar, nadar, transportar y aturdimiento. Si el cansancio modifica progresión o competición, conserva su autoridad en servidor. La UI puede anticipar consumo con reconciliación.</p><aside><b>Caso propuesto · </b>El jugador activa carrera sobre plataforma móvil. El gasto se calcula por política de esfuerzo propio, sin convertir todo desplazamiento del soporte en carrera.</aside><h3>Dash</h3><p>Elige distancia, duración, curva, fuente de orientación y reglas de cancelación. Barre el volumen hasta el siguiente tramo, respeta margen y corta al primer obstáculo permitido. No diseñes un desplazamiento que atraviese paredes porque la animación dure más.</p><aside><b>Caso propuesto · </b>Una puerta se cierra entre dos pasos. El recorrido termina antes de la barrera. El efecto visual debe ajustarse al destino alcanzado.</aside><h3>Deslizamiento y esquiva</h3><p>Separa altura aparente de hitbox autorizada. Antes de volver a la postura erguida comprueba espacio. La invulnerabilidad de esquiva necesita inicio, fin y reloj independientes de la pose visible. Define interacción con pendientes.</p><aside><b>Caso propuesto · </b>Termina un deslizamiento bajo un techo. El estado no puede obligar a atravesarlo. Si una esquiva se cancela, el reloj de inmunidad sigue el contrato indicado.</aside><h3>Empuje y aturdimiento</h3><p>Para impulso instantáneo usa masa del ensamblaje y cambio de velocidad. Para fuerzas sostenidas usa un componente de duración acotada. Protege fuerzas externas del controlador que reescribe velocidad cada paso. Solo el dueño retira sus restricciones.</p><aside><b>Caso propuesto · </b>Un empuje interrumpe una carga mientras se mantiene un stick. No cancelar el impulso con la orden de marcha ni reactivar la carga al finalizar el aturdimiento.</aside><p><a href="https://create.roblox.com/docs/scripting/security/client-server-boundary">Frontera cliente-servidor</a> · <a href="https://create.roblox.com/docs/physics/assemblies">Ensamblajes</a> · <a href="https://create.roblox.com/docs/physics/mover-constraints">Fuerzas y restricciones</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/WorldRoot">WorldRoot</a> · <a href="https://create.roblox.com/docs/physics/network-ownership">Propiedad de red</a> · <a href="https://create.roblox.com/docs/animation/events">Marcadores</a></p></details><details id="J08"><summary>J08 · Cámara jugable, encuadre y oclusión</summary><h3>Familias de cámara</h3><p>Primera persona exige visibilidad de manos y horizonte estable. Tercera persona necesita pivote y distancia. Hombro necesita lado y línea de acción. Cenital necesita frente de movimiento definido y lectura de obstáculos. Escoge por lo que debe verse en el momento de decidir.</p><aside><b>Caso propuesto · </b>En una tienda social preservar rostro y vestuario. En un obby priorizar borde y destino del salto. El mismo campo de visión puede servir mal a ambos.</aside><h3>Propiedad y orden</h3><p>Una cámara Scriptable requiere pose y Focus actualizados. Guarda tipo, sujeto, campo y pose al adquirir. Vincula render con nombre y prioridad explícitos. Si CurrentCamera cambia, limpia el enlace propio y evita modificar una cámara ajena. Puente presupone un solo escritor de cámaras personalizadas.</p><aside><b>Caso propuesto · </b>Abrir un plano, cambiar cámara y omitir. El temporizador anterior no puede restaurar un sujeto destruido. Si otro sistema ya escribe Scriptable, negociar propiedad antes de integrarlo.</aside><h3>Oclusión</h3><p>Desde el pivote hasta el ojo ideal, usa barrido con radio, excluye al avatar y revisa la política de capas. Retrae inmediatamente hasta la distancia de impacto menos margen. Relaja la extensión con 1−exp(−k·dt). Para inicio dentro de un muro se necesita consulta adicional o salida segura.</p><aside><b>Caso propuesto · </b>Con ojo a ocho studs y choque a dos, margen 0,25, el modelo limita a 1,75. Al retirar el obstáculo debe extender sin atravesar otro más cercano.</aside><h3>Composición adaptable</h3><p>Relaciona altura del sujeto, distancia y ángulo vertical. Para altura h centrada que llena el encuadre, distancia aproximada h/(2 tan(θ/2)). Considera FieldOfViewMode, viewport, controles táctiles y espacio para mirar hacia delante. Evita movimientos de cámara impuestos en VR.</p><aside><b>Caso propuesto · </b>Pasar de horizontal a vertical con el mismo objetivo. Comprobar en el plan que la selección no queda tras botones. En VR preferir las políticas de seguimiento específicas de la plataforma.</aside><p><a href="https://create.roblox.com/docs/reference/engine/classes/WorldRoot">WorldRoot</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/Camera">Camera</a> · <a href="https://create.roblox.com/docs/workspace/camera">Controles de cámara</a> · <a href="https://create.roblox.com/docs/reference/engine/enums/DevCameraOcclusionMode">Oclusión</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/RunService">RunService</a> · <a href="https://media.gdcvault.com/gdc05/slides/GD_Haigh-Hutchinson_FundamentalsReal-TimeCameraDesign2.pdf">GDC · Cámaras en tiempo real</a> · <a href="https://create.roblox.com/docs/tutorials/use-case-tutorials/input-and-camera/control-the-users-camera">Roblox · Control de cámara</a></p></details><details id="J09"><summary>J09 · Puntería, selección y asistencia</summary><h3>Rayo de intención</h3><p>Distingue coordenadas de pantalla y viewport, con sus márgenes. Proyecta desde el punto real de mira y deriva destino candidato. Contrasta después desde el origen físico de la herramienta. La cámara al hombro puede ver algo que el arma no alcanza.</p><aside><b>Caso propuesto · </b>El jugador asoma la cámara por una esquina. Si la boca del arma sigue bloqueada, la resolución debe respetar el obstáculo y ofrecer feedback.</aside><h3>Clasificación</h3><p>Filtra vida, equipo, rango y visibilidad antes de puntuar. Combina error angular, distancia y continuidad. Para cambio manual elige candidatos en la mitad de pantalla indicada. Usa desempate estable y margen para no saltar de un rival al otro.</p><aside><b>Caso propuesto · </b>Dos objetivos se cruzan frente al centro. Mantener el elegido mientras siga válido y el cambio no supere el umbral. Un objetivo retirado pierde la reserva de inmediato.</aside><h3>Pérdida de objetivo</h3><p>Define tolerancia visual a oclusión breve, cancelación por distancia y transición al encuadre libre. Un indicador de memoria no concede visión del estado oculto. Conserva control voluntario para cancelar el bloqueo.</p><aside><b>Caso propuesto · </b>El objetivo atraviesa una pared y aparece otro detrás del jugador. Evitar giro automático de 180 grados. Interrumpir el seguimiento si el jugador mueve manualmente la vista.</aside><h3>Asistencia</h3><p>Separa reducción de sensibilidad cercana al objetivo, ayuda angular limitada y elección automática. Acota fuerza, ángulo, duración y modos permitidos. No cambies alcance ni autoridad del impacto. Puente solo aproxima la vista, sin elegir blancos.</p><aside><b>Caso propuesto · </b>Registrar casos de sobrecorrección, cambio accidental e interferencia con habilidades. Comparar por dispositivo y ofrecer desactivación independiente.</aside><p><a href="https://create.roblox.com/docs/scripting/security/client-server-boundary">Frontera cliente-servidor</a> · <a href="https://create.roblox.com/docs/performance-optimization/test-on-hardware">Hardware objetivo</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/WorldRoot">WorldRoot</a> · <a href="https://create.roblox.com/docs/workspace/raycasting">Rayos</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/Camera">Camera</a> · <a href="https://www.roblox.com/games/17625359962/RIVALS">RIVALS</a></p></details><details id="J10"><summary>J10 · Animación, contacto y locomoción física</summary><h3>Velocidad relativa</h3><p>Resta la velocidad del soporte antes de estimar la marcha. Proyecta sobre el plano tangente y usa histéresis en los umbrales de reposo. Una cinta transportadora puede mover al personaje inmóvil sin requerir pasos.</p><aside><b>Caso propuesto · </b>Un jugador quieto sobre plataforma desplazándose debe conservar reposo. Si camina contra la cinta, puede permanecer en el mismo lugar mientras anima el paso.</aside><h3>Fase y distancia</h3><p>Para distancia de ciclo L y velocidad relativa v, avanza fase en v·dt/L módulo uno. En una transición conserva el apoyo equivalente. Si un pie patina ajusta primero la correspondencia entre zancada y distancia, antes de suavizar la mezcla.</p><aside><b>Caso propuesto · </b>En el ejemplo de pixel art de Bruma, una pose de apoyo retrocede dos píxeles por dibujo. Localizar cuánto aporta el avance del cuerpo y cuánto el desplazamiento del fondo antes de traducir a studs.</aside><h3>IK y apoyos</h3><p>Muestrea suelo bajo los pies, filtra cambios pequeños de normal y limita alcance de articulación. Activa corrección durante apoyo y retírala en vuelo. Si una superficie sale del streaming, baja el peso y conserva una pose válida.</p><aside><b>Caso propuesto · </b>Un pie está en escalón y el otro en suelo. Si la pelvis se desplaza demasiado, reducir objetivo o alcance. No usar la corrección de pies como sustituto de colisión.</aside><h3>Relojes</h3><p>Asigna un solo productor de desplazamiento. Separa animación in situ, movimiento de raíz y física. Un marcador puede disparar polvo o sonido con identidad de paso. Evita reproducir efectos irreversibles en cada recálculo de predicción.</p><aside><b>Caso propuesto · </b>Una corrección devuelve al personaje a un cuadro con marcador de paso. El pie debe converger sin duplicar sonidos ni modificar daño.</aside><p><a href="https://create.roblox.com/docs/reference/engine/classes/Humanoid">Humanoid</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/BasePart">BasePart</a> · <a href="https://create.roblox.com/docs/physics/assemblies">Ensamblajes</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/RunService">RunService</a> · <a href="https://create.roblox.com/docs/animation/inverse-kinematics">IK</a> · <a href="https://create.roblox.com/docs/animation/events">Marcadores</a></p></details><details id="J11"><summary>J11 · Red, predicción y recuperación del jugador</summary><h3>Modelo de autoridad</h3><p>Distingue validación de acciones en servidor de la modalidad específica de autoridad del servidor del motor. Esta última tiene requisitos de configuración y simulación. No la habilites por defecto desde una skill. Documenta qué predice el cliente y quién confirma cada consecuencia.</p><aside><b>Caso propuesto · </b>Un impulso por habilidad modifica posición y energía. El cliente puede anticipar señal visual, pero una posición replicada por sí sola no acredita elegibilidad.</aside><h3>Comandos y reconciliación</h3><p>Para un motor propio identifica secuencia, vida y paso. Limita historial. Al recibir estado confirmado elimina entradas reconocidas y reevalúa las pendientes compatibles. No sumes otra corrección personalizada encima de un motor que ya la realiza sin definir responsabilidades.</p><aside><b>Caso propuesto · </b>El servidor rechaza un dash por aturdimiento desconocido localmente. Restaurar estado confirmado, retirar el efecto pendiente y descartar la intención inválida.</aside><h3>Streaming y referencias</h3><p>Un objetivo ausente del cliente puede seguir activo en servidor. Distingue ausencia, muerte y sustitución de instancia. Evita mantener la cámara siguiendo una referencia destruida. Al volver a cargar usa identidad estable y política de reanudación.</p><aside><b>Caso propuesto · </b>El seguimiento de una mascota se interrumpe por descarga. Devolver la vista al personaje sin borrar la selección. Si vuelve el modelo, evitar un salto de cámara inesperado.</aside><h3>Reaparición</h3><p>Invalida entradas almacenadas, contactos, restricciones, puntería, bloqueos y promesas de la vida anterior. Reconstruye controles locales después de identificar el nuevo personaje. No confundas persistencia de interfaz con autorización para conservar objetivos físicos.</p><aside><b>Caso propuesto · </b>Muerte durante una pantalla de inventario y respuesta tardía del servidor. La UI nueva pide una lectura de la sesión. El menú y la cámara anteriores no recuperan propiedad.</aside><p><a href="https://create.roblox.com/docs/projects/client-server">Cliente y servidor</a> · <a href="https://create.roblox.com/docs/scripting/security/client-server-boundary">Frontera cliente-servidor</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/Player">Player</a> · <a href="https://create.roblox.com/docs/workspace/streaming">Streaming</a> · <a href="https://create.roblox.com/docs/studio/network-simulator">Simulador de red</a> · <a href="https://create.roblox.com/docs/physics/network-ownership">Propiedad de red</a> · <a href="https://create.roblox.com/docs/projects/server-authority">Autoridad de servidor</a> · <a href="https://create.roblox.com/docs/projects/server-authority/techniques">Predicción y corrección</a></p></details><details id="J12"><summary>J12 · Accesibilidad, perfiles y continuidad del control</summary><h3>Perfiles</h3><p>Configura sensibilidad horizontal, vertical, inversión, zona muerta, curva, comportamiento de mantener o alternar y vibración por dispositivo. Explica valores por defecto y restablecimiento. Conserva preferencias del usuario separadas del estado transitorio.</p><aside><b>Caso propuesto · </b>Un jugador alterna entre mando y ratón. No aplicar la sensibilidad del stick a deltas de ratón. Recuperar la configuración de cada dispositivo sin reactivar una acción retenida.</aside><h3>Confort</h3><p>Distingue sacudida, balanceo de marcha, cambio de FOV, oscilación del horizonte y giro automático. Respeta ReducedMotionEnabled y una opción propia para reducir efectos. En Puente se inmoviliza el barrido lateral, pero la cámara aún sigue al avatar.</p><aside><b>Caso propuesto · </b>Desactivar movimiento ornamental y sonido. Una advertencia sigue siendo reconocible por forma y texto. Si queda incomodidad, proponer transición fija o permitir omitir.</aside><h3>Alcanzabilidad</h3><p>Reserva salida visible por dispositivo, gestos alternativos, navegación secuencial y tamaños compatibles con texto ampliado. Evita exigir pulsación larga y giro de cámara simultáneos. Reasigna foco si la opción seleccionada desaparece sin robar foco de otras interfaces.</p><aside><b>Caso propuesto · </b>El mando abre una ficha y después un plano. El control Omitir debe ser alcanzable. Al terminar, devolver selección a una opción existente y no al botón ya destruido.</aside><h3>Evidencia y aprendizaje</h3><p>Propón medir giros no deseados, saltos descartados por causa, recuperación de cámara y abandono por dispositivo sin grabar entradas privadas. Vincula incidentes con la versión de controlador y contexto. Conserva observaciones solo cuando existan.</p><aside><b>Caso propuesto · </b>Separar defecto de control, elección artística y dato faltante. Preparar una reproducción mínima para el usuario y dejar su estado pendiente hasta autorización.</aside><p><a href="https://create.roblox.com/docs/reference/engine/classes/UserInputService">UserInputService</a> · <a href="https://create.roblox.com/docs/input/mobile">Controles móviles</a> · <a href="https://create.roblox.com/docs/input/gamepad">Mando</a> · <a href="https://create.roblox.com/docs/workspace/collisions">Colisiones</a> · <a href="https://create.roblox.com/docs/production/publishing/accessibility">Accesibilidad</a> · <a href="https://create.roblox.com/docs/production/publishing/adaptive-design">Diseño adaptativo</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/GuiService">GuiService</a></p></details></section>
+<section id="source"><h2>Fuentes y pruebas propuestas</h2><p>La sesión conserva la selección hasta salir. El modelo plano de locomoción es independiente del adaptador del avatar. Los archivos spec quedan fuera de la jerarquía Rojo.</p><details><summary>README.md</summary><pre tabindex="0"># Puente · fuentes compartidas de las especializaciones 31 y 32
+
+**Estado de la entrega.** Ejemplo escrito y sin ejecutar. No hay binario de Studio ni resultados de pruebas. Los dos archivos spec viven fuera del árbol de instancias definido por el manifiesto. Ninguna guía autoriza iniciarlos.
+
+## Qué hace el diseño
+
+El servidor crea un perfil de sesión con una instancia preasignada de Bruma. La interfaz solicita una lectura, permite cambiar la selección y muestra el resultado. El atributo BridgeCompanion representa un dato de presentación. No se crean modelos de mascotas, no hay compra, no se escriben DataStores y la selección se pierde al desconectar. Al reaparecer en el mismo servidor el cliente vuelve a pedir el estado.
+
+La cámara ofrece vista de apuntado y un encuadre frontal de tres segundos. Abrir mochila cancela la puntería local. El plano tiene prioridad sobre la mochila y puede omitirse. Al omitirlo se vuelve a calcular el contexto. El temporizador de un plano anterior no puede cerrar otro. El movimiento convencional del avatar permanece disponible. La mochila no bloquea los controles predeterminados del motor. El componente de movimiento plano se entrega aparte para un controlador personalizado.
+
+| Pieza | Responsable y límite |
+|---|---|
+| [Services](Services.luau) | Orden topológico, detección de dependencias declaradas ausentes o cíclicas y limpieza inversa de servicios ya iniciados. Cada inicializador responde por fallos antes de devolver su limpieza. |
+| [Equipment](Equipment.luau) | Perfil volátil, propiedad, secuencia y revisión. Guarda el último intento bien formado. No sustituye un registro durable de recibos. |
+| [Servidor](Bridge.server.luau) | Registro de sesiones, límite ilustrativo de cinco créditos con tres recuperados por segundo, vida, resolución y atributo. |
+| [Contexts](Contexts.luau) | Prioridad local y tokens por contexto. Requiere un coordinador único si coexisten otros escritores de cámara. |
+| [Motion](Motion.luau) | Zona muerta, aproximación, tolerancias de salto y distancia de cámara. No realiza consultas de física. |
+| [Locomotion](Locomotion.luau) | Cálculo plano opcional para Lune. No está montado en el lugar ni se importa desde el cliente. Para adaptarlo a Studio, sustituir el require relativo de archivo por el ModuleScript Motion hermano e introducir un solo adaptador de locomoción. |
+| [Cliente](Bridge.client.luau) | Pantalla de ejemplo, seguimiento de vida, solicitud y recuperación, modo de cámara y barrido de oclusión. No implementa apuntado libre, asistencia, parkour, IK, accesibilidad completa ni bloqueo global de teclado. |
+| [Manifiesto](default.project.json) | Diseño de un lugar independiente con base y aparición. No sincronizar encima de un juego existente. |
+| [Integración](integration.spec.luau) y [movimiento](movement.spec.luau) | Aserciones puras propuestas. No ejercitan servicios de Roblox ni comprueban el adaptador de cámara. |
+
+## Contrato del RemoteEvent Bridge
+
+- Cliente a servidor mediante FireServer con versión 1, instancia de personaje, verbo read o set y, para set, secuencia, revisión base e ID. El identificador none significa quitar. No asignarlo a un objeto real.
+- Servidor a cliente mediante FireClient con versión, referencia de vida y una instantánea de seq, rev, equipped y status. El servidor identifica al jugador por la conexión.
+- Una lectura conserva ambos contadores. Una solicitud bien formada con secuencia consecutiva consume secuencia aunque se deniegue. Solo una mutación cambia revisión. El último intento idéntico devuelve el resultado previo y changed falso. Otra carga con el mismo número devuelve conflict.
+- No hay reenvío automático de escrituras. Si vence el plazo se ofrece consultar. La muestra presupone un cliente por jugador y una escritura a la vez. Para múltiples productores o solicitudes concurrentes añadir ID de correlación por lectura y operación, cola y control de versiones.
+- Los estados de vida y versión descartan mensajes incompatibles. El control local decide cuándo presentar, jamás la propiedad.
+
+## Antes de llevarlo a otro proyecto
+
+Acordar jerarquía, medidas del avatar, perfiles de contacto, permisos, cámara predeterminada y prioridad con menús de terceros. La cámara supone que el pivote está libre y puede usar Spherecast. Un inicio dentro de geometría requiere consulta de solapamiento y posición segura. Un cambio de propietario entre dos sistemas Scriptable requiere un árbitro común. La reducción de movimiento elimina la órbita, no el seguimiento. Las vistas están en español y con dimensiones de demostración.
+
+Si se decide conservar propiedad entre servidores, diseñar versión de perfil, carga y cierre, exclusividad de sesión y escritura recuperable antes de exponer el cambio como durable. No basta con insertar una llamada asíncrona dentro de Equipment.apply. Vincular el consumidor de modelos y la telemetría aparte.
+
+## Pruebas preparadas, no ejecutadas
+
+Con futura autorización específica, las dos entradas locales de Lune son `lune run integration.spec.luau` y `lune run movement.spec.luau` desde esta carpeta. No forman parte de la suite automática. La construcción opcional del lugar con Rojo y su posterior apertura en Studio son fases independientes. Una compilación no equivale a aceptación de interacción. Consultar [la matriz manual](Escenarios.md) antes de decidir qué ejecutar.
+</pre></details><details><summary>Funcion.md</summary><pre tabindex="0"># F-001 · Ficha de integración
+
+**Resultado observable.** {resultado}
+
+**Alcance.** {alcance}
+
+**Estado inicial.** Diseño pendiente de decisiones. Sin evidencia de ejecución.
+
+## Propiedad y dependencias
+- Responsable de la decisión, módulos que participan y consumidores.
+- Datos compartidos, escritor único, duración, identificador y versión.
+- Dependencias imprescindibles, opcionales, estado si no están y orden de apagado.
+- Archivos que puede cambiar cada rol y condiciones del relevo. No activar otros agentes por defecto.
+
+| Enlace | Productor → consumidor | Contrato y versión | Fallo | Recuperación | Responsable | Evidencia |
+|---|---|---|---|---|---|---|
+| Intención | Entrada → controlador | Acción y contexto | Doble activación | Una intención válida | Cliente | Pendiente |
+| Resolución | Controlador → servicio | Actor, vida y revisión | Rechazo o timeout | Leer estado y permitir salida | Servidor si procede | Pendiente |
+| Estado | Servicio → consumidores | Cambio confirmado | Repetición | Reconciliar por identidad | Por definir | Pendiente |
+| Presentación | Estado → experiencia | Vista, audio y movimiento | Vista retirada | Solo actualizar estado vigente | Presentación | Pendiente |
+| Continuidad | Sesión → siguiente acceso | Alcance por definir | Cierre o migración | Ruta compatible | Por definir | Pendiente |
+
+## Decisión y memoria
+Registrar fuentes, dos opciones cuando haya libertad de diseño, criterio elegido, objeción más fuerte, decisión anterior, coherencia con el proyecto, errores relacionados y siguiente paso autorizado. Reutilizar el diario existente. Marcar no aplicable con motivo donde corresponda.
+
+## Actualización
+Versión de origen y destino, consumidores afectados, presupuesto estimado, datos que sobreviven, opción de retirada y escenario pendiente. No ejecutar pruebas sin petición expresa.
+</pre></details><details><summary>Control.md</summary><pre tabindex="0"># Control y cámara de F-001
+
+Dispositivo principal · {dispositivo}
+
+Describir qué se controla, qué debe mantenerse visible y qué decisiones dependen de la precisión. Si la experiencia carece de avatar jugable, documentar el foco y las entradas de interfaz y omitir locomoción innecesaria.
+
+| Estado | Dueño de entrada | Dueño de cámara | Qué cancela | Qué recupera |
+|---|---|---|---|---|
+| Aparición | Espera de vida | Sistema existente | Intención vieja | Personaje vigente |
+| Exploración | Controlador base | Por decidir | Según modalidad | Movimiento libre |
+| Menú | Navegación | Según proyecto | Acción retenida | Foco válido |
+| Plano | Omitir | Director temporal | Apuntado | Contexto aún activo |
+| Muerte | Estado de vida | Respawn o espectador | Tokens anteriores | Nueva vida |
+
+## Parámetros que necesitan una decisión
+- Teclado, táctil y mando. Controles alternativos, campos de texto, entrada simultánea, reconexión y foco.
+- Motor elegido y alternativa, orientación, velocidad en studs/s, frenado, escala, salto, suelo, plataformas y fuerzas externas.
+- Encuadre, zoom, oclusión, propiedad temporal, puntería y sustitución de CurrentCamera.
+- Qué predice el cliente, qué confirma el servidor y qué efectos no pueden duplicarse.
+- Movimiento reducido, sensibilidad, accesibilidad y salida por dispositivo.
+
+## Memoria y revisión pendiente
+Referencias visuales y de movimiento con ángulo e instante, alternativas, criterios, conflictos, decisión, incidencia previa y siguiente cambio permitido. Preparar casos extremos sin ejecutarlos. Recoger evidencia únicamente cuando lo pida el usuario.
+</pre></details><details><summary>Escenarios.md</summary><pre tabindex="0"># Escenarios pendientes de autorización
+
+No hay resultados. Registrar, solo cuando proceda, versión, dispositivo, entorno, incidencia, resultado observado y evidencia. Los casos de ampliación describen requisitos futuros, no capacidades del ejemplo.
+
+| ID | Ámbito | Preparación y estímulo | Resultado esperado |
+|---|---|---|---|
+| I01 | Lune | Dos servicios se requieren mutuamente o falta un proveedor | Se rechaza antes de arrancar cualquiera. |
+| I02 | Lune | El último servicio no inicia | Se retiran los anteriores en orden inverso. |
+| I03 | Lune | Repetir la misma orden y cambiar la carga con la misma secuencia | Un cambio total. La carga distinta devuelve conflicto. |
+| I04 | Lune | Revisión antigua, ID ajeno, secuencia no consecutiva, número no finito | Ninguna selección nueva y contadores según contrato. |
+| I05 | Motor | Entrar, elegir a Bruma y cerrar antes de la confirmación | La selección se actualiza sin abrir una nueva ventana. |
+| I06 | Motor | Impedir la respuesta tras una escritura | Tras el plazo se propone lectura, no una escritura ciega. |
+| I07 | Motor | Reaparecer con equipo y después abandonar el servidor | La reaparición conserva el estado de sesión. Abandonar lo descarta. |
+| I08 | Multijugador | Dos clientes con la misma clave demostrativa | Perfiles separados. El atributo de uno no decide el equipo del otro. |
+| I09 | Ampliación | Permiso de modelo ausente | El consumidor futuro conserva el derecho y presenta sustituto. |
+| I10 | Ampliación | Interrumpir traslado y reingresar con sesión durable | Resolver titularidad una sola vez antes de habilitar gasto. |
+| J01 | Lune | Aim → menu → film → omitir | Menú vigente. No reaparece apuntado. |
+| J02 | Lune | Morir en plano A, reaparecer y solicitar plano B | La liberación de A no afecta a B. |
+| J03 | Lune | Entrada diagonal y stick en zona muerta | Magnitud acotada, sin deriva en reposo. |
+| J04 | Lune | Salida de borde, doble pulsación y salto anticipado | Un consumo por apoyo y descarte al desactivar entrada. |
+| J05 | Lune | Movimiento en soporte y extensión de cámara a 15, 30, 60, 120 y 144 Hz | Las aserciones proponen velocidad final y distancia analítica, no una frecuencia conseguida. |
+| J06 | Motor | Entrar y salir de plano, cambiar de avatar y reemplazar CurrentCamera | Sin callbacks antiguos que recuperen cámara o sujeto incorrectos. |
+| J07 | Motor | Acercar una pared por detrás del personaje | Retracción inmediata y salida progresiva. El inicio solapado requiere ampliación. |
+| J08 | Dispositivos | Táctil, mando, teclado, pérdida de foco y texto máximo | Registrar accesibilidad de controles y limitaciones reales sin suponer paridad. |
+| J09 | Ampliación | Disco giratorio, agua y aturdimiento simultáneo | Definir dueño de movimiento, soporte e interrupción antes de elegir motor. |
+| J10 | Ampliación | Corrección de red durante un marcador de paso | Reconstrucción sin duplicar daño, premio o sonido. |
+</pre></details><details><summary>Bridge.client.luau</summary><pre tabindex="0">-- Client adapter. Controls the example actions, not default Roblox movement.
+local player = game.Players.LocalPlayer
+local Run = game:GetService(&quot;RunService&quot;)
+local Gui = game:GetService(&quot;GuiService&quot;)
+local Input = game:GetService(&quot;UserInputService&quot;)
+local Contexts = require(game.ReplicatedStorage:WaitForChild(&quot;Contexts&quot;))
+local Motion = require(game.ReplicatedStorage:WaitForChild(&quot;Motion&quot;))
+local remote = game.ReplicatedStorage:WaitForChild(&quot;Bridge&quot;)
+local ctx = Contexts.new()
+local screen = Instance.new(&quot;ScreenGui&quot;)
+screen.Name = &quot;Puente&quot;
+screen.ResetOnSpawn = false
+screen.Parent = player:WaitForChild(&quot;PlayerGui&quot;)
+local function row(i,text,button)
+    local v = Instance.new(if button then &quot;TextButton&quot; else &quot;TextLabel&quot;)
+    v.Name = &quot;Row&quot;..i
+    v.Position = UDim2.fromOffset(12,12+46*i)
+    v.Size = UDim2.fromOffset(244,42)
+    v.BackgroundColor3 = Color3.fromHex(if button then &quot;27566C&quot; else &quot;132638&quot;)
+    v.TextColor3 = Color3.fromHex(&quot;FAF1D9&quot;)
+    v.TextSize = 15
+    v.TextWrapped = true
+    v.Text = text
+    v.Parent = screen
+    return v
+end
+local status = row(0,&quot;Esperando personaje&quot;,false)
+local bag = row(1,&quot;Mochila&quot;,true)
+local equip = row(2,&quot;Equipar&quot;,true)
+local film = row(3,&quot;Ver plano&quot;,true)
+local aim = row(4,&quot;Apuntar&quot;,true)
+local life,death,saved,heartbeat
+local rev,seq,selected,ready,busy,ticket = 0,0,nil,false,false,0
+local note = &quot;&quot;
+local function restore()
+    local owner = saved
+    saved = nil
+    if not owner or not owner.cam.Parent or owner.cam.CameraType ~= Enum.CameraType.Scriptable then return end
+    local cam = owner.cam
+    cam.CFrame,cam.Focus,cam.FieldOfView = owner.pose,owner.focus,owner.fov
+    if owner.subject and owner.subject.Parent then cam.CameraSubject = owner.subject end
+    cam.CameraType = owner.kind
+end
+local function draw()
+    local top,_,canPlay = Contexts.resolve(ctx)
+    bag.Visible = ctx.alive and top ~= &quot;film&quot;
+    bag.Text = if top==&quot;menu&quot; then &quot;Cerrar mochila&quot; else &quot;Mochila&quot;
+    equip.Visible = top==&quot;menu&quot;
+    equip.Text = if busy then &quot;Esperando…&quot; elseif not ready then &quot;Consultar estado&quot; elseif selected then &quot;Guardar a Bruma&quot; else &quot;Equipar a Bruma&quot;
+    film.Visible = ctx.alive
+    film.Text = if top==&quot;film&quot; then &quot;Omitir&quot; else &quot;Ver plano de 3 s&quot;
+    aim.Visible = canPlay
+    aim.Text = if top==&quot;aim&quot; then &quot;Dejar de apuntar&quot; else &quot;Apuntar&quot;
+    status.Text = (if selected then &quot;Bruma equipada&quot; else &quot;Sin compañía&quot;)..&quot; · &quot;..note
+    if Input.PreferredInput == Enum.PreferredInput.Gamepad then
+        local current = Gui.SelectedObject
+        if not current or (current:IsDescendantOf(screen) and not current.Visible) then
+            Gui.SelectedObject = if top==&quot;film&quot; then film elseif ctx.alive then bag else nil
+        end
+    end
+end
+local function request(change)
+    if busy or not ctx.alive then return end
+    busy = true
+    ticket += 1
+    local mine = ticket
+    note = &quot;Consultando&quot;
+    draw()
+    if change and ready then
+        remote:FireServer(1,life,&quot;set&quot;,seq+1,rev,if selected then &quot;none&quot; else &quot;bruma-01&quot;)
+    else
+        remote:FireServer(1,life,&quot;read&quot;)
+    end
+    task.delay(3,function()
+        if mine == ticket and busy then
+            busy,ready = false,false
+            note = &quot;Sin confirmar. Consulta de nuevo.&quot;
+            draw()
+        end
+    end)
+end
+local connections = {}
+local function on(signal,callback)
+    table.insert(connections,signal:Connect(callback))
+end
+on(remote.OnClientEvent,function(version,char,snap)
+    if version~=1 or char~=life or not ctx.alive or snap.seq&lt;seq or snap.rev&lt;rev then return end
+    ticket+=1
+    seq,rev,selected = snap.seq,snap.rev,snap.equipped
+    ready,busy = true,false
+    note = ({ready=&quot;Listo&quot;,applied=&quot;Actualizado&quot;,denied=&quot;Sin permiso&quot;,stale=&quot;Lista actualizada&quot;,unchanged=&quot;Sin cambios&quot;})[snap.status] or &quot;Revisa el estado&quot;
+    draw() -- Never changes the navigation stack.
+end)
+local function toggle(name)
+    local old = ctx.owners[name]
+    if old then Contexts.release(ctx,name,old) else Contexts.take(ctx,name) end
+    draw()
+end
+on(bag.Activated,function()
+    if ctx.owners.film then return end
+    toggle(&quot;menu&quot;)
+    if ctx.owners.menu and not ready then request(false) end
+end)
+on(equip.Activated,function() if Contexts.resolve(ctx)==&quot;menu&quot; then request(ready) end end)
+on(aim.Activated,function()
+    local _,_,enabled = Contexts.resolve(ctx)
+    if enabled then toggle(&quot;aim&quot;) end
+end)
+local started = 0
+on(film.Activated,function()
+    toggle(&quot;film&quot;)
+    local key = ctx.owners.film
+    if not key then return end
+    started = os.clock()
+    task.delay(3,function()
+        if Contexts.release(ctx,&quot;film&quot;,key) then draw() end
+    end)
+end)
+local function retire(c)
+    if c~=life then return end
+    if death then death:Disconnect() death=nil end
+    life=nil
+    Contexts.life(ctx,false)
+    ticket+=1
+    busy,ready,selected=false,false,nil
+    note=&quot;Esperando personaje&quot;
+    restore()
+    draw()
+end
+local function spawn(c)
+    if life then retire(life) end
+    life=c
+    local hum=c:WaitForChild(&quot;Humanoid&quot;,8)
+    if life~=c or player.Character~=c or not hum or hum.Health&lt;=0 then return end
+    death=hum.Died:Connect(function() retire(c) end)
+    Contexts.life(ctx,true)
+    rev,seq=0,0
+    request(false)
+end
+on(player.CharacterRemoving,retire)
+on(player.CharacterAdded,spawn)
+local length=8
+local function exitCamera()
+    for _,name in {&quot;aim&quot;,&quot;film&quot;} do
+        local token=ctx.owners[name]
+        if token then Contexts.release(ctx,name,token) end
+    end
+    restore()
+    draw()
+end
+local function render(dt)
+    local _,mode = Contexts.resolve(ctx)
+    if mode==&quot;default&quot; then
+        if saved then restore() end
+        return
+    end
+    local cam=workspace.CurrentCamera
+    local root=life and life:FindFirstChild(&quot;HumanoidRootPart&quot;)
+    if not cam or not root or (saved and (saved.cam~=cam or cam.CameraType~=Enum.CameraType.Scriptable)) then
+        exitCamera()
+        return
+    end
+    if not saved then
+        if cam.CameraType==Enum.CameraType.Scriptable then exitCamera() return end
+        saved={cam=cam,kind=cam.CameraType,pose=cam.CFrame,focus=cam.Focus,fov=cam.FieldOfView,subject=cam.CameraSubject}
+        cam.CameraType=Enum.CameraType.Scriptable
+        length=8
+    end
+    local pivot=root.Position+Vector3.new(0,1.6,0)
+    local a=if Gui.ReducedMotionEnabled then 0 else math.clamp((os.clock()-started)/3,0,1)-.5
+    local localOffset=if mode==&quot;film&quot; then Vector3.new(6*a,2,-8) else Vector3.new(1.5,.7,5)
+    local offset=root.CFrame:VectorToWorldSpace(localOffset)
+    local params=RaycastParams.new()
+    params.FilterType=Enum.RaycastFilterType.Exclude
+    params.FilterDescendantsInstances={life}
+    local hit=workspace:Spherecast(pivot,.35,offset,params)
+    length=Motion.boom(length,offset.Magnitude,if hit then hit.Distance else nil,.2,9,dt)
+    if length&lt;.1 then exitCamera() return end
+    local eye=pivot+offset.Unit*length
+    cam.CFrame=CFrame.lookAt(eye,if mode==&quot;film&quot; then pivot else pivot+root.CFrame.LookVector*16)
+    cam.Focus=CFrame.new(pivot)
+    cam.FieldOfView=if mode==&quot;film&quot; then 55 else 62
+end
+draw()
+local binding=&quot;Puente_Camera&quot;
+Run:BindToRenderStep(binding,Enum.RenderPriority.Camera.Value+1,render)
+script.Destroying:Connect(function()
+    Run:UnbindFromRenderStep(binding)
+    for _,c in connections do c:Disconnect() end
+    retire(life)
+    screen:Destroy()
+end)
+if player.Character then task.spawn(spawn,player.Character) end
+</pre></details><details><summary>Bridge.server.luau</summary><pre tabindex="0">-- Session-only reference. Equip one pre-owned companion, never grant purchases.
+local Players = game:GetService(&quot;Players&quot;)
+local Equipment = require(script.Parent.Equipment)
+local Services = require(script.Parent.Services)
+local remote = game.ReplicatedStorage:WaitForChild(&quot;Bridge&quot;)
+local sessions = {}
+local function connect(p)
+    if sessions[p] then return end
+    sessions[p] = {data = Equipment.new({[&quot;bruma-01&quot;] = true}), credit = 5, time = os.clock()}
+end
+local function disconnect(p) sessions[p] = nil end
+local function receive(p,version,life,verb,seq,base,item)
+    local session = sessions[p]
+    if not session then return end
+    local now = os.clock()
+    session.credit = math.min(5,session.credit+math.max(0,now-session.time)*3)
+    session.time = now
+    if session.credit &lt; 1 then return end
+    session.credit -= 1
+    if version ~= 1 or life ~= p.Character or not p.Character then return end
+    local hum = p.Character:FindFirstChildOfClass(&quot;Humanoid&quot;)
+    if not hum or hum.Health &lt;= 0 then return end
+    local snapshot,changed
+    if verb == &quot;read&quot; then
+        snapshot = Equipment.snapshot(session.data,&quot;ready&quot;)
+    elseif verb == &quot;set&quot; then
+        snapshot,changed = Equipment.apply(session.data,seq,base,item)
+    else
+        return
+    end
+    if changed then
+        -- Presentation mirror only. Never read this attribute to authorize an action.
+        p:SetAttribute(&quot;BridgeCompanion&quot;,snapshot.equipped)
+    end
+    remote:FireClient(p,1,life,snapshot)
+end
+local stop = Services.start({
+    Sessions = {needs={},start=function()
+        local add = Players.PlayerAdded:Connect(connect)
+        local remove = Players.PlayerRemoving:Connect(disconnect)
+        for _,p in Players:GetPlayers() do connect(p) end
+        return function()
+            add:Disconnect()
+            remove:Disconnect()
+            table.clear(sessions)
+        end
+    end},
+    Endpoint = {needs={&quot;Sessions&quot;},start=function()
+        local c = remote.OnServerEvent:Connect(receive)
+        return function() c:Disconnect() end
+    end},
+})
+script.Destroying:Connect(stop)
+</pre></details><details><summary>Contexts.luau</summary><pre tabindex="0">--!strict
+-- A token can end only the context that created it, including across respawns.
+local Contexts = {}
+local rank: {[string]: number} = {aim = 10, menu = 20, film = 30}
+export type State = {alive: boolean, serial: number, owners: {[string]: number}}
+function Contexts.new(): State
+    return {alive = false, serial = 0, owners = {}}
+end
+function Contexts.life(s: State, alive: boolean)
+    table.clear(s.owners)
+    s.alive = alive
+end
+function Contexts.take(s: State, name: string): number?
+    if not s.alive or not rank[name] then return nil end
+    s.serial += 1
+    s.owners[name] = s.serial
+    if name ~= &quot;aim&quot; then s.owners.aim = nil end
+    return s.serial
+end
+function Contexts.release(s: State, name: string, token: number): boolean
+    if s.owners[name] ~= token then return false end
+    s.owners[name] = nil
+    return true
+end
+function Contexts.resolve(s: State): (string, string, boolean)
+    if not s.alive then return &quot;dead&quot;, &quot;default&quot;, false end
+    local top, priority = &quot;play&quot;, 0
+    for name in s.owners do
+        if rank[name] &gt; priority then top, priority = name, rank[name] end
+    end
+    local camera = if top == &quot;film&quot; then &quot;film&quot; elseif top == &quot;aim&quot; then &quot;aim&quot; else &quot;default&quot;
+    return top, camera, top == &quot;play&quot; or top == &quot;aim&quot;
+end
+return Contexts
+</pre></details><details><summary>Equipment.luau</summary><pre tabindex="0">--!strict
+-- Pure, per-player session model. No DataStore or engine calls.
+local Equipment = {}
+export type Profile = {
+    owned: {[string]: boolean}, equipped: string?, rev: number,
+    seq: number, last: string?, lastBase: number, result: string,
+}
+export type Snapshot = {rev: number, equipped: string?, seq: number, status: string}
+function Equipment.new(items: {[string]: boolean}): Profile
+    return {owned = table.clone(items), equipped = nil, rev = 0, seq = 0,
+        last = nil, lastBase = -1, result = &quot;ready&quot;}
+end
+function Equipment.snapshot(p: Profile, status: string): Snapshot
+    return {rev = p.rev, equipped = p.equipped, seq = p.seq, status = status}
+end
+local function validInt(n: any): boolean
+    return typeof(n) == &quot;number&quot; and n &gt;= 0 and n &lt;= 2147483647 and n % 1 == 0
+end
+function Equipment.apply(p: Profile, seq: any, base: any, item: any): (Snapshot, boolean)
+    if not validInt(seq) or seq == 0 or not validInt(base)
+        or typeof(item) ~= &quot;string&quot; or #item &lt; 1 or #item &gt; 64 then
+        return Equipment.snapshot(p, &quot;invalid&quot;), false
+    end
+    if seq == p.seq then
+        local same = p.last == item and p.lastBase == base
+        return Equipment.snapshot(p, if same then p.result else &quot;conflict&quot;), false
+    end
+    if seq ~= p.seq + 1 then
+        return Equipment.snapshot(p, &quot;resync&quot;), false
+    end
+    -- A well-formed request consumes its sequence even when rejected.
+    p.seq, p.last, p.lastBase = seq, item, base
+    local changed = false
+    if base ~= p.rev then
+        p.result = &quot;stale&quot;
+    elseif item ~= &quot;none&quot; and p.owned[item] ~= true then
+        p.result = &quot;denied&quot;
+    elseif (p.equipped or &quot;none&quot;) == item then
+        p.result = &quot;unchanged&quot;
+    else
+        p.equipped = if item == &quot;none&quot; then nil else item
+        p.rev += 1
+        p.result = &quot;applied&quot;
+        changed = true
+    end
+    return Equipment.snapshot(p, p.result), changed
+end
+return Equipment
+</pre></details><details><summary>integration.spec.luau</summary><pre tabindex="0">-- Only for a future, explicitly requested Lune run. Not included in Rojo.
+local Services=require(&quot;./Services&quot;)
+local Eq=require(&quot;./Equipment&quot;)
+local contexts=require(&quot;./Contexts&quot;)
+local events={}
+local function service(name,needs,fail)
+    return {needs=needs,start=function()
+        if fail then error(&quot;refused&quot;) end
+        table.insert(events,&quot;+&quot;..name)
+        return function() table.insert(events,&quot;-&quot;..name) end
+    end}
+end
+local function history() return table.concat(events,&quot;,&quot;) end
+assert(not pcall(Services.start,{A=service(&quot;A&quot;,{&quot;B&quot;}),B=service(&quot;B&quot;,{&quot;A&quot;})}))
+assert(not pcall(Services.start,{A=service(&quot;A&quot;,{&quot;missing&quot;})}))
+assert(#events==0)
+local specs={Data=service(&quot;D&quot;,{}),Bag=service(&quot;B&quot;,{&quot;Data&quot;}),HUD=service(&quot;H&quot;,{&quot;Bag&quot;},true)}
+assert(not pcall(Services.start,specs))
+assert(history()==&quot;+D,+B,-B,-D&quot;)
+table.clear(events)
+specs.HUD=service(&quot;H&quot;,{&quot;Bag&quot;})
+local shutdown=Services.start(specs)
+shutdown()
+shutdown()
+assert(history()==&quot;+D,+B,+H,-H,-B,-D&quot;)
+local p=Eq.new({fox=true})
+local state=contexts.new()
+contexts.life(state,true)
+local key=contexts.take(state,&quot;menu&quot;)
+local snap,changed=Eq.apply(p,1,0,&quot;fox&quot;)
+assert(changed and snap.equipped==&quot;fox&quot; and snap.rev==1)
+assert(contexts.release(state,&quot;menu&quot;,key))
+local replay,mutates=Eq.apply(p,1,0,&quot;fox&quot;)
+assert(not mutates and replay.rev==1 and replay.status==&quot;applied&quot;)
+assert(contexts.resolve(state)==&quot;play&quot;)
+assert(Eq.apply(p,1,0,&quot;none&quot;).status==&quot;conflict&quot;)
+assert(Eq.apply(p,2,0,&quot;none&quot;).status==&quot;stale&quot;)
+assert(Eq.apply(p,3,1,&quot;other&quot;).status==&quot;denied&quot;)
+assert(Eq.apply(p,5,1,&quot;none&quot;).status==&quot;resync&quot;)
+for _,bad in {0,-1,1.1,0/0,math.huge,&quot;4&quot;,{}} do
+    assert(Eq.apply(p,bad,1,&quot;none&quot;).status==&quot;invalid&quot;)
+end
+assert(p.rev==1 and p.seq==3)
+assert(Eq.apply(p,4,1,&quot;fox&quot;).status==&quot;unchanged&quot;)
+assert(Eq.apply(p,5,1,&quot;none&quot;).rev==2 and not p.equipped)
+assert(Eq.apply(p,1,0,&quot;fox&quot;).status==&quot;resync&quot;)
+assert(Eq.new({}).equipped==nil)
+</pre></details><details><summary>Locomotion.luau</summary><pre tabindex="0">--!strict
+-- Optional pure planar motor. The caller supplies world-space input, ground state
+-- and supporting surface speed. Not wired to Humanoid or default controls.
+local Motion = require(&quot;./Motion&quot;)
+local L = {}
+export type State = {x: number, z: number, jump: Motion.Jump}
+export type Frame = {x: number,z: number,now: number,dt: number,enabled: boolean,
+    grounded: boolean,pressed: boolean,sprint: boolean,platformX: number,platformZ: number}
+export type Config = {dead: number,walk: number,run: number,accel: number,
+    brake: number,air: number,grace: number,buffer: number}
+function L.new(): State
+    return {x=0,z=0,jump=Motion.new()}
+end
+function L.step(s: State, f: Frame, config: Config): (number,number,boolean)
+    local x,z = Motion.axis(f.x,f.z,config.dead)
+    local speed = if not f.enabled then 0 elseif f.sprint then config.run else config.walk
+    local dx,dz = x*speed-s.x,z*speed-s.z
+    local dist = math.sqrt(dx*dx+dz*dz)
+    local rate = if not f.grounded then config.air elseif speed==0 or (x==0 and z==0) then config.brake else config.accel
+    local ratio = if dist&gt;0 then Motion.approach(0,dist,rate,f.dt)/dist else 0
+    s.x += dx*ratio
+    s.z += dz*ratio
+    local jump = Motion.jump(s.jump,f.now,f.grounded,f.pressed,f.enabled,config.grace,config.buffer)
+    return s.x+(if f.grounded then f.platformX else 0),s.z+(if f.grounded then f.platformZ else 0),jump
+end
+return L
+</pre></details><details><summary>Motion.luau</summary><pre tabindex="0">--!strict
+-- Model for a custom motor. Inputs use seconds, studs and studs/s.
+local Motion = {}
+export type Jump = {ground: boolean, armed: boolean, leftAt: number, pressedAt: number}
+function Motion.new(): Jump
+    return {ground = false, armed = false, leftAt = -math.huge, pressedAt = -math.huge}
+end
+function Motion.axis(x: number, y: number, deadzone: number): (number, number)
+    assert(deadzone &gt;= 0 and deadzone &lt; 1)
+    local magnitude = math.sqrt(x*x + y*y)
+    if magnitude &lt;= deadzone then return 0,0 end
+    local ratio = (math.min(1,magnitude)-deadzone) / ((1-deadzone)*magnitude)
+    return x*ratio,y*ratio
+end
+function Motion.approach(speed: number, goal: number, acceleration: number, dt: number): number
+    assert(dt &gt;= 0 and acceleration &gt;= 0)
+    local limit = acceleration * dt
+    return speed + math.clamp(goal-speed,-limit,limit)
+end
+function Motion.jump(s: Jump, now: number, grounded: boolean, pressed: boolean,
+    enabled: boolean, grace: number, buffer: number): boolean
+    if grounded and not s.ground then s.armed = true end
+    if not grounded and s.ground then s.leftAt = now end
+    s.ground = grounded
+    if not enabled then
+        s.pressedAt = -math.huge
+        if not grounded then s.armed = false end
+        return false
+    end
+    if pressed then s.pressedAt = now end
+    if s.armed and (grounded or now-s.leftAt &lt;= grace) and now-s.pressedAt &lt;= buffer then
+        s.armed = false
+        s.pressedAt = -math.huge
+        return true
+    end
+    return false
+end
+-- Retract immediately on occlusion. Extend smoothly without passing a new obstacle.
+function Motion.boom(previous: number, desired: number, hit: number?, margin: number,
+    response: number, dt: number): number
+    assert(previous &gt;= 0 and desired &gt;= 0 and margin &gt;= 0 and response &gt;= 0 and dt &gt;= 0)
+    local limit = if hit then math.min(desired,math.max(0,hit-margin)) else desired
+    return math.min(limit, previous+(limit-previous)*(1-math.exp(-response*dt)))
+end
+return Motion
+</pre></details><details><summary>movement.spec.luau</summary><pre tabindex="0">-- Optional local specification for Lune. Not included in Rojo.
+local C=require(&quot;./Contexts&quot;)
+local M=require(&quot;./Motion&quot;)
+local L=require(&quot;./Locomotion&quot;)
+local function near(a,b) assert(math.abs(a-b)&lt;1e-6) end
+local s=C.new()
+assert(C.take(s,&quot;film&quot;)==nil)
+C.life(s,true)
+local aim=C.take(s,&quot;aim&quot;)
+local menu=C.take(s,&quot;menu&quot;)
+local film=C.take(s,&quot;film&quot;)
+local top,view,active=C.resolve(s)
+assert(top==&quot;film&quot; and view==&quot;film&quot; and not active)
+assert(not C.release(s,&quot;aim&quot;,aim))
+assert(C.release(s,&quot;film&quot;,film) and C.resolve(s)==&quot;menu&quot;)
+assert(C.release(s,&quot;menu&quot;,menu) and C.resolve(s)==&quot;play&quot;)
+local old=C.take(s,&quot;film&quot;)
+C.life(s,false)
+assert(C.resolve(s)==&quot;dead&quot;)
+C.life(s,true)
+local new=C.take(s,&quot;film&quot;)
+assert(not C.release(s,&quot;film&quot;,old) and C.resolve(s)==&quot;film&quot;)
+assert(C.release(s,&quot;film&quot;,new))
+local x,y=M.axis(1,1,.2)
+near(x*x+y*y,1)
+assert(M.axis(.1,0,.2)==0)
+near(M.axis(.6,0,.2),.5)
+local j=M.new()
+local function step(t,g,p,enabled)
+    return M.jump(j,t,g,p,enabled~=false,.125,.125)
+end
+assert(not step(0,true,false))
+assert(not step(1,false,false))
+assert(step(1.125,false,true))
+assert(not step(1.15,false,true))
+assert(not step(1.6,false,false))
+assert(not step(1.9,false,true))
+assert(step(2,true,false))
+assert(not step(2.01,true,true))
+assert(not step(2.04,false,false,false))
+assert(not step(2.1,true,false))
+local config={dead=.1,walk=12,run=20,accel=24,brake=36,air=4,grace=.1,buffer=.1}
+for _,hz in {15,30,60,120,144} do
+    local a=L.new()
+    local radius=0
+    for i=1,hz do
+        local vx,vz,trigger=L.step(a,{x=1,z=0,dt=1/hz,now=i/hz,enabled=true,grounded=true,
+            sprint=false,pressed=false,platformX=3,platformZ=0},config)
+        assert(vx&lt;=15.00001 and vz==0 and not trigger)
+        radius=M.boom(radius,8,nil,.2,6,1/hz)
+    end
+    near(a.x,12)
+    near(radius,8*(1-math.exp(-6)))
+end
+near(M.boom(8,8,2,.25,8,.01),1.75)
+near(M.boom(8,8,.1,.25,8,.01),0)
+</pre></details><details><summary>Services.luau</summary><pre tabindex="0">--!strict
+-- Synchronous startup. Each start returns its cleanup. No implicit dependencies.
+local Services = {}
+export type Stop = () -&gt; ()
+export type Spec = {needs: {string}, start: () -&gt; Stop}
+function Services.order(specs: {[string]: Spec}): {string}
+    local marked: {[string]: number} = {}
+    local result: {string} = {}
+    local names: {string} = {}
+    for name in specs do table.insert(names, name) end
+    table.sort(names)
+    local function visit(name: string)
+        if marked[name] == 2 then return end
+        assert(marked[name] ~= 1, &quot;cycle: &quot;..name)
+        local spec = specs[name]
+        assert(spec, &quot;missing: &quot;..name)
+        marked[name] = 1
+        for _,dep in spec.needs do visit(dep) end
+        table.insert(result,name)
+        marked[name] = 2
+    end
+    for _,name in names do visit(name) end
+    return result
+end
+function Services.start(specs: {[string]: Spec}): Stop
+    local cleanup: {Stop} = {}
+    local stopped = false
+    local function stop()
+        if stopped then return end
+        stopped = true
+        local failures = {}
+        for i = #cleanup,1,-1 do
+            local ok,err = pcall(cleanup[i])
+            if not ok then table.insert(failures,tostring(err)) end
+        end
+        if #failures &gt; 0 then error(table.concat(failures, &quot; / &quot;)) end
+    end
+    for _,name in Services.order(specs) do
+        local ok,undo = pcall(specs[name].start)
+        if not ok or type(undo) ~= &quot;function&quot; then
+            local closed,reason = pcall(stop)
+            error(name..&quot; startup: &quot;..tostring(undo)..(if closed then &quot;&quot; else &quot; rollback: &quot;..tostring(reason)))
+        end
+        table.insert(cleanup,undo)
+    end
+    return stop
+end
+return Services
+</pre></details><details><summary>default.project.json</summary><pre tabindex="0">{
+  &quot;name&quot;: &quot;Puente&quot;,
+  &quot;tree&quot;: {
+    &quot;$className&quot;: &quot;DataModel&quot;,
+    &quot;ReplicatedStorage&quot;: {
+      &quot;Bridge&quot;: {
+        &quot;$className&quot;: &quot;RemoteEvent&quot;
+      },
+      &quot;Contexts&quot;: {
+        &quot;$path&quot;: &quot;Contexts.luau&quot;
+      },
+      &quot;Motion&quot;: {
+        &quot;$path&quot;: &quot;Motion.luau&quot;
+      }
+    },
+    &quot;ServerScriptService&quot;: {
+      &quot;Equipment&quot;: {
+        &quot;$path&quot;: &quot;Equipment.luau&quot;
+      },
+      &quot;Services&quot;: {
+        &quot;$path&quot;: &quot;Services.luau&quot;
+      },
+      &quot;Bridge&quot;: {
+        &quot;$path&quot;: &quot;Bridge.server.luau&quot;
+      }
+    },
+    &quot;StarterPlayer&quot;: {
+      &quot;StarterPlayerScripts&quot;: {
+        &quot;BridgeClient&quot;: {
+          &quot;$path&quot;: &quot;Bridge.client.luau&quot;
+        }
+      }
+    },
+    &quot;Workspace&quot;: {
+      &quot;Spawn&quot;: {
+        &quot;$className&quot;: &quot;SpawnLocation&quot;,
+        &quot;$properties&quot;: {
+          &quot;Neutral&quot;: true,
+          &quot;Anchored&quot;: true,
+          &quot;Size&quot;: [
+            10,
+            1,
+            10
+          ],
+          &quot;Duration&quot;: 0,
+          &quot;CFrame&quot;: [
+            0,
+            0.5,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      &quot;Floor&quot;: {
+        &quot;$className&quot;: &quot;Part&quot;,
+        &quot;$properties&quot;: {
+          &quot;Anchored&quot;: true,
+          &quot;Size&quot;: [
+            90,
+            2,
+            90
+          ],
+          &quot;CFrame&quot;: [
+            0,
+            -1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    }
+  }
+}
+</pre></details></section>
+<footer>Puente · Documentación y fuentes locales. Las referencias externas requieren conexión.</footer></main>
+<script>
+const q=document.getElementById('q'),area=document.getElementById('area')
+function norm(t){return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function filter(){
+ let n=0
+ for(const group of document.querySelectorAll('.chapters')){
+ let visible=0
+ for(const item of group.querySelectorAll('details')){
+ item.hidden=(area.value&&group.id!==area.value)||!norm(item.textContent).includes(norm(q.value.trim()))
+ if(!item.hidden)visible++
+ }
+ group.hidden=!visible;n+=visible
+ }
+ document.getElementById('count').textContent=n+' capítulos'
+}
+function reveal(){let el=document.getElementById(location.hash.slice(1));if(el&&el.closest('.chapters')){q.value='';area.value='';filter();if(el.tagName==='DETAILS')el.open=true;el.scrollIntoView()}}
+q.oninput=area.onchange=filter;window.addEventListener('hashchange',reveal);filter();reveal()
+</script></html>

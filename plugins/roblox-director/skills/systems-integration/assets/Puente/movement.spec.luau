@@ -1,0 +1,56 @@
+-- Optional local specification for Lune. Not included in Rojo.
+local C=require("./Contexts")
+local M=require("./Motion")
+local L=require("./Locomotion")
+local function near(a,b) assert(math.abs(a-b)<1e-6) end
+local s=C.new()
+assert(C.take(s,"film")==nil)
+C.life(s,true)
+local aim=C.take(s,"aim")
+local menu=C.take(s,"menu")
+local film=C.take(s,"film")
+local top,view,active=C.resolve(s)
+assert(top=="film" and view=="film" and not active)
+assert(not C.release(s,"aim",aim))
+assert(C.release(s,"film",film) and C.resolve(s)=="menu")
+assert(C.release(s,"menu",menu) and C.resolve(s)=="play")
+local old=C.take(s,"film")
+C.life(s,false)
+assert(C.resolve(s)=="dead")
+C.life(s,true)
+local new=C.take(s,"film")
+assert(not C.release(s,"film",old) and C.resolve(s)=="film")
+assert(C.release(s,"film",new))
+local x,y=M.axis(1,1,.2)
+near(x*x+y*y,1)
+assert(M.axis(.1,0,.2)==0)
+near(M.axis(.6,0,.2),.5)
+local j=M.new()
+local function step(t,g,p,enabled)
+    return M.jump(j,t,g,p,enabled~=false,.125,.125)
+end
+assert(not step(0,true,false))
+assert(not step(1,false,false))
+assert(step(1.125,false,true))
+assert(not step(1.15,false,true))
+assert(not step(1.6,false,false))
+assert(not step(1.9,false,true))
+assert(step(2,true,false))
+assert(not step(2.01,true,true))
+assert(not step(2.04,false,false,false))
+assert(not step(2.1,true,false))
+local config={dead=.1,walk=12,run=20,accel=24,brake=36,air=4,grace=.1,buffer=.1}
+for _,hz in {15,30,60,120,144} do
+    local a=L.new()
+    local radius=0
+    for i=1,hz do
+        local vx,vz,trigger=L.step(a,{x=1,z=0,dt=1/hz,now=i/hz,enabled=true,grounded=true,
+            sprint=false,pressed=false,platformX=3,platformZ=0},config)
+        assert(vx<=15.00001 and vz==0 and not trigger)
+        radius=M.boom(radius,8,nil,.2,6,1/hz)
+    end
+    near(a.x,12)
+    near(radius,8*(1-math.exp(-6)))
+end
+near(M.boom(8,8,2,.25,8,.01),1.75)
+near(M.boom(8,8,.1,.25,8,.01),0)

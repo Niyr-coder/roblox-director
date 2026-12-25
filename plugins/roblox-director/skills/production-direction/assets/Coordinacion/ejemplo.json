@@ -1,0 +1,123 @@
+{
+  "format": 1,
+  "project": "laguna-ficticia",
+  "revision": 7,
+  "capacity": 15,
+  "occupied": 3,
+  "reserve": 3,
+  "slots": 1,
+  "changed": [],
+  "busyOwners": [],
+  "busyRead": [],
+  "busyWrite": [],
+  "tasks": [
+    {
+      "id": "regla",
+      "base": 7,
+      "owner": "inventory-equipment",
+      "kind": "design",
+      "cost": 1,
+      "duration": 1,
+      "priority": 1,
+      "after": [],
+      "inputs": [
+        "E-regla"
+      ],
+      "reads": [],
+      "writes": [
+        "contrato/copia"
+      ],
+      "output": "Titularidad y disponibilidad",
+      "state": "accepted",
+      "evidence": "Caso.md · E-regla, supuesto didáctico"
+    },
+    {
+      "id": "forma",
+      "base": 7,
+      "owner": "character-design",
+      "kind": "author",
+      "cost": 5,
+      "duration": 5,
+      "priority": 1,
+      "after": [
+        "regla"
+      ],
+      "inputs": [
+        "E-forma"
+      ],
+      "reads": [
+        "contrato/copia"
+      ],
+      "writes": [
+        "art/montura"
+      ],
+      "output": "Ficha anatómica",
+      "state": "pending"
+    },
+    {
+      "id": "vista",
+      "base": 7,
+      "owner": "interface-systems",
+      "kind": "author",
+      "cost": 4,
+      "duration": 4,
+      "priority": 2,
+      "after": [
+        "regla"
+      ],
+      "inputs": [
+        "E-foco"
+      ],
+      "reads": [
+        "contrato/copia"
+      ],
+      "writes": [
+        "ui/montura"
+      ],
+      "output": "Estados del menú",
+      "state": "pending"
+    },
+    {
+      "id": "union",
+      "base": 7,
+      "owner": "systems-integration",
+      "kind": "design",
+      "cost": 3,
+      "duration": 3,
+      "priority": 1,
+      "after": [
+        "forma",
+        "vista"
+      ],
+      "inputs": [],
+      "reads": [
+        "art/montura",
+        "ui/montura"
+      ],
+      "writes": [
+        "contrato/asiento"
+      ],
+      "output": "Contrato de montaje",
+      "state": "pending"
+    },
+    {
+      "id": "futura",
+      "base": 7,
+      "owner": "automated-qa",
+      "kind": "test",
+      "cost": 2,
+      "duration": 2,
+      "priority": 1,
+      "after": [
+        "union"
+      ],
+      "inputs": [],
+      "reads": [
+        "contrato/asiento"
+      ],
+      "writes": [],
+      "output": "Respuesta tardía, ejecución excluida",
+      "state": "pending"
+    }
+  ]
+}

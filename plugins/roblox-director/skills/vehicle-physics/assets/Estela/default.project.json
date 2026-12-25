@@ -1,0 +1,45 @@
+{
+  "name": "Estela",
+  "tree": {
+    "$className": "DataModel",
+    "$ignoreUnknownInstances": true,
+    "ServerScriptService": {
+      "$className": "ServerScriptService",
+      "$ignoreUnknownInstances": true,
+      "Estela": {
+        "$className": "Folder",
+        "Road": {
+          "$path": "Road.luau"
+        },
+        "Motion": {
+          "$path": "Motion.luau"
+        },
+        "Gaits": {
+          "$path": "Gaits.luau"
+        },
+        "Pilot": {
+          "$path": "Pilot.luau"
+        },
+        "Chassis": {
+          "$path": "Chassis.luau"
+        },
+        "DriveServer": {
+          "$path": "DriveServer.luau"
+        },
+        "Rig": {
+          "$path": "Rig.luau"
+        }
+      }
+    },
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "$ignoreUnknownInstances": true,
+      "EstelaClient": {
+        "$className": "Folder",
+        "DriveClient": {
+          "$path": "DriveClient.luau"
+        }
+      }
+    }
+  }
+}

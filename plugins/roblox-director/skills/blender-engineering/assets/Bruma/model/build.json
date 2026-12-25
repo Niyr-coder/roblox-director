@@ -1,0 +1,35 @@
+{
+  "Lejos": {
+    "triangles": 568,
+    "byGroup": {
+      "body": 60,
+      "feet": 104,
+      "ruff": 44,
+      "face": 92,
+      "ears": 72,
+      "eyes": 52,
+      "snout": 32,
+      "nose": 32,
+      "tail": 80
+    }
+  },
+  "Cerca": {
+    "triangles": 1176,
+    "byGroup": {
+      "body": 92,
+      "feet": 176,
+      "ruff": 68,
+      "face": 140,
+      "ears": 156,
+      "eyes": 88,
+      "gleam": 52,
+      "blush": 52,
+      "brow": 52,
+      "snout": 44,
+      "nose": 32,
+      "clasp": 58,
+      "satchel": 44,
+      "tail": 122
+    }
+  }
+}

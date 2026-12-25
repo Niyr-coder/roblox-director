@@ -1,0 +1,13 @@
+id,escenario,resultado_exigido,evidencia_actual,estado_Studio,version,dispositivo,perfil_red,observado,dueno
+A01,Arranque privado,5 scripts y remoto,verify.luau,pendiente,,,,,ingenieria
+A02,Capturas simultaneas,totales convergen,test.luau,pendiente,,,,,red
+A03,Doble accion,una concesion,scale.luau,pendiente,,,,,reglas
+A04,ACK tardio,total actual y efecto unico,test.luau,pendiente,,,,,UI
+A05,Cambio de ronda,descartar resultados antiguos,test.luau,pendiente,,,,,operaciones
+A06,Perdida sostenida,reconexion visible,test.luau,pendiente,,,,,QA
+A07,Version mixta,bloqueo explicito,test.luau,pendiente,,,,,versiones
+A08,Jitter y FPS bajo,medir aceptaciones y falsos aciertos,timing.luau parcial,pendiente,,,,,diseno
+A09,Salida y reaparicion,recursos vuelven a base,doble parcial,pendiente,,,,,cliente
+A10,Servidor lleno,perfil de CPU memoria y bytes,sin carga real,pendiente,,,,,rendimiento
+A11,Teléfono y mando,foco y legibilidad,sin hardware,pendiente,,,,,accesibilidad
+A12,Publicacion controlada,pausa y recuperacion autorizadas,sin despliegue,pendiente,,,,,operaciones

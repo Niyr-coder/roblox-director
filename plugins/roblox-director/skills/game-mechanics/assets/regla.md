@@ -1,0 +1,12 @@
+# Contrato de una regla
+- Identificador, objetivo del jugador y propósito de la mecánica.
+- Estado inicial, dueño de cada dato, unidades y reloj.
+- Intención, sujeto, objeto, alcance y condiciones previas.
+- Estados permitidos y transiciones imposibles.
+- Coste, reserva, instante de compromiso y salida por fallo.
+- Respuesta local, validación del servidor y reconciliación.
+- Empate, repetición, entrada obsoleta, abandono y cambio de ronda.
+- Resultado que siempre debe mantenerse y estrategia que podría romperlo.
+- Variante alternativa, criterio para elegir y coste para móvil.
+- Escenario reproducible, prueba de límite y control vecino.
+- Versión de regla, consumidores, antecedente y siguiente responsable.

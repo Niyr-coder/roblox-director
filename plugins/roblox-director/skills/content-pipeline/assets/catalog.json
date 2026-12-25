@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "assets": [
+    {
+      "id": "pet.lumen",
+      "file": "lumen.json",
+      "deps": [],
+      "version": 1,
+      "maxBytes": 1500000,
+      "sha256": "33392176f8749f16f86fe92cad295eda0cb7b356e03c7b691a4fe2fcca3a1cad",
+      "origin": "PrismaLab / model.py / Blender 5.2.2",
+      "rights": "Geometría y diseño originales creados para este proyecto. Sin recursos externos."
+    },
+    {
+      "id": "model.master",
+      "file": "Lumen.blend",
+      "deps": [
+        "pet.lumen"
+      ],
+      "version": 1,
+      "maxBytes": 1500000,
+      "sha256": "7bb4cd9620053b0cdf22cf35e8236e73c242a12713e64f59afb265ecb2655d23",
+      "origin": "PrismaLab / model.py / Blender 5.2.2",
+      "rights": "Geometría y diseño originales creados para este proyecto. Sin recursos externos."
+    },
+    {
+      "id": "model.glb",
+      "file": "Lumen.glb",
+      "deps": [
+        "model.master"
+      ],
+      "version": 1,
+      "maxBytes": 1500000,
+      "sha256": "0881c60bce857e7203067de8bab74a6eec748bb578d366bd49f77c4ccc9c0538",
+      "origin": "PrismaLab / model.py / Blender 5.2.2",
+      "rights": "Geometría y diseño originales creados para este proyecto. Sin recursos externos."
+    },
+    {
+      "id": "model.fbx",
+      "file": "Lumen.fbx",
+      "deps": [
+        "model.master"
+      ],
+      "version": 1,
+      "maxBytes": 1500000,
+      "sha256": "97f0b376a98b8e58401a922ac599a996e9edb4fc19b32c615dd788bda4ab9ab9",
+      "origin": "PrismaLab / model.py / Blender 5.2.2",
+      "rights": "Geometría y diseño originales creados para este proyecto. Sin recursos externos."
+    },
+    {
+      "id": "preview.lumen",
+      "file": "Lumen.png",
+      "deps": [
+        "model.master"
+      ],
+      "version": 1,
+      "maxBytes": 1500000,
+      "sha256": "4cc8a5e0346ae7dcfe2e35a1a3a7f8dd1add9d3d67588f946e403e56169dc057",
+      "origin": "PrismaLab / model.py / Blender 5.2.2",
+      "rights": "Geometría y diseño originales creados para este proyecto. Sin recursos externos."
+    }
+  ]
+}

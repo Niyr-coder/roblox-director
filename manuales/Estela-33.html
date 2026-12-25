@@ -1,0 +1,691 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Estela · Roblox Director</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f6f3e9;color:#162d39;font:17px/1.56 system-ui;width:min(1110px,92vw)}header,nav,.line{display:flex;gap:15px;flex-wrap:wrap;align-items:center}header{padding:24px 0;justify-content:space-between;font-size:15px}a{color:#005d5a;text-underline-offset:4px}h1,h2,h3,p{margin:0 0 15px}h1,h2{line-height:1.07;letter-spacing:-.045em}h1{font-size:clamp(56px,8vw,96px)}h2{font-size:clamp(30px,4vw,46px);max-width:28ch}section{margin:46px 0}.hero{background:#132f3c;color:#fff5db;border-radius:22px;padding:clamp(24px,5vw,58px);display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}.tag{color:#ffa985;letter-spacing:.09em;font:bold 14px monospace}.flow div{border-left:3px solid #78e0c4;padding:9px 18px;margin-bottom:8px;background:#1e414c}.flow b{color:#a1e9d9}.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{padding:22px;background:white;border-radius:15px}.card h3{margin-top:0}.card a{display:block;margin:8px 0}b{color:#005d5a}p{max-width:79ch}details{border-top:1px solid #b9c5c6;padding:16px 0;overflow-wrap:anywhere}summary{cursor:pointer;font-size:19px;font-weight:650}h3{margin-top:24px}aside{background:#e0ece5;padding:14px 18px;margin:12px 0;border-radius:10px;max-width:85ch}input,select{font:inherit;border-radius:10px;padding:10px 14px;background:white;color:inherit;max-width:100%;border:1px solid #7e939b}pre{background:#102935;color:#e0f5f3;white-space:pre;overflow:auto;padding:18px;border-radius:12px;font:14px/1.6 monospace;max-height:70vh}details a{font-size:15px}footer{padding:24px 0 48px}:focus-visible{outline:3px solid #c6522c;outline-offset:3px}
+@media(max-width:750px){.hero,.cards{grid-template-columns:1fr}nav{gap:11px}.line{align-items:stretch}section{margin:32px 0}}
+</style>
+<style>.hero h1{font-size:clamp(2.6rem,7.5vw,6rem);overflow-wrap:anywhere}summary{overflow-wrap:anywhere}pre{max-width:100%;overflow:auto}</style><header><strong>ROBLOX DIRECTOR　/　0.33</strong><nav><a href="#vehicle">Física</a><a href="#modes">Modalidades</a><a href="#systems">Integración</a><a href="#source">Código y fichas</a></nav></header>
+<main><div class="hero"><div><p class="tag">CUADERNO DE PRODUCCIÓN　/　45</p><h1>Estela</h1><p>¿Qué siente el piloto cuando las ruedas pierden contacto? Sigue la decisión desde la superficie hasta la cámara y la respuesta del servidor.</p><p class="tag">24 CAPÍTULOS　/　96 CASOS PROPUESTOS</p></div><div class="flow"><div>01　<a href="#V04">Repartir el peso</a></div><div>02　<a href="#V13">Leer el paso de una montura</a></div><div>03　<a href="#V18">Asignar la simulación</a></div><div>04　<a href="#V20">Recuperar el control</a></div></div></div><section><h2>Ocho capacidades para cada decisión</h2><p>Investiga la fuente y sus límites. Propón alternativas. Elige con un criterio explícito. Expón la objeción más fuerte. Recupera la memoria vigente. Resuelve incompatibilidades entre áreas. Convierte los errores en casos de regresión pendientes. Avanza solo dentro del alcance autorizado.</p></section><section><h2>Biblioteca · 92 fuentes</h2><p>Cada capítulo reúne cuatro decisiones con casos pendientes y enlaces a las referencias. Solo el usuario decide cuándo probar.</p><div class="line"><input id="q" type="search" placeholder="Buscar agarre, galope, frenada…" aria-label="Buscar"><select id="area" aria-label="Área"><option value="">Todas las áreas</option><option value="vehicle">Física y conducción</option><option value="modes">Modalidades</option><option value="systems">Integración</option></select><output id="count" aria-live="polite"></output></div></section><section class="chapters" id="vehicle"><h2>45 · Vehicles, Mounts, Driving &amp; Advanced Physics Systems</h2><details id="V01"><summary>V01 · Dirección de conducción y selección de modelo</summary><h3>Promesa</h3><p>Completa la frase «quiero que el jugador aprenda a…». Entrar en curva con velocidad precisa, maniobrar en un puerto y confiar en una montura requieren distintas correcciones. Define la decisión central, el fallo comprensible y la acción que permite recuperarse. Un coche para explorar una ciudad necesita una marcha atrás tan cuidada como la velocidad máxima.</p><aside><b>Caso propuesto · </b>Si se retira el velocímetro todavía se percibe cuándo falta espacio para girar.</aside><h3>Referentes</h3><p>En Driving Empire y Greenville contrasta la lectura de aceleración con la circulación urbana. En Moto Trackday Project y Motorcycle Mayhem estudia inclinación y anticipación. En Pilot Training Flight Simulator y Shipping Lanes formula preguntas de escala y aproximación. Guarda URL, observación pública y aspecto pendiente de observar con permiso. No atribuyas a estos juegos un algoritmo interno.</p><aside><b>Caso propuesto · </b>Una captura con la moto inclinada no acredita que el juego simule contramanillar.</aside><h3>Familias</h3><p>Compara cuatro modelos. Cinemático guiado para secuencias sin interacción física. Chasis con restricciones para piezas que deben girar y chocar. Contactos por rayos para control detallado de las fuerzas. Modelo híbrido para separar una criatura articulada o casco visible de su cuerpo de colisión. Decide quién manda sobre la pose física.</p><aside><b>Caso propuesto · </b>Una rueda meramente visual no aplica tracción adicional sobre un controlador de rayos.</aside><h3>Perfil de respuesta</h3><p>Separa parámetros por clase, variante, asistencia y dispositivo. Define tiempos hasta velocidad útil, giro mínimo, distancia de parada y reacción al soltar. En Wild Horse Islands estudia vínculo y movilidad. En Build A Boat For Treasure y Jailbreak observa cómo el transporte cambia el ciclo de juego. Las curvas elegidas son hipótesis del proyecto.</p><aside><b>Caso propuesto · </b>Una camioneta cargada comunica peso mediante aceleración y frenado sin volver ilegibles los controles.</aside><p><a href="https://create.roblox.com/docs/physics/units">Roblox units</a> · <a href="https://nvidia-omniverse.github.io/PhysX/physx/5.6.1/docs/Vehicles.html">NVIDIA · PhysX Vehicles</a> · <a href="https://www.roblox.com/games/3351674303/Driving-Empire">Driving Empire</a> · <a href="https://www.roblox.com/games/891852901/Greenville">Greenville RP</a> · <a href="https://www.roblox.com/games/20321167/Pilot-Training-Flight-Simulator">Pilot Training Flight Simulator</a> · <a href="https://www.roblox.com/games/6989310863/Wild-Horse-Islands">Wild Horse Islands</a> · <a href="https://www.roblox.com/games/537413528/Build-A-Boat-For-Treasure">Build A Boat For Treasure</a> · <a href="https://www.roblox.com/games/606849621/Jailbreak">Jailbreak</a> · <a href="https://www.roblox.com/games/14060589927/Moto-Trackday-Project">Moto Trackday Project</a> · <a href="https://www.roblox.com/games/12533625712/Motorcycle-Mayhem">Motorcycle Mayhem</a> · <a href="https://www.roblox.com/games/245440965/Shipping-Lanes">Shipping Lanes</a></p></details><details id="V02"><summary>V02 · Unidades, marcos de referencia y ensamblajes</summary><h3>Escala</h3><p>En la convención documentada de Roblox un stud equivale a 0,28 m. Con esa elección, 50 studs por segundo equivalen a 50,4 km/h. La física usa las unidades del motor. Define una conversión consistente para longitud, masa, tiempos y densidad. Lee Workspace.Gravity para las fuerzas y evita mezclar directamente 9,81 con studs.</p><aside><b>Caso propuesto · </b>Cambiar el texto del velocímetro a millas por hora no modifica fricción, frenado ni potencia.</aside><h3>Ejes</h3><p>Declara +Y arriba, LookVector hacia delante y RightVector hacia la derecha. Calcula avance firmado con el producto escalar entre velocidad y frente. La magnitud total incluye caída y derrape. Transforma puntos con PointToObjectSpace y direcciones con VectorToObjectSpace. Distingue ángulos de autoría en grados y funciones trigonométricas en radianes.</p><aside><b>Caso propuesto · </b>Saltar verticalmente con el coche quieto no incrementa la velocidad longitudinal mostrada.</aside><h3>Masa</h3><p>Un ensamblaje rígido tiene masa y centro de masa comunes. Identifica AssemblyRootPart, piezas ancladas, piezas sin masa y uniones que separan ruedas del cuerpo. Comprueba la posición del centro respecto al polígono de apoyos. Un accesorio ornamental no debería cambiar el equilibrio salvo que forme parte del diseño.</p><aside><b>Caso propuesto · </b>Un alerón cosmético conserva la distribución de peso prevista por el chasis.</aside><h3>Pivotes</h3><p>Desacopla pivote de edición, centro de masa, origen de cálculo y punto de asiento. Modela anclajes para ruedas, conductor, remolque, cámara y efectos. Guarda nombres y ejes en el contrato de importación. El pivote del modelo puede cambiar sin modificar el punto donde se aplica una fuerza.</p><aside><b>Caso propuesto · </b>Sustituir la carrocería mantiene ejes, encaje de manos y altura de los faros.</aside><p><a href="https://create.roblox.com/docs/physics/assemblies">Assemblies</a> · <a href="https://create.roblox.com/docs/physics/units">Roblox units</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/BasePart">BasePart</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/Attachment">Attachment</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/Workspace">Workspace</a> · <a href="https://create.roblox.com/docs/reference/engine/datatypes/CFrame">CFrame</a> · <a href="https://create.roblox.com/docs/studio/pivot-tools">Pivot tools</a> · <a href="https://create.roblox.com/docs/parts/models">Models</a> · <a href="https://create.roblox.com/docs/reference/engine/datatypes/Vector3">Vector3</a> · <a href="https://create.roblox.com/docs/reference/engine/datatypes/PhysicalProperties">PhysicalProperties</a></p></details><details id="V03"><summary>V03 · Restricciones, actuadores y ciclo físico</summary><h3>Grados de libertad</h3><p>Una bisagra deja un eje de rotación. Un prisma permite desplazamiento axial. Un cilindro combina traslación y giro configurables. Una rótula con límites sirve para articulaciones. Dibuja qué debe moverse y alinea los Attachment antes de añadir motores. Sobreconstriñir una articulación puede producir vibraciones incluso con poca potencia.</p><aside><b>Caso propuesto · </b>Una rueda delantera dirige por la mangueta y gira por el eje de rueda sin que una soldadura anule ambos.</aside><h3>Control</h3><p>Usa VectorForce para fuerza y Torque para par. Un objetivo de velocidad mediante restricción necesita límites para respetar impactos. AlignOrientation puede recuperar inclinación, pero un objetivo que fija también el rumbo compite con el giro. Define el único actuador responsable de cada eje.</p><aside><b>Caso propuesto · </b>Al corregir balanceo el conductor puede seguir cambiando de dirección.</aside><h3>Punto de aplicación</h3><p>Una fuerza fuera del centro genera momento igual al producto vectorial del brazo por la fuerza. ApplyAtCenterOfMass sirve para un empuje sin ese momento. Para suspensión y flotación interesa conservar los brazos. Decide si los vectores se expresan en mundo o en Attachment y transforma solo una vez.</p><aside><b>Caso propuesto · </b>Un impulso lateral en la proa produce guiñada distinta del mismo impulso aplicado en el centro.</aside><h3>Tiempo</h3><p>En el modelo clásico calcula fuerzas antes de simular y lee consecuencias después. Una fuerza continua se mantiene durante el intervalo, sin multiplicarla otra vez por delta. Un impulso entrega cambio de momento. PreSimulation no garantiza una llamada por cada subpaso interno. Acota integradores propios y deja la cámara en presentación.</p><aside><b>Caso propuesto · </b>Una caída de frecuencia de renderizado no duplica la fuerza motriz por sumar aceleración en dos bucles.</aside><p><a href="https://create.roblox.com/docs/physics/constraints/spring">Spring</a> · <a href="https://create.roblox.com/docs/physics/constraints/hinge">Hinge</a> · <a href="https://create.roblox.com/docs/physics/constraints/cylindrical">Cylindrical</a> · <a href="https://create.roblox.com/docs/physics/constraints/vector-force">VectorForce</a> · <a href="https://create.roblox.com/docs/physics/constraints/torque">Torque</a> · <a href="https://create.roblox.com/docs/physics/constraints/align-orientation">AlignOrientation</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/VectorForce">VectorForce</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/Torque">Torque</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/SpringConstraint">SpringConstraint</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/HingeConstraint">HingeConstraint</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/CylindricalConstraint">CylindricalConstraint</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/AlignOrientation">AlignOrientation</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/AngularVelocity">AngularVelocity</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/RunService">RunService</a> · <a href="https://create.roblox.com/docs/physics/adaptive-timestepping">Adaptive timestepping</a> · <a href="https://create.roblox.com/docs/physics/mechanical-constraints">Mechanical constraints</a> · <a href="https://create.roblox.com/docs/physics/mover-constraints">Mover constraints</a> · <a href="https://gafferongames.com/post/fix_your_timestep/">Fix Your Timestep!</a> · <a href="https://create.roblox.com/docs/tutorials/use-case-tutorials/physics/create-moving-objects">Create moving objects</a> · <a href="https://create.roblox.com/docs/physics/constraints/prismatic">Prismatic</a> · <a href="https://create.roblox.com/docs/physics/constraints/ball-socket">BallSocket</a> · <a href="https://create.roblox.com/docs/physics/constraints/torsion-spring">TorsionSpring</a></p></details><details id="V04"><summary>V04 · Suspensión, masa suspendida y reparto de carga</summary><h3>Altura de reposo</h3><p>Para un apoyo de masa efectiva m y hundimiento deseado x, empieza con k igual a m por gravedad dividido entre x. Con masa total 80, cuatro apoyos simétricos, gravedad 196,2 y hundimiento 0,5, cada apoyo necesita k de 7848 en unidades del motor. Es una aproximación estática. Reserva recorrido antes del tope.</p><aside><b>Caso propuesto · </b>Un vehículo con ocupantes conserva margen de compresión al entrar en un bache.</aside><h3>Amortiguación</h3><p>En un modelo lineal de un grado de libertad usa c igual a 2 por ζ por la raíz de k por m. Si la velocidad positiva significa separarse del suelo, calcula fuerza como k por compresión menos c por velocidad. Limita a valores no negativos en un contacto unilateral y acota el máximo. Separa extensión y compresión si el diseño lo exige.</p><aside><b>Caso propuesto · </b>Cuando la rueda se aleja con rapidez la fuerza no tira del coche hacia el terreno.</aside><h3>Distribución</h3><p>Sobre suelo horizontal la carga del eje delantero es el peso por distancia del centro al eje trasero dividida por la batalla. Distribuye por lados si la carga es simétrica. El cambio longitudinal aproximado de carga es masa por aceleración por altura del centro dividida por batalla. Si ya aplicas fuerzas con brazo físico, no sumes esa transferencia dos veces.</p><aside><b>Caso propuesto · </b>Mover la carga hacia atrás cambia los resortes traseros necesarios sin inventar más peso total.</aside><h3>Balanceo</h3><p>Para una barra estabilizadora simplificada compara la compresión izquierda y derecha del mismo eje. Transfiere fuerzas opuestas acotadas y evita crear sustentación al perder un apoyo. En chasis articulados considera TorsionSpringConstraint. Acota energía al tocar un tope o recuperar suelo después de un salto.</p><aside><b>Caso propuesto · </b>Pasar una rueda por un bordillo no lanza todo el eje en sentido contrario.</aside><p><a href="https://create.roblox.com/docs/physics/assemblies">Assemblies</a> · <a href="https://create.roblox.com/docs/physics/units">Roblox units</a> · <a href="https://create.roblox.com/docs/physics/constraints/spring">Spring</a> · <a href="https://create.roblox.com/docs/physics/constraints/cylindrical">Cylindrical</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/BasePart">BasePart</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/SpringConstraint">SpringConstraint</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/CylindricalConstraint">CylindricalConstraint</a> · <a href="https://nvidia-omniverse.github.io/PhysX/physx/5.6.1/docs/Vehicles.html">NVIDIA · PhysX Vehicles</a> · <a href="https://gafferongames.com/post/fix_your_timestep/">Fix Your Timestep!</a></p></details><details id="V05"><summary>V05 · Contacto por rayos, barridos y superficies móviles</summary><h3>Muestreo</h3><p>Desde cada anclaje lanza un rayo en el eje de suspensión con longitud de reposo más radio. Resta el radio a la distancia de impacto para estimar extensión. Excluye vehículo y ocupantes. Verifica normal, grupo de colisión y si el material puede sostener la rueda. Un impacto lateral no equivale a suelo.</p><aside><b>Caso propuesto · </b>Rozar un muro casi vertical no crea fuerza para escalarlo.</aside><h3>Base de contacto</h3><p>Proyecta el frente dirigido sobre el plano tangente. Normaliza cuando la proyección sea suficiente y calcula la derecha con frente tangente cruzado con normal. Si el frente y la normal casi coinciden, evita normalizar el vector cero y descarta la muestra o conserva una base previa válida.</p><aside><b>Caso propuesto · </b>Una caída de morro no introduce valores no finitos en las fuerzas.</aside><h3>Velocidad relativa</h3><p>Consulta GetVelocityAtPosition en el punto de contacto y resta la velocidad del soporte en ese mismo punto. Así se incluye la rotación del vehículo y de la plataforma. Si una plataforma se mueve por transformaciones sin velocidad física representativa, necesita su propio proveedor de movimiento.</p><aside><b>Caso propuesto · </b>Un coche quieto sobre una barcaza que avanza con él no interpreta todo el avance como deslizamiento de rueda.</aside><h3>Límites</h3><p>Un rayo fino puede perder un escalón o penetrar visualmente un borde. Compara varios rayos o Spherecast cuando el radio importa. Un barrido que ya empieza solapado necesita tratar ese caso aparte. Limita distancia y número de consultas a la zona útil. Para soportes dinámicos diseña la reacción opuesta, ausente en el ejemplo básico.</p><aside><b>Caso propuesto · </b>Una rueda sobre una junta estrecha mantiene continuidad sin convertir huecos reales en carretera.</aside><p><a href="https://create.roblox.com/docs/reference/engine/classes/BasePart">BasePart</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/WorldRoot">WorldRoot</a> · <a href="https://create.roblox.com/docs/workspace/raycasting">Raycasting</a> · <a href="https://create.roblox.com/docs/workspace/collisions">Collisions</a> · <a href="https://create.roblox.com/docs/workspace/streaming">Instance streaming</a> · <a href="https://create.roblox.com/docs/reference/engine/datatypes/RaycastParams">RaycastParams</a> · <a href="https://nvidia-omniverse.github.io/PhysX/physx/5.6.1/docs/Vehicles.html">NVIDIA · PhysX Vehicles</a> · <a href="https://create.roblox.com/docs/reference/engine/datatypes/Vector3">Vector3</a></p></details><details id="V06"><summary>V06 · Neumáticos, fricción y estabilidad lateral</summary><h3>Deslizamiento longitudinal</h3><p>Si modelas giro de rueda, compara radio por velocidad angular con velocidad longitudinal local. Divide la diferencia por el mayor valor absoluto relevante y una escala mínima para evitar singularidad cerca de cero. Define signos al ir marcha atrás y una rama de baja velocidad para estacionamiento.</p><aside><b>Caso propuesto · </b>Soltar freno cerca de cero no alterna sin control entre avance y retroceso.</aside><h3>Ángulo de deriva</h3><p>Una aproximación usa atan2 de velocidad lateral y el máximo entre avance absoluto y un mínimo. Diseña una fuerza opuesta que crece al inicio y se satura. Una caída de agarre después del pico es una decisión de perfil. Para arcade puede bastar una amortiguación lateral con límite por carga.</p><aside><b>Caso propuesto · </b>Una mínima velocidad lateral desde parado no genera una corrección mayor que la disponible.</aside><h3>Agarre combinado</h3><p>Con carga normal N y coeficiente μ limita la magnitud conjunta longitudinal y lateral a μ por N. Si las capacidades difieren por eje usa elipse. Decide si priorizas frenado o dirección. Un límite radial preserva el ángulo solicitado. Una rueda sin carga no genera tracción.</p><aside><b>Caso propuesto · </b>Con límite de diez y demanda de doce y dieciséis, la proyección radial produce seis y ocho.</aside><h3>Terreno</h3><p>Define respuesta por combinación de neumático y superficie. Distingue agarre, resistencia, ruido y hundimiento. Si las ruedas usan contactos virtuales, controla la fricción adicional de colisionadores físicos. Modula transiciones entre materiales según longitud del contacto.</p><aside><b>Caso propuesto · </b>Dos ruedas en barro y dos en firme producen una respuesta lateral comprensible, sin un cambio global instantáneo de material.</aside><p><a href="https://create.roblox.com/docs/reference/engine/classes/BasePart">BasePart</a> · <a href="https://create.roblox.com/docs/workspace/raycasting">Raycasting</a> · <a href="https://nvidia-omniverse.github.io/PhysX/physx/5.6.1/docs/Vehicles.html">NVIDIA · PhysX Vehicles</a> · <a href="https://create.roblox.com/docs/reference/engine/datatypes/Vector3">Vector3</a> · <a href="https://create.roblox.com/docs/reference/engine/datatypes/PhysicalProperties">PhysicalProperties</a></p></details><details id="V07"><summary>V07 · Dirección, transmisión, frenada y maniobras</summary><h3>Geometría</h3><p>Para el modelo de bicicleta a baja velocidad, radio de giro del centro del eje trasero igual a batalla dividida por tangente del ángulo. En Ackermann usa ángulos atan de batalla sobre radio menos o más media vía. La rueda interior gira más. Si el radio pedido es menor que media vía, limita la orden antes del cálculo.</p><aside><b>Caso propuesto · </b>Al cambiar de izquierda a derecha se intercambia qué rueda es interior y el centro no tiene discontinuidad.</aside><h3>Motor</h3><p>Calcula par disponible a partir del régimen. Multiplica por relación de marcha, grupo final y rendimiento y divide por radio para fuerza longitudinal ideal. Limita por contacto. Si el objetivo es arcade, usa una curva de aceleración frente a velocidad y conserva desaceleración al soltar sin simular un motor inexistente.</p><aside><b>Caso propuesto · </b>En una pendiente la velocidad baja cuando la fuerza disponible no vence las resistencias.</aside><h3>Caja y diferencial</h3><p>Usa umbrales distintos para subir y bajar marcha y una pausa de acoplamiento. En un diferencial abierto ideal el par que admite la rueda de menor capacidad condiciona el eje. Un reparto asistido entre ruedas necesita límites y una explicación jugable. Estima RPM visuales por separado cuando falte un tren mecánico.</p><aside><b>Caso propuesto · </b>Al circular cerca de un umbral no se alternan marchas ni sonidos cada frame.</aside><h3>Frenos</h3><p>Distingue freno de servicio, estacionamiento y marcha atrás. Para desaceleración constante en plano, distancia ideal igual a velocidad al cuadrado dividida por dos veces la desaceleración. Añade distancia de reacción de control al diseñar señales. Las ayudas ABS y tracción requieren medición de deslizamiento si se pretende simularlas.</p><aside><b>Caso propuesto · </b>Cambiar de avance a marcha atrás primero reduce la velocidad y evita invertir el empuje al instante.</aside><p><a href="https://create.roblox.com/docs/physics/constraints/hinge">Hinge</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/VehicleSeat">VehicleSeat</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/HingeConstraint">HingeConstraint</a> · <a href="https://nvidia-omniverse.github.io/PhysX/physx/5.6.1/docs/Vehicles.html">NVIDIA · PhysX Vehicles</a> · <a href="https://www.cs.cmu.edu/~alonzo/pubs/reports/kinematics_V2.pdf">CMU · Essential Kinematics for Autonomous Vehicles</a></p></details><details id="V08"><summary>V08 · Arcade, simulación, derrapes y diseño de circuitos</summary><h3>Criterio</h3><p>El modelo arcade puede desacoplar facilidad de entrada, respuesta lateral y rapidez de recuperación. Una simulación más exigente conserva inercia, carga y límite de agarre. Define qué causas serán comprensibles y qué ayudas estarán disponibles. Conserva una alternativa para móvil.</p><aside><b>Caso propuesto · </b>Una curva amplia se completa a velocidad moderada sin exigir pulsaciones de precisión submilimétrica.</aside><h3>Derrape</h3><p>Separa inicio por transferencia de carga o freno de mano, mantenimiento con gas y contravolante y salida al recuperar adherencia. Reduce progresivamente capacidad lateral trasera y controla el retorno. Evita rotación impuesta sin contacto. El derrape puntuable exige desplazamiento, orientación y recorrido válidos.</p><aside><b>Caso propuesto · </b>Girar inmóvil o caer al vacío no suma puntuación de derrape.</aside><h3>Ayudas</h3><p>Atenúa el máximo de dirección con velocidad, habilita autocentrado y limita corrección de guiñada. Al intervenir el jugador en sentido contrario, reduce ayuda para evitar lucha. La asistencia debe tener estados de entrada y salida, parámetros y telemetría agregada por perfil.</p><aside><b>Caso propuesto · </b>La ayuda de salida no cancela un segundo derrape iniciado deliberadamente.</aside><h3>Pista</h3><p>Para una curva plana ideal estima el techo de velocidad con la raíz de μ por gravedad por radio. Trata ese valor como punto de partida del diseño y reserva entrada, ápice, salida y escapatoria. Sitúa señales con anticipación suficiente según frenada, cámara y visibilidad.</p><aside><b>Caso propuesto · </b>Una curva ciega tras una bajada incluye una señal visible antes del punto de frenada previsto.</aside><p><a href="https://create.roblox.com/docs/production/publishing/accessibility">Accessibility guidelines</a> · <a href="https://create.roblox.com/docs/production/analytics/custom-events">Custom events</a> · <a href="https://nvidia-omniverse.github.io/PhysX/physx/5.6.1/docs/Vehicles.html">NVIDIA · PhysX Vehicles</a> · <a href="https://www.roblox.com/games/3351674303/Driving-Empire">Driving Empire</a> · <a href="https://www.roblox.com/games/891852901/Greenville">Greenville RP</a> · <a href="https://www.roblox.com/games/606849621/Jailbreak">Jailbreak</a></p></details></section><section class="chapters" id="modes"><h2>Modalidades y monturas</h2><details id="V09"><summary>V09 · Motos, bicicletas, quads y vehículos articulados</summary><h3>Inclinación</h3><p>En giro estable sobre plano el ángulo aproximado respecto a vertical cumple tangente igual a aceleración lateral dividida por gravedad. Con velocidad v y radio R, la aceleración es v²/R. Define el sentido y limita ángulo y rapidez. En baja velocidad añade apoyo asistido que se retira de forma gradual.</p><aside><b>Caso propuesto · </b>Al detenerse en recta la moto recupera vertical sin oscilación de lado a lado.</aside><h3>Dirección</h3><p>Separa intención de giro, inclinación del cuerpo, eje de dirección y orientación de cámara. El contramanillar real exige dinámica de equilibrio y neumáticos. Una animación de manillar opuesto no demuestra esa dinámica. Para una versión accesible convierte la entrada en objetivo de curva y usa estabilización explícita.</p><aside><b>Caso propuesto · </b>Una entrada breve inicia la inclinación y permite corregir antes del ápice.</aside><h3>Bicicleta y quad</h3><p>En bicicleta relaciona cadencia, relación, rueda libre y resistencia. Los pedales dejan de empujar cuando se rueda por inercia. En un quad define ancho, transferencia de carga y desplazamiento de peso del piloto. No apliques inclinación completa de moto a un chasis de cuatro apoyos.</p><aside><b>Caso propuesto · </b>El quad puede levantar una rueda en un desnivel sin que el cuerpo entero adopte la pose de moto.</aside><h3>Remolque</h3><p>Define anclajes, articulación, topes, longitud, colisiones entre piezas y masa remolcada. Una rótula transmite restricciones distintas de una cuerda con holgura. El retroceso amplifica errores de ángulo. Ofrece cámara para inspeccionar el enganche y desconexión segura cuando ambos estén estables.</p><aside><b>Caso propuesto · </b>Separar el remolque en una pendiente exige resolver su freno y conservar el estado de carga.</aside><p><a href="https://create.roblox.com/docs/physics/constraints/cylindrical">Cylindrical</a> · <a href="https://create.roblox.com/docs/physics/constraints/rope">Rope</a> · <a href="https://create.roblox.com/docs/physics/constraints/align-orientation">AlignOrientation</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/AlignOrientation">AlignOrientation</a> · <a href="https://create.roblox.com/docs/physics/mechanical-constraints">Mechanical constraints</a> · <a href="https://create.roblox.com/docs/physics/constraints/ball-socket">BallSocket</a> · <a href="https://create.roblox.com/docs/physics/constraints/torsion-spring">TorsionSpring</a> · <a href="https://www.roblox.com/games/14060589927/Moto-Trackday-Project">Moto Trackday Project</a> · <a href="https://www.roblox.com/games/12533625712/Motorcycle-Mayhem">Motorcycle Mayhem</a> · <a href="https://www.cs.cmu.edu/~alonzo/pubs/reports/kinematics_V2.pdf">CMU · Essential Kinematics for Autonomous Vehicles</a> · <a href="https://create.roblox.com/docs/physics/constraints/plane">Plane</a></p></details><details id="V10"><summary>V10 · Barcos, submarinos y navegación de superficie</summary><h3>Empuje</h3><p>La flotación ideal equivale al peso del fluido desplazado. Para agua personalizada distribuye volumen entre muestras del casco, calcula fracción sumergida y aplica empuje vertical en cada punto. Decide si el agua de Terrain ya produce flotación. Sumar dos sistemas puede duplicar el empuje.</p><aside><b>Caso propuesto · </b>Un casco con densidad media igual a media densidad del agua requiere aproximadamente media inmersión volumétrica en equilibrio ideal.</aside><h3>Estabilidad</h3><p>El centro de masa y la distribución del volumen sumergido determinan el momento restaurador. Muestrea proa, popa y bandas por separado. Aplica amortiguación según velocidad vertical relativa de cada punto y limita la fuerza. Mover una caja a cubierta puede reducir estabilidad aunque no cambie masa total.</p><aside><b>Caso propuesto · </b>La carga lateral incrementa la inmersión de la banda cargada antes de alcanzar un nuevo equilibrio.</aside><h3>Propulsión</h3><p>Calcula resistencia longitudinal y lateral según velocidad relativa a la corriente, con mayor resistencia transversal si corresponde. La hélice empuja en su eje. El timón depende del flujo disponible y puede perder autoridad al detenerse. Para maniobra de puerto define propulsores auxiliares.</p><aside><b>Caso propuesto · </b>Un barco a la deriva con la corriente no genera una estela equivalente a navegar contra ella.</aside><h3>Olas y profundidad</h3><p>Usa una función compartida de posición y tiempo para superficie lógica y visual. Separa detalle de espuma de la ola que altera el casco. Para submarinos diseña lastre, control de profundidad y planos de inmersión con límites claros. No confundas compresión de suspensión con flotabilidad.</p><aside><b>Caso propuesto · </b>Al sumergirse del todo el empuje no crece indefinidamente por aumentar la profundidad en un fluido de densidad constante.</aside><p><a href="https://create.roblox.com/docs/physics/constraints/rope">Rope</a> · <a href="https://create.roblox.com/docs/physics/constraints/vector-force">VectorForce</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/BasePart">BasePart</a> · <a href="https://create.roblox.com/docs/workspace/raycasting">Raycasting</a> · <a href="https://web.mit.edu/13.012/www/handouts/2002/Lecture4.pdf">MIT · Arquímedes y estabilidad estática</a> · <a href="https://www.roblox.com/games/537413528/Build-A-Boat-For-Treasure">Build A Boat For Treasure</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/Terrain">Terrain</a> · <a href="https://www.roblox.com/games/245440965/Shipping-Lanes">Shipping Lanes</a></p></details><details id="V11"><summary>V11 · Aviones, planeadores y aerodinámica</summary><h3>Aire relativo</h3><p>Calcula velocidad del vehículo menos velocidad del aire en el punto del ala. Distingue velocidad sobre suelo de velocidad respecto al aire. Separa peso, empuje, resistencia y sustentación. Usa densidad, área y coeficientes coherentes con las unidades de juego. Si el motor ya simula fuerzas aerodinámicas evita superponer un segundo cálculo sin calibrar.</p><aside><b>Caso propuesto · </b>Un avión con viento de cara puede tener más velocidad relativa al aire que otro con igual velocidad sobre suelo.</aside><h3>Fuerzas</h3><p>La presión dinámica es 0,5 por densidad por velocidad relativa al cuadrado. Multiplicada por superficie y coeficiente produce la magnitud de sustentación o resistencia. La resistencia apunta en contra del movimiento relativo. Para la sustentación proyecta el eje del ala sobre el plano perpendicular a ese movimiento y resuelve degeneraciones.</p><aside><b>Caso propuesto · </b>Duplicar la velocidad relativa con coeficientes constantes cuadruplica ambas magnitudes.</aside><h3>Ángulo de ataque</h3><p>Mide el ángulo entre cuerda y velocidad relativa en el plano de la sección. No uses inclinación respecto al horizonte como sustituto. Define curva de coeficiente antes y después del máximo, resistencia inducida y pérdida progresiva. Los valores del ejemplo son pedagógicos, sin datos de un avión certificado.</p><aside><b>Caso propuesto · </b>Un ascenso pronunciado no implica pérdida si el flujo sigue alineado con el ala.</aside><h3>Superficies</h3><p>Modela elevador, alerones y timón como fuerzas aplicadas con brazo o como pares simplificados limitados por autoridad. Distingue rodaje, despegue, vuelo, aproximación y toma. Un planeador necesita convertir altura y velocidad sin empuje artificial permanente. Proporciona recuperación de pista como función del juego.</p><aside><b>Caso propuesto · </b>Una aeronave sin velocidad no gira en tierra con autoridad plena de alerones.</aside><p><a href="https://create.roblox.com/docs/physics/units">Roblox units</a> · <a href="https://create.roblox.com/docs/physics/constraints/vector-force">VectorForce</a> · <a href="https://create.roblox.com/docs/physics/constraints/torque">Torque</a> · <a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/four-forces-on-an-airplane/">Four Forces on an Airplane</a> · <a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/drag-equation/">Drag Equation</a> · <a href="https://www.roblox.com/games/20321167/Pilot-Training-Flight-Simulator">Pilot Training Flight Simulator</a> · <a href="https://create.roblox.com/docs/reference/engine/enums/FluidFidelity">FluidFidelity</a> · <a href="https://www.grc.nasa.gov/WWW/K-12/FoilSim/Manual/fsim0007.htm">The Lift Coefficient</a> · <a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/lift-equation/">NASA · Lift Equation</a></p></details><details id="V12"><summary>V12 · Helicópteros, drones y sustentación vectorial</summary><h3>Mandos</h3><p>Modela colectivo como demanda global de sustentación, cíclico como inclinación del empuje y pedales como control de guiñada. Es una abstracción de juego. Define si el piloto ordena ángulo, velocidad angular o velocidad horizontal. No actives los tres reguladores como dueños del mismo eje.</p><aside><b>Caso propuesto · </b>Soltar el stick en modo estabilizado nivela el aparato y mantiene la opción de descenso.</aside><h3>Estacionario</h3><p>Con empuje vertical ideal se requiere masa por gravedad. Al inclinar un ángulo θ, la componente vertical cae según coseno de θ. Para conservar altura limita el empuje requerido por capacidad real y evita dividir por valores cercanos a cero. Si falta potencia comunica descenso.</p><aside><b>Caso propuesto · </b>Una nave sobrecargada no gana altura porque el controlador solicitado exceda el máximo.</aside><h3>Regulación</h3><p>Para asistencia de altura usa error de posición y velocidad vertical amortiguada. Limita aceleración y deriva. Si se añade integral, detén su acumulación cuando el actuador sature y reinicia al aterrizar o transferir control. Separa altura sobre terreno de altura mundial.</p><aside><b>Caso propuesto · </b>Al pasar de azotea a calle la opción de altura mundial no ordena una caída súbita.</aside><h3>Multirrotor</h3><p>Distribuye empuje total y pares de cabeceo, alabeo y guiñada según geometría. Limita cada rotor, recalcula autoridad restante y decide prioridad entre mantener orientación y trepar. Una alternativa arcade usa una fuerza y un estabilizador documentados. Mantén las hélices visuales fuera de la colisión de navegación.</p><aside><b>Caso propuesto · </b>Al saturar un motor se conserva una respuesta previsible sin crear empuje ilimitado.</aside><p><a href="https://create.roblox.com/docs/physics/constraints/vector-force">VectorForce</a> · <a href="https://create.roblox.com/docs/physics/constraints/torque">Torque</a> · <a href="https://create.roblox.com/docs/physics/constraints/align-orientation">AlignOrientation</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/Torque">Torque</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/AlignOrientation">AlignOrientation</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/AngularVelocity">AngularVelocity</a> · <a href="https://create.roblox.com/docs/physics/mover-constraints">Mover constraints</a> · <a href="https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/helicopter_flying_handbook/hfh_ch03.pdf#page=1">FAA · Helicopter Flight Controls</a></p></details><details id="V13"><summary>V13 · Monturas, anatomía y referencias de movimiento</summary><h3>Investigación</h3><p>Fija especie, masa aparente, edad visual, longitud de extremidades y función antes de animar. Busca vistas laterales, frontales y traseras, secuencias a cámara lenta y referencias anatómicas. Pinterest puede servir como índice si está accesible. Rastrea la fuente original y los permisos. El material de UC Davis aporta secuencias para distinguir aires. Wild Horse Islands sirve como referencia de contexto social.</p><aside><b>Caso propuesto · </b>Una ilustración estilizada determina la paleta, pero la secuencia de apoyo se deriva de movimiento documentado.</aside><h3>Construcción</h3><p>Dibuja caja torácica, pelvis, cuello y cabeza como volúmenes relacionados. En el caballo, la escápula se desliza sobre la caja torácica y el corvejón pertenece a la extremidad posterior. Define articulaciones, zonas de deformación y dirección de flexión. La raíz visible de la pata debe entrar en el volumen del cuerpo y compartir contorno, luz y pliegues.</p><aside><b>Caso propuesto · </b>En la vista lateral de apoyo, el hombro desplaza el pecho y no queda una pata recortada con un borde completo encima del torso.</aside><h3>Aires</h3><p>El paso tiene cuatro tiempos. El trote alterna pares diagonales. El galope corto o canter tiene tres tiempos y una mano dominante. Para mano derecha toma como pauta posterior izquierda, diagonal posterior derecha con anterior izquierda y anterior derecha. Estudia suspensión y variaciones en vídeo. El galope rápido separa apoyos y requiere otro patrón.</p><aside><b>Caso propuesto · </b>Al cambiar de mano se refleja el orden lateral sin invertir la dirección temporal de las patas.</aside><h3>Criaturas originales</h3><p>Para un cuadrúpedo fantástico decide si persigue, carga o trepa. Elige proporciones, base de soporte, amplitud de flexión y función de cola. Para un ave o criatura alada añade plegado, despeje de alas y cambio explícito entre apoyo y vuelo. No traslades el patrón de caballo a todas las anatomías.</p><aside><b>Caso propuesto · </b>Una criatura de patas cortas no alcanza la velocidad de otra duplicando la amplitud hasta dislocar cadera y hombro.</aside><p><a href="https://create.roblox.com/docs/reference/engine/classes/Humanoid">Humanoid</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/Animator">Animator</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/IKControl">IKControl</a> · <a href="https://create.roblox.com/docs/animation/events">Animation events</a> · <a href="https://ceh.vetmed.ucdavis.edu/sites/g/files/dgvnsk4536/files/inline-files/Move%20Like%20A%20Horse.pdf">UC Davis · Move Like a Horse</a> · <a href="https://www.roblox.com/games/6989310863/Wild-Horse-Islands">Wild Horse Islands</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/AnimationTrack">AnimationTrack</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/Motor6D">Motor6D</a> · <a href="https://create.roblox.com/docs/art/modeling/specifications">General specifications</a></p></details><details id="V14"><summary>V14 · Locomoción procedural, contacto e integración del jinete</summary><h3>Fase</h3><p>Con avance estable, frecuencia de ciclo igual a velocidad dividida por longitud de zancada completa. Para marcha sobre plataforma usa desplazamiento relativo al soporte. Limita frecuencia y cambia de aire mediante intervalos con histéresis. Mantén fase normalizada al modificar cadencia y alinea eventos de apoyo al transicionar.</p><aside><b>Caso propuesto · </b>En una cinta que transporta al animal quieto, el paisaje se mueve sin desencadenar trote.</aside><h3>Plantado</h3><p>Durante el apoyo conserva objetivo del casco en coordenadas del soporte. Durante el vuelo define trayectoria con altura y destino anticipado. Alcance máximo, normal de suelo y límites articulares restringen IKControl. Si falta suelo, reduce peso del IK y conserva pose animada. Nunca estires una extremidad sin límite.</p><aside><b>Caso propuesto · </b>Al subir un escalón el casco delantero se eleva durante la fase libre, toca superficie y deja de deslizar mientras sostiene peso.</aside><h3>Jinete</h3><p>Ancla la silla al torso o raíz estable de la montura y define compensación de pelvis por aire. Sitúa manos sobre riendas y pies en estribos con límites de alcance. La cabeza filtra oscilaciones excesivas. No impulses el cuerpo físico entero con cada fotograma del esqueleto. Guarda ajustes por tamaño de avatar.</p><aside><b>Caso propuesto · </b>Un avatar alto conserva rodillas flexionadas y manos cerca de las riendas sin atravesar cuello o silla.</aside><h3>Salto y descenso</h3><p>Divide preparación, impulso, vuelo, contacto delantero, absorción posterior y recuperación. El movimiento físico decide si existe suelo y la animación representa esa información. Para bajar comprueba volumen lateral y apoyo. Si ambos lados fallan, ofrece una alternativa segura sin cancelar controles antes de tiempo.</p><aside><b>Caso propuesto · </b>Una orden de desmontar sobre un precipicio mantiene al jinete unido hasta resolver una ubicación permitida.</aside><p><a href="https://create.roblox.com/docs/reference/engine/classes/Humanoid">Humanoid</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/Animator">Animator</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/IKControl">IKControl</a> · <a href="https://create.roblox.com/docs/animation/events">Animation events</a> · <a href="https://create.roblox.com/docs/workspace/raycasting">Raycasting</a> · <a href="https://ceh.vetmed.ucdavis.edu/sites/g/files/dgvnsk4536/files/inline-files/Move%20Like%20A%20Horse.pdf">UC Davis · Move Like a Horse</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/AnimationTrack">AnimationTrack</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/Motor6D">Motor6D</a></p></details></section><section class="chapters" id="systems"><h2>Integración y escala</h2><details id="V15"><summary>V15 · Asientos, pasajeros y ciclo de posesión</summary><h3>Estados</h3><p>Modela libre, solicitado, entrando, ocupado, saliendo y recuperación. Identifica vehículo, plaza, usuario y generación del control. Diferencia VehicleSeat de conducción y Seat de pasajero. El servidor lee Occupant y comprueba que el Humanoid corresponde al personaje actual. Un prompt muestra intención.</p><aside><b>Caso propuesto · </b>Dos personas intentan conducir. Solo la ocupación válida recibe la sesión de control.</aside><h3>Roles</h3><p>Distingue conductor, copiloto, operador de grúa, pasajero y espectador. Cada uno tiene un conjunto de acciones y una cámara. Una transición de asiento revoca el rol anterior antes de conceder el nuevo. Mantén salidas independientes del estado del conductor.</p><aside><b>Caso propuesto · </b>Si el pasajero se sienta primero, no hereda el permiso de acelerar ni de consumir combustible.</aside><h3>Entrada y salida</h3><p>Reserva un punto de aproximación, alinea la animación y aplica el cambio lógico al confirmar asiento. Al salir, compara velocidad relativa, suelo, volumen de avatar, obstáculos y permisos. Rechaza un punto ocupado y ofrece el siguiente. Evita soldaduras duplicadas si el asiento ya conecta al personaje.</p><aside><b>Caso propuesto · </b>Una puerta bloqueada activa otra salida prevista y devuelve el contexto de movimiento sin duplicar al avatar.</aside><h3>Interrupciones</h3><p>Ante muerte, abandono, sustitución de personaje, destrucción del asiento o descarga local, revoca controles, desconecta señales propias, detén efectos y transfiere la cámara según el contexto vigente. No restaures un Humanoid antiguo. Los callbacks diferidos deben comprobar la generación actual.</p><aside><b>Caso propuesto · </b>Una notificación tardía de salida del primer piloto no expulsa al siguiente.</aside><p><a href="https://create.roblox.com/docs/physics/network-ownership">Network ownership</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/VehicleSeat">VehicleSeat</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/Seat">Seat</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/Humanoid">Humanoid</a> · <a href="https://create.roblox.com/docs/scripting/security/client-server-boundary">Securing the client-server boundary</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/RemoteEvent">RemoteEvent</a> · <a href="https://create.roblox.com/docs/scripting/events/deferred">Deferred engine events</a></p></details><details id="V16"><summary>V16 · Entrada multiplataforma y ayudas accesibles</summary><h3>Contrato</h3><p>Representa acelerador, freno, dirección, marcha atrás, freno de mano, cámara y salida como intenciones normalizadas. Distingue estados sostenidos de pulsos únicos. Si aprovechas ThrottleFloat y SteerFloat, documenta qué controlador los actualiza y dónde se leen. No asumas sincronización cliente-servidor de una propiedad sin contrato explícito.</p><aside><b>Caso propuesto · </b>El cambio entre teclado y mando no deja dos escritores de dirección ni un acelerador activo.</aside><h3>Teclado y mando</h3><p>En teclado integra una rampa de entrada y otra de retorno. Para mando aplica zona muerta radial al stick completo y reescala el resto conservando dirección. Usa gatillos analógicos cuando estén disponibles y prioridades claras para freno más acelerador. Permite modificar sensibilidad e inversión de ejes.</p><aside><b>Caso propuesto · </b>Un mando con deriva pequeña no mueve la moto al abrir el mapa.</aside><h3>Móvil</h3><p>Ofrece elección entre botones, joystick o control asistido. Conserva pulsaciones simultáneas, salida accesible y reserva espacio para cámara. Desvincula cada dedo por identidad para que levantar el dedo de dirección no corte una frenada. Al rotar pantalla vuelve a calcular áreas activas.</p><aside><b>Caso propuesto · </b>En una curva el usuario gira con un pulgar, frena con el otro y puede mirar sin tocar el botón de salir.</aside><h3>Accesibilidad</h3><p>Incluye aceleración alternable, recentrado, ayuda de aparcamiento, cámara estable, avisos visuales equivalentes y configuración de movimiento. Ante pérdida de foco, interfaz modal o cambio de vida neutraliza entrada y evita reanudar un acelerador retenido de forma inesperada.</p><aside><b>Caso propuesto · </b>Al cerrar una ventana tras desconectar el mando el vehículo espera una intención nueva.</aside><p><a href="https://create.roblox.com/docs/reference/engine/classes/VehicleSeat">VehicleSeat</a> · <a href="https://create.roblox.com/docs/input/input-action-system">Input Action System</a> · <a href="https://create.roblox.com/docs/input/gamepad">Gamepad input</a> · <a href="https://create.roblox.com/docs/input/mobile">Mobile input</a> · <a href="https://create.roblox.com/docs/production/publishing/accessibility">Accessibility guidelines</a> · <a href="https://create.roblox.com/docs/scripting/security/client-server-boundary">Securing the client-server boundary</a></p></details><details id="V17"><summary>V17 · Cámaras de conducción, visibilidad y confort</summary><h3>Encuadre</h3><p>Selecciona anclaje por clase. En coche el centro de seguimiento puede estar sobre el eje trasero con anticipación hacia la salida de curva. En barco prioriza horizonte y proa. En montura evita seguir los cascos o el vaivén completo de la silla. Define distancias por tamaño y campo visual.</p><aside><b>Caso propuesto · </b>Cambiar de un kart a un camión no deja la cámara dentro de la carga.</aside><h3>Respuesta</h3><p>Para filtrado de primer orden usa peso 1 menos exp de menos dt dividido por constante temporal. Separa desplazamiento, rumbo y horizonte. La vista libre conserva control hasta el fin del gesto. Para marcha atrás usa demora y orientación explícita. Evita invertir de golpe el foco por pequeñas oscilaciones de velocidad.</p><aside><b>Caso propuesto · </b>Una maniobra de aparcamiento con avances cortos no gira la cámara repetidamente.</aside><h3>Oclusión</h3><p>Explora el espacio entre ancla y posición deseada con un barrido de radio apropiado. Corrige rápidamente hacia una posición libre y extiende de modo gradual al desaparecer el obstáculo. Trata el solapamiento inicial y obstáculos que llegan por streaming. Excluye el vehículo propio según la vista.</p><aside><b>Caso propuesto · </b>Un túnel estrecho comprime el brazo de cámara sin atravesar la pared al recuperar altura.</aside><h3>Relevo</h3><p>Asigna un dueño único de CameraType, CameraSubject, CFrame y FieldOfView en cada contexto. Guarda qué propiedades modificó cada modo. Al terminar un plano, entrega control al contexto actual. Si CurrentCamera cambió o el jugador reapareció, adquiere referencias nuevas antes de restaurar.</p><aside><b>Caso propuesto · </b>Una cinemática interrumpida por descenso no vuelve al asiento destruido ni deja la cámara Scriptable sin controlador.</aside><p><a href="https://create.roblox.com/docs/reference/engine/classes/WorldRoot">WorldRoot</a> · <a href="https://create.roblox.com/docs/production/publishing/accessibility">Accessibility guidelines</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/Camera">Camera</a> · <a href="https://create.roblox.com/docs/workspace/raycasting">Raycasting</a> · <a href="https://create.roblox.com/docs/workspace/streaming">Instance streaming</a> · <a href="https://create.roblox.com/docs/reference/engine/datatypes/CFrame">CFrame</a> · <a href="https://create.roblox.com/docs/reference/engine/datatypes/RaycastParams">RaycastParams</a></p></details><details id="V18"><summary>V18 · Replicación, propiedad física y validación de resultados</summary><h3>Modelos</h3><p>En replicación clásica, el motor puede asignar propiedad física automáticamente o el servidor puede fijarla para un ensamblaje apto. Darla al piloto mejora respuesta local y exige controles de resultado. Mantenerla en servidor simplifica autoridad pero añade latencia. El modo de autoridad de servidor con predicción es una arquitectura adicional con requisitos propios.</p><aside><b>Caso propuesto · </b>Un coche propiedad física del piloto no acredita por sí mismo que se haya superado un control de carrera.</aside><h3>Cambio</h3><p>Desde servidor consulta CanSetNetworkOwnership cuando corresponda. Resuelve ocupante real y política de clase. Reevalúa tras acoplar remolques, entrar pasajeros o reconstruir el chasis. Al salir devuelve control a la política elegida. No improvises cambios sobre una pieza anclada o un mecanismo diferente.</p><aside><b>Caso propuesto · </b>Un pasajero que ocupa primero deja de controlar física si el proyecto asigna explícitamente al conductor.</aside><h3>Protocolo</h3><p>Vincula entradas a piloto, generación y secuencia monótona dentro de cada generación. Valida tipos, finitud, rangos, frecuencia y vigencia desde el servidor. Usa canal fiable para compromisos. Un canal no fiable solo conviene a muestras sustituibles que se reenvían y caducan. Si falta una muestra de frenado se necesita una política de neutralización.</p><aside><b>Caso propuesto · </b>Tras reemplazar conductor, un paquete de la generación anterior no recupera el control aunque su secuencia sea mayor.</aside><h3>Validación</h3><p>Comprueba orden de puertas, tiempo desde último punto, clase, soporte y excepciones autorizadas como rescates y viajes. Ante anomalía aparta el resultado pendiente y busca evidencia contextual. Una única corrección de red no basta para sancionar. Separa permisos de uso, propiedad de inventario y propiedad de red.</p><aside><b>Caso propuesto · </b>Un salto legítimo entre dos rampas no se penaliza como teletransporte por usar una cota terrestre sin contexto.</aside><p><a href="https://create.roblox.com/docs/physics/assemblies">Assemblies</a> · <a href="https://create.roblox.com/docs/physics/network-ownership">Network ownership</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/BasePart">BasePart</a> · <a href="https://create.roblox.com/docs/scripting/security/client-server-boundary">Securing the client-server boundary</a> · <a href="https://create.roblox.com/docs/scripting/security/network-ownership">Network ownership, movement validation, and physics</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/RemoteEvent">RemoteEvent</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/UnreliableRemoteEvent">UnreliableRemoteEvent</a> · <a href="https://gafferongames.com/post/snapshot_interpolation/">Snapshot Interpolation</a> · <a href="https://create.roblox.com/docs/projects/server-authority">Roblox · Server authority model</a> · <a href="https://create.roblox.com/docs/projects/server-authority/techniques">Roblox · Server authority techniques</a></p></details><details id="V19"><summary>V19 · Predicción, corrección y tiempo de simulación</summary><h3>Requisitos</h3><p>Para el modelo de autoridad de servidor consulta la revisión vigente de Workspace.AuthorityMode, NextGenerationReplication, PlayerScriptsUseInputActionSystem, SignalBehavior, UseFixedSimulation y StreamingEnabled. La guía de Roblox explica el conjunto requerido. Define una migración por sistema antes de cambiar el proyecto completo. El ejemplo Estela usa replicación clásica.</p><aside><b>Caso propuesto · </b>Una experiencia que solo asignó SetNetworkOwner(nil) no se presenta como sistema de rollback con predicción.</aside><h3>Resimulación</h3><p>En el modelo de Roblox con predicción vincula la lógica que necesita repetirse mediante BindToSimulation y utiliza propiedades y métodos aptos para simulación. Mantén estado requerido por corrección en datos rastreables. No realices premios, peticiones externas o escrituras durables dentro de una función que puede repetirse.</p><aside><b>Caso propuesto · </b>Una reejecución del mismo instante no vuelve a comprar combustible ni a premiar la vuelta.</aside><h3>Presentación</h3><p>Para decoraciones remotas que requieren interpolación explícita, almacena instantáneas con tiempo y generación y representa un instante ligeramente pasado. Limita extrapolación. Descarta el búfer al cambiar de vehículo o reaparecer. No añadas otra interpolación al cuerpo que el motor ya presenta correctamente.</p><aside><b>Caso propuesto · </b>Una muestra retrasada del coche anterior no arrastra el modelo nuevo hacia su última posición.</aside><h3>Corrección</h3><p>Distingue pequeñas discrepancias visuales de una corrección lógica inmediata por estado inválido. Suaviza piezas de presentación cuando sea apropiado, pero la clasificación de carrera y el control confirmado usan datos de servidor. Deduplica efectos por generación e hito.</p><aside><b>Caso propuesto · </b>Al reconciliar un aterrizaje no se reproduce otra nube de polvo ni una segunda confirmación de vuelta.</aside><p><a href="https://create.roblox.com/docs/reference/engine/classes/RunService">RunService</a> · <a href="https://create.roblox.com/docs/workspace/streaming">Instance streaming</a> · <a href="https://create.roblox.com/docs/physics/adaptive-timestepping">Adaptive timestepping</a> · <a href="https://gafferongames.com/post/fix_your_timestep/">Fix Your Timestep!</a> · <a href="https://gafferongames.com/post/snapshot_interpolation/">Snapshot Interpolation</a> · <a href="https://create.roblox.com/docs/scripting/events/deferred">Deferred engine events</a> · <a href="https://create.roblox.com/docs/projects/server-authority">Roblox · Server authority model</a> · <a href="https://create.roblox.com/docs/projects/server-authority/techniques">Roblox · Server authority techniques</a></p></details><details id="V20"><summary>V20 · Colisiones, daño, vuelco y rescate</summary><h3>Capas</h3><p>Separa casco físico, geometría visible, zonas de uso, ruedas, ocupantes y sensores de carrera. Asigna grupos para evitar colisiones internas y conserva interacción con terreno. Distingue CanCollide, CanTouch y CanQuery. Un sensor que no bloquea puede seguir participando en consultas.</p><aside><b>Caso propuesto · </b>El conductor no golpea el interior al girar, y la cámara sigue detectando el muro exterior.</aside><h3>Impacto</h3><p>Para una aproximación jugable proyecta velocidad relativa previa sobre la normal de cierre. Con dos cuerpos móviles la masa reducida es m1 por m2 dividido por su suma. Mitad de esa masa por velocidad normal al cuadrado da una escala de energía, no un parte físico exacto. Considera rebote, deformación y rotación por separado.</p><aside><b>Caso propuesto · </b>Un roce lateral rápido sin cierre normal importante no equivale a un choque frontal.</aside><h3>Daño</h3><p>Agrupa contactos consecutivos del mismo incidente y evita cobrar por pieza o frame. Separa carrocería, movilidad y presentación. Limita efectos sobre personas ajenas según modo de juego. El servidor decide puntuación y reparación con datos contextualizados. Un evento Touched aislado es insuficiente.</p><aside><b>Caso propuesto · </b>Chocar con un muro formado por cinco bloques produce una sola incidencia según la ventana del juego.</aside><h3>Rescate</h3><p>Detecta inclinación sostenida, poca velocidad y ausencia de recuperación voluntaria. Comprueba suelo, despeje del volumen, ocupantes, remolque y pista permitida. Reubica solo en un punto validado y ajusta estado dinámico una vez. Conserva el último control legítimo y evita avanzar mediante rescates.</p><aside><b>Caso propuesto · </b>Una voltereta de una rampa no activa enderezado automático durante el vuelo.</aside><p><a href="https://create.roblox.com/docs/physics/assemblies">Assemblies</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/BasePart">BasePart</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/WorldRoot">WorldRoot</a> · <a href="https://create.roblox.com/docs/workspace/raycasting">Raycasting</a> · <a href="https://create.roblox.com/docs/workspace/collisions">Collisions</a> · <a href="https://create.roblox.com/docs/scripting/security/client-server-boundary">Securing the client-server boundary</a> · <a href="https://create.roblox.com/docs/scripting/security/network-ownership">Network ownership, movement validation, and physics</a> · <a href="https://create.roblox.com/docs/reference/engine/datatypes/PhysicalProperties">PhysicalProperties</a></p></details><details id="V21"><summary>V21 · Animación mecánica, VFX, SFX y respuesta sensorial</summary><h3>Ruedas</h3><p>Con rodadura ideal, giro acumulado en radianes equivale a distancia firmada sobre radio. Al patinar usa la velocidad angular disponible. Compón posición de suspensión, orientación de mangueta y giro en orden fijo desde la pose de referencia. Separa movimiento estético de colisión.</p><aside><b>Caso propuesto · </b>En marcha atrás la rueda invierte giro y conserva la dirección del eje delantero.</aside><h3>Motor</h3><p>Separa ralentí, carga, descarga, transmisión y ambiente. Usa RPM y demanda como variables distintas. Un motor sin carga puede sonar rápido sin empujar con fuerza. Suaviza cruces entre muestras y limita simultaneidad por distancia. Para vehículos eléctricos define tono de transmisión y ruido de rodadura.</p><aside><b>Caso propuesto · </b>Dos coches a la misma velocidad en subida y bajada presentan diferencias de carga audibles.</aside><h3>Superficies</h3><p>Usa contacto, material, velocidad relativa y deslizamiento para polvo, huella, derrape y salpicadura. Calcula emisión por distancia con residuo, limita picos al recuperar un frame y detén estelas en el aire. La posición del emisor sigue el contacto, no el centro de la rueda.</p><aside><b>Caso propuesto · </b>Una moto que despega de arena deja de marcar huellas inmediatamente aunque el motor siga acelerando.</aside><h3>Impacto sensorial</h3><p>Ordena ataque, respuesta de suspensión, sonido, vibración opcional y cola visual mediante una única identidad de evento. El ajuste de movimiento reducido elimina temblor y cambios bruscos de FOV manteniendo señales de daño. Usa marcadores de animación para presentación y hechos de servidor para consecuencias.</p><aside><b>Caso propuesto · </b>Una corrección tardía del mismo golpe conserva una sola señal de daño y un solo recuento de reparación.</aside><p><a href="https://create.roblox.com/docs/production/publishing/accessibility">Accessibility guidelines</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/Animator">Animator</a> · <a href="https://create.roblox.com/docs/animation/events">Animation events</a> · <a href="https://create.roblox.com/docs/audio/objects">Audio objects</a> · <a href="https://create.roblox.com/docs/audio/effects">Audio effects</a> · <a href="https://create.roblox.com/docs/effects/particle-emitters">Particle emitters</a> · <a href="https://create.roblox.com/docs/effects/trails">Trails</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/AnimationTrack">AnimationTrack</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/Motor6D">Motor6D</a></p></details><details id="V22"><summary>V22 · IA de tráfico, carreras y mundo persistente</summary><h3>Rutas</h3><p>Un grafo de carretera necesita sentido, radios de giro, gálibo, anchura, superficie, coste y restricciones de vehículo. Para barcos añade calado y maniobra. PathfindingService puede ayudar a un peatón o criatura, pero un coche requiere trayectorias compatibles con su curvatura. Proyecta la ruta sobre carriles aptos.</p><aside><b>Caso propuesto · </b>Un camión evita un paso bajo que un vehículo pequeño sí puede usar.</aside><h3>Seguimiento</h3><p>Escoge un objetivo por delante sobre la ruta. En el marco del vehículo, para seguimiento de arco simple, curvatura aproximada igual a dos por desplazamiento lateral dividido por distancia objetivo al cuadrado. Aumenta anticipación con velocidad. Reduce velocidad antes de curvas y conserva salida ante bloqueo.</p><aside><b>Caso propuesto · </b>Una fila urbana no se comprime hasta colisionar al recibir luz roja.</aside><h3>Carreras</h3><p>Representa cada puerta como plano orientado con ancho y alto. Comprueba cruce del segmento entre muestras, dirección, orden de paso, recorrido permitido y generación de vida. Requiere salida válida antes de contar otra vuelta. La puerta cruzada por teletransporte autorizado necesita regla propia.</p><aside><b>Caso propuesto · </b>Un vehículo que atraviesa una puerta entre dos frames puede acreditarla y volver atrás no suma otra vuelta.</aside><h3>Persistencia</h3><p>Guarda identidad y versión de la configuración, garaje, daños persistentes previstos y derechos. Evita escribir posiciones en cada frame. Si se permite reanudar conserva un punto seguro lógico y migración del mapa. El titular de red temporal no es el dueño del vehículo.</p><aside><b>Caso propuesto · </b>Un jugador que vuelve tras desaparecer un puente reaparece en un garaje compatible sin perder la compra.</aside><p><a href="https://create.roblox.com/docs/workspace/streaming">Instance streaming</a> · <a href="https://create.roblox.com/docs/scripting/security/client-server-boundary">Securing the client-server boundary</a> · <a href="https://create.roblox.com/docs/cloud-services/data-stores/best-practices">Best practices for data stores</a> · <a href="https://create.roblox.com/docs/production/analytics/custom-events">Custom events</a> · <a href="https://www.redblobgames.com/pathfinding/a-star/introduction.html">Introduction to the A* Algorithm</a> · <a href="https://www.roblox.com/games/891852901/Greenville">Greenville RP</a> · <a href="https://www.roblox.com/games/606849621/Jailbreak">Jailbreak</a> · <a href="https://create.roblox.com/docs/characters/pathfinding">Pathfinding</a> · <a href="https://www.roblox.com/games/245440965/Shipping-Lanes">Shipping Lanes</a></p></details><details id="V23"><summary>V23 · Personalización, economía y rendimiento a escala</summary><h3>Catálogo</h3><p>Distingue vehículo base, variante, copia del jugador, pieza instalada y acabado. Versiona compatibilidad por ejes, tamaño, anclajes y masa. Un cambio de neumático funcional revisa radio, transmisión, huella y límites. Para acabados cosméticos conserva colisión y parámetros homologados.</p><aside><b>Caso propuesto · </b>Una llanta decorativa mayor no adelanta el punto de contacto ni concede velocidad extra.</aside><h3>Economía</h3><p>Define derechos de uso, préstamo, alquiler y transferencia. Asegura una vía de recuperación accesible ante combustible agotado o vehículo perdido. Si se vende una mejora muestra el cambio efectivo bajo las reglas de la clase. Distingue competición normalizada y mundo abierto.</p><aside><b>Caso propuesto · </b>Un vehículo mejorado entra en la categoría reglamentada con perfil competitivo previsto y conserva sus cosméticos.</aside><h3>Presupuesto</h3><p>Una flota de 20 coches con cuatro rayos por paso y 60 actualizaciones por segundo plantea 4800 consultas por segundo antes de cámara, IA y sensores. Es un ejemplo de demanda, no un presupuesto universal. Prioriza vehículos activos, agrupa tareas y usa representación sencilla para tráfico distante sin retirar colisiones críticas.</p><aside><b>Caso propuesto · </b>Un aparcamiento vacío de ocupantes no consume el mismo coste de control que una parrilla de salida.</aside><h3>Perfilado futuro</h3><p>Separa tiempos de consultas, fuerzas, física del motor, replicación, control de NPC, mallas, partículas y sonido. Documenta percentiles y picos por dispositivo, ocupación, streaming y zona. Conserva escenarios de cambio de conductor y choque múltiple. No atribuyas rendimiento sin evidencia autorizada.</p><aside><b>Caso propuesto · </b>Un pico durante la aparición masiva se investiga por construcción y replicación antes de modificar el agarre de todos los vehículos.</aside><p><a href="https://create.roblox.com/docs/physics/units">Roblox units</a> · <a href="https://create.roblox.com/docs/production/publishing/accessibility">Accessibility guidelines</a> · <a href="https://create.roblox.com/docs/performance-optimization/design">Design for performance</a> · <a href="https://create.roblox.com/docs/performance-optimization/microprofiler">MicroProfiler</a> · <a href="https://create.roblox.com/docs/physics/adaptive-timestepping">Adaptive timestepping</a> · <a href="https://create.roblox.com/docs/cloud-services/data-stores/best-practices">Best practices for data stores</a> · <a href="https://create.roblox.com/docs/production/analytics/custom-events">Custom events</a> · <a href="https://create.roblox.com/docs/studio/pivot-tools">Pivot tools</a> · <a href="https://create.roblox.com/docs/parts/models">Models</a> · <a href="https://create.roblox.com/docs/art/modeling/specifications">General specifications</a></p></details><details id="V24"><summary>V24 · Estela y contrato de integración</summary><h3>Decisión</h3><p>Estela propone un explorador de cuatro apoyos virtuales para trayectos sobre terreno estático. La dirección delantera es asistida y la autoridad física del adaptador es del servidor bajo replicación clásica. Se elige para dejar visibles las responsabilidades. El coste principal es sensibilidad a latencia y geometría de contacto.</p><aside><b>Caso propuesto · </b>Si una modalidad exige equilibrio fino sobre dos ruedas el chasis de cuatro apoyos queda fuera de alcance.</aside><h3>Interfaz</h3><p>La entrada aceptada se vincula al ocupante y su generación. El servidor calcula dirección, contacto y fuerza. El cliente tendría que suministrar acciones y representar ruedas y cámara según la ficha. Los perfiles de agua, aire y galope son funciones de referencia separadas que no se aplican al mismo coche.</p><aside><b>Caso propuesto · </b>Una llamada de cálculo de flotación no añade empuje accidental al chasis de carretera.</aside><h3>Recuperación</h3><p>Mantén fuente del cambio, anclaje, masa, versión, propietario, generación y evento de fallo previstos. Ante un contacto inválido anula la fuerza de ese punto. Ante desmontaje limpia el registro y repone la política de dueño establecida en el proyecto. Un error desconocido requiere retirar el controlador y dejar diagnóstico.</p><aside><b>Caso propuesto · </b>Eliminar un vehículo no deja callbacks que continúen aplicando fuerza sobre otro modelo con el mismo nombre.</aside><h3>Entrega</h3><p>Documenta qué es código puro, qué necesita Roblox, qué debe configurar el proyecto y qué queda pendiente de aprobación. Los casos de cálculo, física real, estética y multijugador requieren evidencias distintas. Una especificación escrita no acredita estabilidad ni rendimiento.</p><aside><b>Caso propuesto · </b>Otro agente puede retomar el chasis y preparar una integración sin abrir Studio ni interpretar los casos como resultados observados.</aside><p><a href="https://create.roblox.com/docs/physics/assemblies">Assemblies</a> · <a href="https://create.roblox.com/docs/physics/network-ownership">Network ownership</a> · <a href="https://create.roblox.com/docs/physics/constraints/vector-force">VectorForce</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/BasePart">BasePart</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/RunService">RunService</a> · <a href="https://create.roblox.com/docs/workspace/raycasting">Raycasting</a> · <a href="https://create.roblox.com/docs/scripting/security/client-server-boundary">Securing the client-server boundary</a> · <a href="https://nvidia-omniverse.github.io/PhysX/physx/5.6.1/docs/Vehicles.html">NVIDIA · PhysX Vehicles</a> · <a href="https://ceh.vetmed.ucdavis.edu/sites/g/files/dgvnsk4536/files/inline-files/Move%20Like%20A%20Horse.pdf">UC Davis · Move Like a Horse</a> · <a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/lift-equation/">NASA · Lift Equation</a></p></details></section><section id="source"><h2>Estela · Código y pruebas pendientes</h2><details><summary>README.md</summary><pre tabindex="0"># Estela · Alcance y contrato de integración
+
+Estela ofrece un chasis arcade experimental de cuatro apoyos y funciones independientes de otros tipos de locomoción. Los ocho archivos de implementación son ModuleScripts. No se ha construido, ejecutado, conectado ni medido un vehículo. El proyecto Rojo no incluye scripts de arranque ni pruebas. Este documento sirve para preparar una integración futura autorizada.
+
+## Qué recibe el integrador
+
+Módulo | Entradas | Salida | Responsable de usarla
+---|---|---|---
+Rig | Nombre y CFrame de aparición | Modelo sin Parent con Seat, cuerpo, cuatro anclajes, indicador frontal y RemoteEvent | Servicio de aparición en servidor
+DriveServer | Modelo ya situado en Workspace | Función de retirada | Registro de flota, una activación por modelo
+Chassis | Ensamblaje del ejemplo, paso e intenciones | Cuatro VectorForce fuera del centro de masa | DriveServer
+Pilot | UID, generación, secuencia, gas, giro, freno y reloj del servidor | Intención aceptada o neutralización | DriveServer
+DriveClient | Modelo disponible en cliente | set, reset y destroy | Gestor de entrada del juego
+Road | Masa, gravedad, geometría y velocidades locales | Parámetros del resorte, fuerzas limitadas y dirección | Chassis
+Motion | Parámetros de modalidad y unidades explícitas | Inclinación, flotación, fuerzas de ala, estacionario y suavizado | Adaptador de cada modalidad
+Gaits | Aire, fase, longitud de zancada y extremidad | Apoyo, progreso local y altura normalizada | Controlador de animación de la montura
+
+## Conexión prevista en un proyecto
+
+El servidor identifica un punto de aparición libre mediante su sistema de mundo. Rig.build(nombre, marco) devuelve el modelo sin padre. El marco representa el centro del cuerpo, con +Y arriba y -Z delante. La altura nominal del centro sobre suelo horizontal se estima en 1,92 studs mediante 1,55 de reposo más 0,85 de radio menos 0,48 de compresión objetivo. La pose inicial necesita espacio suficiente para no empezar penetrando. El integrador añade el modelo a Workspace y llama DriveServer.attach(modelo) una vez. Debe conservar y llamar la función de retirada antes de desmontar o sustituir el modelo. Si el proyecto gestionaba manualmente la propiedad de red, debe reintegrar su política tras la retirada, que en este adaptador devuelve la asignación al modo automático.
+
+DriveClient está en ReplicatedStorage/EstelaClient. Se conecta desde el controlador local una vez por aparición del vehículo pertinente. El proyecto resuelve sus acciones de teclado, mando o tacto, verifica que el contexto siga vigente y llama a client.set(gas, giro, freno) cuando cambien. La entrada es normalizada y el giro positivo pide derecha. Con el usuario al volante, el adaptador envía muestras a intervalos de al menos 0,05 s. Al abrir un modal hay que llamar client.reset() e inhibir las acciones inferiores. Al abandonar el contexto o descargar el modelo se libera con client.destroy(). Si el cliente se reconstruye en mitad de la misma generación, hay que coordinar una secuencia nueva con el servidor o conservar el contador anterior. No crear dos clientes para el mismo turno de conducción.
+
+El ejemplo usa Seat normal, sin depender del control automático de VehicleSeat. Por ello requiere un productor explícito de acciones del proyecto. El servidor valida personaje, ocupación, generación de piloto, orden, frecuencia y rangos. El tiempo se obtiene en servidor. Tras 0,35 s sin una intención reciente, la muestra ordena gas y giro neutros y freno de servicio. Es una política preliminar de juego. No constituye un freno de estacionamiento en pendiente. No se ha conectado cámara, animación, menú, inventario ni puntuación.
+
+## Supuestos y límites físicos
+
+- Los cuatro Attachment se ubican en el plano medio del chasis. Distancia entre ejes 6,2 studs y ancho de vía 4,2. Modificar el rig requiere cambiar la geometría del controlador en la misma versión.
+- El reparto inicial es uniforme. Se recalculan masa y gravedad durante la simulación. La transferencia de carga exacta de un camión, los muelles no lineales y los neumáticos con inercia angular requieren un perfil distinto.
+- El chasis usa únicamente Terrain sólido y piezas ancladas. Ignora agua, otros cuerpos no anclados y paredes demasiado inclinadas para la suspensión. Las colisiones ordinarias del cuerpo siguen existiendo. No hay ruedas físicas ni visuales. Los rayos pueden perder bordillos, bordes o huecos pequeños.
+- Los VectorForce se aplican en los anclajes, no en el punto exacto del neumático. Eso cambia el brazo de las fuerzas tangenciales. El modelo no aplica par igual y opuesto al suelo y no debe usarse directamente sobre vehículos portadores dinámicos.
+- Hay una sesión de piloto por modelo y ninguna plaza adicional en el rig. El asiento permite al ocupante válido tomar el control. Las restricciones de garaje y propietario deben imponerse antes de habilitar el asiento. Para flotas grandes centraliza la actualización y la admisión de mensajes y dimensiona el tráfico.
+- La política es replicación clásica con servidor como dueño físico. No se implementan predicción, rollback, ayudas de vuelco, IA, controladores completos de las otras modalidades ni evaluación de resultados de carrera. El ejemplo de geometría es funcional para autoría, no arte final.
+- Motion.lean calcula un ángulo objetivo. Motion.buoyancy es una muestra de cuerpo prismático en agua personalizada. Motion.wing necesita coeficientes, orientación y velocidad relativa del integrador. Motion.hover devuelve empuje disponible y si alcanza el objetivo. Estos modelos son para juegos y no para operar vehículos reales.
+- Gaits define fases ilustrativas de paso, trote y galope corto con ambas manos. El integrador necesita animaciones propias, esqueleto, contactos y objetivos de IK. El avance solo admite distancia no negativa. La marcha atrás, el salto y el galope rápido requieren patrones separados.
+
+## Evidencia pendiente
+
+Road.spec, Motion.spec, Gaits.spec y Pilot.spec están escritos con require relativo para un entorno Luau como Lune. Comprueban relaciones de módulos puros si se autorizan en el futuro. El motor de Roblox, el comportamiento dinámico, la navegación y la red exigen escenarios separados. Ninguna especificación se ha ejecutado. No se cargan los spec en default.project.json.
+</pre></details><details><summary>Movilidad.md</summary><pre tabindex="0"># Movilidad · contrato editable
+Proyecto ___ / revisión ___ / clase ___ / modalidad ___ / responsable ___ / estado de evidencia pendiente
+
+## 1. Investigación
+Referencia jugable y URL ___ / fotograma o límite observable ___ / referencia física o anatómica ___ / fuente original y derechos ___ / API y versión aplicable ___ / qué sigue sin comprobar ___
+
+## 2. Creatividad
+Promesa y maniobra principal ___ / tratamiento arcade ___ / alternativa de simulación ___ / qué distingue la silueta y el movimiento ___ / consecuencia recuperable de fallar ___
+
+## 3. Criterio
+Elección y coste ___ / unidades ___ / masa y reparto ___ / apoyo o empuje ___ / límites ___ / respuesta al soltar ___ / accesibilidad ___ / condición que cambiaría la decisión ___
+
+## 4. Autocrítica
+Peor fallo al perder contacto ___ / pérdida de piloto ___ / retraso o desconexión ___ / punto de rescate ___ / caso previsto y evidencia necesaria ___
+
+## 5. Memoria
+Versión de rig ___ / identificación de modelo y variante ___ / generación de control ___ / cambios de escala ___ / ajustes aprobados ___ / supuestos pendientes ___
+
+## 6. Coherencia
+Evento | Autoridad | Entrada | Fuerza o estado | Pose y cámara | Audio y efecto | Salida
+---|---|---|---|---|---|---
+Entrada | ___ | ___ | ___ | ___ | ___ | ___
+Maniobra | ___ | ___ | ___ | ___ | ___ | ___
+Impacto | ___ | ___ | ___ | ___ | ___ | ___
+Salida | ___ | ___ | ___ | ___ | ___ | ___
+
+## 7. Aprendizaje de errores
+Distinguir riesgo y defecto observado ___ / causa confirmada o hipótesis ___ / cambio preventivo ___ / regresión propuesta ___ / evidencia futura ___
+
+## 8. Dirección autónoma
+Próximo entregable reversible ___ / propietario del movimiento ___ / receptor ___ / dependencias ___ / límite de actuación ___ / autorización pendiente ___
+
+Usar solo las partes aplicables al juego. Mantener la documentación del proyecto vigente. No iniciar Studio, MCP, pruebas, simulaciones o publicación al completar esta ficha.
+</pre></details><details><summary>Perfiles.md</summary><pre tabindex="0"># Decisiones por modalidad · Hoja de producción
+Los siguientes son diseños iniciales. Para cada opción conserva la alternativa y el criterio que haría cambiar la elección. Aplica las ocho capacidades de la ficha de movilidad.
+
+## Ruta de montaña · Coche arcade
+El jugador elige cuándo soltar gas y dónde entrar en curva. Usar Estela como punto de partida y una carretera estática. Alternativa con ruedas articuladas si los obstáculos físicos son centrales. La fricción se reparte entre freno y dirección. Dirección máxima decrece con velocidad. Marcar entrada de curva antes del punto de frenada. Referentes de lectura en V01. Riesgo prioritario de pérdida de contacto en aristas. Registrar altura, saturación y fase de vuelo.
+
+## Mensajería urbana · Moto
+La inclinación comunica anticipación. Un estabilizador de baja velocidad mantiene equilibrio. A velocidad media la curva objetivo determina inclinación y el piloto acompaña sin fijar el horizonte de cámara. Alternativa de bicicleta con pedaleo y rueda libre. Riesgo de forzar una animación contraria a la trayectoria. Registrar curvatura, apoyo y ángulo de cámara por separado.
+
+## Rescate de Faro · Embarcación
+Elige un solo modelo de agua. Para superficie propia, cuatro o más muestras ligadas a volúmenes calibrados permiten reaccionar a oleaje y carga. El remolque conecta en popa, conserva holgura y tiene una salida voluntaria. Alternativa de casco sobre agua Terrain que evita duplicar flotación. Separar progreso de rescate de la longitud visible del cable. Registrar qué sistema es dueño de la altura de ola.
+
+## Archipiélago · Avión o planeador
+La decisión central es intercambiar velocidad por altura. Definir curva de sustentación propia, superficie por ala, direcciones y tope de fuerza. Alternativa arcade con mando de giro limitado si el interés es explorar. Una aeronave que abandona el área segura recibe ruta de retorno. Priorizar legibilidad de horizonte y velocidad respecto al aire. No usar como modelo aeronáutico real.
+
+## Carga aérea · Helicóptero
+Convertir entrada en demanda de empuje e inclinación. Para un modo de asistencia de altura distinguir objetivo mundial y distancia al suelo. Si la carga supera capacidad, comunicarlo antes del despegue. Alternativa de dron con orientación estabilizada. Mantener masa y contenido de carga en servidor. Preparar escenario de salida de piloto con carga suspendida.
+
+## Travesía · Montura cuadrúpeda
+Referencia inicial de movimiento en UC Davis, V13. Buscar planos laterales y frontales de paso, trote y galope corto del animal elegido. Marcar apoyo, despegue, contacto, desplazamiento de hombro y pelvis. Hacer hojas de silueta con y sin jinete. Una criatura pesada requiere anticipación, desplazamiento de masa y extensión de patas compatibles con su anatomía. Una alternativa fantástica puede incorporar cola contrapeso y cambios de aire propios. No copiar un ciclo ajeno sin permiso. Registrar rig, escala de silla, fase y límites de IK. El módulo Gaits sustituye solo el cálculo de fase.
+
+## Criterio de retorno común
+Al derogar una modalidad o variante, conserva derecho de propiedad, punto de salida, versión de catálogo compatible y estado del piloto. Retira el controlador antiguo antes de instalar otro. El cambio de modalidad no debe reactivar una entrada previa ni olvidar al pasajero.
+</pre></details><details><summary>Escenarios.md</summary><pre tabindex="0"># Matriz de integración · Sin ejecutar
+Para una futura autorización delimitar lugar aislado, clase de vehículo, versión, dispositivo, servidor, modelo de red, parámetros y alcance. No trasladar estas acciones a producción por defecto. Cada fila describe una expectativa y no un resultado observado.
+
+Contexto | Situación propuesta | Resultado esperado
+---|---|---
+Unidades | Alternar km/h y mph | Mismo desplazamiento físico
+Montaje | Restaurar carrocería distinta | Puntos de rueda y asientos permanecen alineados
+Suspensión | Reposo en suelo horizontal | Asentamiento sin crecimiento de oscilación
+Carga | Añadir pasajeros o carga lateral | Cambia el reparto previsto sin superar los topes
+Bordillo | Un único contacto pierde suelo | Las otras fuerzas siguen acotadas
+Salto | Los cuatro rayos pierden contacto | Cero empuje de neumáticos
+Aterrizaje | Pico vertical | Cada apoyo respeta su fuerza máxima
+Dirección | Giro izquierdo y derecho simétricos | Cambia la rueda interior
+Marcha atrás | Cambiar de sentido desde avance | Frena antes de invertir demanda
+Frenada | Girar mientras se frena | Fuerza combinada limitada
+Superficie | Hielo a un lado | Diferencia de agarre localizada
+Cámara | Túnel y salida | Contracción sin penetración y recuperación suave
+Accesibilidad | Movimiento reducido | Sin sacudida obligatoria ni pérdida de aviso
+Táctil | Levantar dedo de giro mientras se frena | Freno permanece
+Mando | Desconexión durante aceleración | La entrada anterior caduca
+Interfaz | Abrir tienda durante giro | Contexto de conducción suspendido
+Pasajero | Entra antes que el piloto | Sin autoridad de conducción
+Piloto | Cambio de asiento y mensaje viejo | Se descarta la generación caducada
+Red | Silencio de entrada superior al límite | Intención neutra con freno
+Reaparición | Muere el piloto | Control y cámara del personaje vigente
+Streaming | Desaparece y regresa el modelo | Un solo adaptador con secuencia válida
+Mantenimiento | Retirar el controlador | Desconexión de señales y limpieza de actuadores
+Vuelco | Giro completo en el aire | No activar rescate durante salto
+Impacto | Varias piezas de la misma pared | Un incidente lógico
+Moto | Detenerse tras inclinarse | Retorno progresivo a posición estable
+Remolque | Separar con carga | No duplicar ni perder la carga
+Barco | Corriente igual a velocidad del casco | Sin resistencia por movimiento relativo nulo
+Submarino | Inmersión total | Empuje acotado con densidad fija
+Avión | Viento de cara | Cambia velocidad relativa al aire
+Rotor | Saturación durante inclinación | Empuje limitado y estado de potencia insuficiente
+Montura | Trote visto de lado | Diagonales sincronizadas y cascos plantados
+Montura | Desmontaje con lateral ocupado | Alternativa libre o permanencia segura
+Tráfico | Vehículo mayor que gálibo | Ruta alternativa
+Carrera | Puerta cruzada en dirección inversa | Sin vuelta adicional
+Garaje | Regreso tras cambio de mapa | Restauración en punto válido
+Escala | Parrilla llena frente a garaje | Costes desglosados por actividad y dispositivo
+
+Registrar después de autorización el responsable, resultado observado, evidencia mínima, condición de limpieza, análisis de desviaciones y siguiente decisión. Los casos de una modalidad pendiente requieren antes un controlador específico.
+</pre></details><details><summary>Chassis.luau</summary><pre tabindex="0">-- Adaptador Roblox de servidor clásico. Perfil ilustrativo de cuatro apoyos.
+local Road=require(script.Parent.Road)
+local Motion=require(script.Parent.Motion)
+local Chassis={}
+local names={&quot;FL&quot;,&quot;FR&quot;,&quot;RL&quot;,&quot;RR&quot;}
+local gripByMaterial={[Enum.Material.Ice]=0.18,[Enum.Material.Sand]=0.55,[Enum.Material.Grass]=0.65}
+local rest,radius,sag=1.55,0.85,0.48
+local function clear(legs)
+    for _,leg in ipairs(legs) do leg.force.Force=Vector3.zero end
+end
+function Chassis.attach(model)
+    local body=model.PrimaryPart
+    assert(body and body:IsA(&quot;BasePart&quot;) and not body.Anchored)
+    local anchors={}
+    for i,name in ipairs(names) do
+        local a=body:FindFirstChild(name)
+        assert(a and a:IsA(&quot;Attachment&quot;),name)
+        anchors[i]=a
+    end
+    local legs={}
+    for i,a in ipairs(anchors) do
+        local f=Instance.new(&quot;VectorForce&quot;)
+        f.Name=&quot;Support_&quot;..names[i]
+        f.Attachment0=a
+        f.ApplyAtCenterOfMass=false
+        f.RelativeTo=Enum.ActuatorRelativeTo.World
+        f.Force=Vector3.zero
+        f.Parent=body
+        legs[i]={anchor=a,force=f}
+    end
+    local params=RaycastParams.new()
+    params.FilterType=Enum.RaycastFilterType.Exclude
+    params.FilterDescendantsInstances={model}
+    params.IgnoreWater=true
+    params.RespectCanCollide=true
+    local angle=0
+    local function exclude(character)
+        params.FilterDescendantsInstances=if character then {model,character} else {model}
+        angle=0
+    end
+    local function step(dt,gas,steer,brake)
+        clear(legs)
+        local mass=body.AssemblyMass
+        local g=workspace.Gravity
+        if not (mass&gt;0 and mass&lt;math.huge and g&gt;0) then return end
+        local share=mass/4
+        local k,c=Road.spring(share,g,sag,0.82)
+        local cf=body.CFrame
+        local forward=cf.LookVector
+        local speed=math.abs(body.AssemblyLinearVelocity:Dot(forward))
+        local maxSteer=math.rad(31)/(1+speed/62)
+        angle=Motion.damp(angle,steer*maxSteer,dt,0.13)
+        local left,right=Road.steer(angle,6.2,4.2)
+        local up=cf.UpVector
+        if up.Y&lt;0.3 then return end
+        for i,leg in ipairs(legs) do
+            local a=leg.anchor
+            local hit=workspace:Raycast(a.WorldPosition,-up*(rest+radius),params)
+            if not hit or hit.Normal:Dot(up)&lt;0.62 or hit.Normal.Y&lt;0.45 then continue end
+            local floor=hit.Instance
+            if floor~=workspace.Terrain and not floor.Anchored then continue end
+            local normal=hit.Normal
+            local delta=if i==1 then left elseif i==2 then right else 0
+            local aimed=forward*math.cos(delta)+cf.RightVector*math.sin(delta)
+            local tangent=aimed-normal*aimed:Dot(normal)
+            if tangent.Magnitude&lt;1e-5 then continue end
+            local front=tangent.Unit
+            local lateral=front:Cross(normal)
+            local relative=body:GetVelocityAtPosition(hit.Position)
+            if floor~=workspace.Terrain then
+                relative-=floor:GetVelocityAtPosition(hit.Position)
+            end
+            local compression=math.clamp(rest+radius-hit.Distance,0,rest)
+            local load=Road.support(compression,relative:Dot(normal),k,c,share*g*3.2)
+            local long,side=Road.tire(relative:Dot(front),relative:Dot(lateral),
+                gas,brake,share,load,gripByMaterial[hit.Material] or 0.95)
+            leg.force.Force=normal*load+front*long+lateral*side
+        end
+    end
+    local function destroy()
+        clear(legs)
+        for _,leg in ipairs(legs) do leg.force:Destroy() end
+    end
+    return {step=step,exclude=exclude,destroy=destroy}
+end
+return table.freeze(Chassis)
+</pre></details><details><summary>DriveClient.luau</summary><pre tabindex="0">-- Adaptador cliente de intención normalizada. Conectar a acciones del proyecto.
+local Players=game:GetService(&quot;Players&quot;)
+local Run=game:GetService(&quot;RunService&quot;)
+local UIS=game:GetService(&quot;UserInputService&quot;)
+local function attach(model)
+    assert(Run:IsClient())
+    local player=Players.LocalPlayer
+    local remote=model:FindFirstChild(&quot;Drive&quot;)
+    assert(remote and remote:IsA(&quot;RemoteEvent&quot;))
+    local epoch=nil
+    local seq,elapsed=0,0
+    local gas,steer,brake=0,0,1
+    local stopped=false
+    local focused=true
+    local connections={}
+    local function reset()
+        gas,steer,brake=0,0,1
+    end
+    local function session()
+        local id=model:GetAttribute(&quot;DriverId&quot;)
+        local nextEpoch=if id==player.UserId then model:GetAttribute(&quot;ControlEpoch&quot;) else nil
+        if epoch~=nextEpoch then
+            epoch=nextEpoch
+            seq=0
+            reset()
+        end
+    end
+    local function set(g,s,b)
+        if stopped or not focused or not epoch or UIS:GetFocusedTextBox() then return end
+        gas,steer,brake=math.clamp(g,-1,1),math.clamp(s,-1,1),math.clamp(b,0,1)
+    end
+    local function destroy()
+        if stopped then return end
+        stopped=true
+        for _,connection in ipairs(connections) do connection:Disconnect() end
+        reset()
+    end
+    table.insert(connections,model:GetAttributeChangedSignal(&quot;DriverId&quot;):Connect(session))
+    table.insert(connections,model:GetAttributeChangedSignal(&quot;ControlEpoch&quot;):Connect(session))
+    table.insert(connections,UIS.WindowFocusReleased:Connect(function() focused=false reset() end))
+    table.insert(connections,UIS.WindowFocused:Connect(function() focused=true reset() end))
+    table.insert(connections,UIS.TextBoxFocused:Connect(reset))
+    table.insert(connections,model.Destroying:Connect(destroy))
+    table.insert(connections,Run.Heartbeat:Connect(function(dt)
+        if stopped then return end
+        if not model:IsDescendantOf(workspace) or remote.Parent~=model then destroy() return end
+        elapsed+=dt
+        if not epoch or elapsed&lt;0.05 then return end
+        elapsed=0
+        seq+=1
+        remote:FireServer(epoch,seq,gas,steer,brake)
+    end))
+    session()
+    return table.freeze({set=set,reset=reset,destroy=destroy})
+end
+return table.freeze({attach=attach})
+</pre></details><details><summary>DriveServer.luau</summary><pre tabindex="0">-- ModuleScript. Iniciar una vez por modelo autorizado. No hay autoarranque.
+local Players=game:GetService(&quot;Players&quot;)
+local Run=game:GetService(&quot;RunService&quot;)
+local Pilot=require(script.Parent.Pilot)
+local Chassis=require(script.Parent.Chassis)
+local active={}
+local function attach(model)
+    assert(Run:IsServer() and model:IsDescendantOf(workspace) and not active[model])
+    local body=model.PrimaryPart
+    local seat=model:FindFirstChild(&quot;Driver&quot;)
+    local remote=model:FindFirstChild(&quot;Drive&quot;)
+    assert(body and seat and seat:IsA(&quot;Seat&quot;) and remote and remote:IsA(&quot;RemoteEvent&quot;))
+    assert(body:CanSetNetworkOwnership())
+    local controller=Chassis.attach(model)
+    local connections={}
+    local stopped=false
+    local epoch=model:GetAttribute(&quot;ControlEpoch&quot;) or 0
+    local state=nil
+    local current=nil
+    local function clear()
+        if stopped then return end
+        stopped=true
+        for _,connection in ipairs(connections) do connection:Disconnect() end
+        state=nil
+        current=nil
+        active[model]=nil
+        if model.Parent then model:SetAttribute(&quot;DriverId&quot;,nil) end
+        controller.destroy()
+        if body.Parent and body:CanSetNetworkOwnership() then body:SetNetworkOwnershipAuto() end
+    end
+    local function occupied()
+        if stopped then return end
+        state=nil
+        current=nil
+        epoch+=1
+        model:SetAttribute(&quot;DriverId&quot;,nil)
+        model:SetAttribute(&quot;ControlEpoch&quot;,epoch)
+        local h=seat.Occupant
+        local char=h and h.Parent
+        controller.exclude(char)
+        if not body:CanSetNetworkOwnership() then clear() return end
+        body:SetNetworkOwner(nil)
+        if not char or h.Health&lt;=0 then return end
+        local player=Players:GetPlayerFromCharacter(char)
+        if not player or player.Character~=char then return end
+        state=Pilot.start(player.UserId,epoch)
+        current=h
+        model:SetAttribute(&quot;DriverId&quot;,player.UserId)
+    end
+    active[model]=true
+    table.insert(connections,seat:GetPropertyChangedSignal(&quot;Occupant&quot;):Connect(occupied))
+    table.insert(connections,remote.OnServerEvent:Connect(function(player,generation,seq,gas,steer,brake)
+        if stopped or not state or not current or current.Health&lt;=0 or seat.Occupant~=current
+            or current.Parent~=player.Character then return end
+        state=Pilot.accept(state,player.UserId,generation,seq,gas,steer,brake,time())
+    end))
+    table.insert(connections,Run.PreSimulation:Connect(function(dt)
+        if stopped then return end
+        if not model:IsDescendantOf(workspace) or body.Parent~=model or seat.Parent~=model then
+            clear()
+            return
+        end
+        if state and (not current or seat.Occupant~=current or current.Health&lt;=0
+            or not current.Parent or not Players:GetPlayerFromCharacter(current.Parent)) then
+            state=nil
+            model:SetAttribute(&quot;DriverId&quot;,nil)
+        end
+        local gas,steer,brake=Pilot.read(state,time())
+        local ok,why=pcall(controller.step,dt,gas,steer,brake)
+        if not ok then
+            clear()
+            warn(&quot;Estela: controlador retirado&quot;,why)
+        end
+    end))
+    table.insert(connections,model.Destroying:Connect(clear))
+    occupied()
+    return clear
+end
+return table.freeze({attach=attach})
+</pre></details><details><summary>Gaits.luau</summary><pre tabindex="0">--!strict
+-- FL/FR delanteras, HL/HR posteriores. Fases ilustrativas de inicio de apoyo.
+type Pattern={stance:number,offsets:{[string]:number}}
+local patterns:{[string]:Pattern}={
+    walk={stance=0.62,offsets={HL=0,FL=0.25,HR=0.5,FR=0.75}},
+    trot={stance=0.43,offsets={HL=0,FR=0,HR=0.5,FL=0.5}},
+    canterRight={stance=0.32,offsets={HL=0,HR=0.27,FL=0.27,FR=0.54}},
+    canterLeft={stance=0.32,offsets={HR=0,HL=0.27,FR=0.27,FL=0.54}},
+}
+local function advance(phase:number,distance:number,stride:number):number
+    assert(phase&gt;=0 and phase&lt;1 and distance&gt;=0 and distance&lt;math.huge and stride&gt;0 and stride&lt;math.huge)
+    return (phase+distance/stride)%1
+end
+local function sample(gait:string,phase:number,leg:string):(boolean,number,number)
+    assert(phase&gt;=0 and phase&lt;1)
+    local pattern=patterns[gait]
+    assert(pattern and pattern.offsets[leg]~=nil)
+    local localPhase=(phase-pattern.offsets[leg])%1
+    if localPhase&lt;pattern.stance then return true,localPhase/pattern.stance,0 end
+    local t=(localPhase-pattern.stance)/(1-pattern.stance)
+    return false,t,16*t*t*(1-t)*(1-t)
+end
+return table.freeze({sample=sample,advance=advance})
+</pre></details><details><summary>Gaits.spec.luau</summary><pre tabindex="0">local G=require(&quot;./Gaits&quot;)
+assert(G.advance(0.75,1,4)==0)
+assert(G.advance(0.5,0,4)==0.5)
+assert(not pcall(G.advance,0,1,0))
+assert(not pcall(G.sample,&quot;walk&quot;,0,&quot;unknown&quot;))
+for i=0,99 do
+    local phase=i/100
+    local a,u,h=G.sample(&quot;trot&quot;,phase,&quot;HL&quot;)
+    local b,v,j=G.sample(&quot;trot&quot;,phase,&quot;FR&quot;)
+    assert(a==b and u==v and h==j)
+    assert(h&gt;=0 and h&lt;=1.000001)
+    if a then assert(h==0) end
+    assert(G.sample(&quot;canterLeft&quot;,phase,&quot;FL&quot;)==G.sample(&quot;canterRight&quot;,phase,&quot;FR&quot;))
+end
+local on,progress=G.sample(&quot;canterRight&quot;,0.54,&quot;FR&quot;)
+assert(on and progress==0)
+</pre></details><details><summary>Motion.luau</summary><pre tabindex="0">--!strict
+-- Funciones independientes. Cada modo requiere su propio integrador y rig.
+local function finite(n:number):boolean
+    return type(n)==&quot;number&quot; and n==n and math.abs(n)&lt;math.huge
+end
+local function lean(speed:number,curvature:number,g:number,limit:number):number
+    assert(finite(speed) and finite(curvature) and finite(g) and g&gt;0 and finite(limit) and limit&gt;=0)
+    return math.clamp(math.atan(speed*speed*curvature/g),-limit,limit)
+end
+-- Muestra vertical para un volumen prismático parcial en agua personalizada.
+local function buoyancy(depth:number,height:number,volume:number,rho:number,g:number,vertical:number,damping:number):number
+    assert(finite(depth) and finite(height) and height&gt;0 and finite(volume) and volume&gt;=0)
+    assert(finite(rho) and rho&gt;=0 and finite(g) and g&gt;0 and finite(vertical) and finite(damping) and damping&gt;=0)
+    local fraction=math.clamp(depth/height,0,1)
+    return math.max(0,(rho*volume*g-damping*vertical)*fraction)
+end
+-- Fuerzas escalares. Se aplican perpendiculares y opuestas al flujo relativo respectivamente.
+local function wing(airspeed:number,rho:number,area:number,cl:number,cd:number):(number,number)
+    assert(finite(airspeed) and airspeed&gt;=0 and finite(rho) and rho&gt;=0 and finite(area) and area&gt;=0)
+    assert(finite(cl) and finite(cd) and cd&gt;=0)
+    local qa=0.5*rho*airspeed*airspeed*area
+    return qa*cl,qa*cd
+end
+local function hover(mass:number,g:number,tilt:number,cap:number):(number,boolean)
+    assert(finite(mass) and mass&gt;0 and finite(g) and g&gt;0 and finite(tilt) and math.abs(tilt)&lt;=math.pi)
+    assert(finite(cap) and cap&gt;=0)
+    local up=math.cos(tilt)
+    if up&lt;=1e-6 then return 0,false end
+    local needed=mass*g/up
+    return math.min(needed,cap),needed&lt;=cap
+end
+local function damp(current:number,target:number,dt:number,tau:number):number
+    assert(finite(current) and finite(target) and finite(dt) and dt&gt;=0 and finite(tau) and tau&gt;0)
+    return current+(target-current)*(1-math.exp(-dt/tau))
+end
+return table.freeze({lean=lean,buoyancy=buoyancy,wing=wing,hover=hover,damp=damp})
+</pre></details><details><summary>Motion.spec.luau</summary><pre tabindex="0">local M=require(&quot;./Motion&quot;)
+local function near(a,b) assert(math.abs(a-b)&lt;1e-6) end
+near(M.lean(10,0.1,10,1),math.pi/4)
+near(M.lean(10,-0.1,10,0.3),-0.3)
+near(M.buoyancy(-1,2,4,1,10,-8,1),0)
+near(M.buoyancy(1,2,4,1,10,0,1),20)
+near(M.buoyancy(3,2,4,1,10,0,1),40)
+near(M.buoyancy(2,2,4,1,10,100,1),0)
+local l,d=M.wing(10,1,2,0.7,0.1)
+local l2,d2=M.wing(20,1,2,0.7,0.1)
+near(l2,4*l)
+near(d2,4*d)
+near(M.wing(0,1,2,0.7,0.1),0)
+local thrust,possible=M.hover(10,10,math.pi/3,150)
+assert(not possible)
+near(thrust,150)
+local level,ok=M.hover(10,10,0,150)
+assert(ok)
+near(level,100)
+near(M.damp(M.damp(0,1,0.1,0.5),1,0.2,0.5),M.damp(0,1,0.3,0.5))
+assert(not pcall(M.buoyancy,0,0,1,1,1,1,1))
+</pre></details><details><summary>Pilot.luau</summary><pre tabindex="0">--!strict
+-- Solo estado transitorio. El servidor obtiene uid del Player de la conexión.
+export type State={uid:number,epoch:number,seq:number,last:number,gas:number,steer:number,brake:number}
+local function bounded(n:number,lo:number,hi:number):boolean
+    return type(n)==&quot;number&quot; and n&gt;=lo and n&lt;=hi
+end
+local function start(uid:number,epoch:number):State
+    assert(bounded(uid,-1e12,1e12) and uid%1==0 and uid~=0)
+    assert(bounded(epoch,1,1e12) and epoch%1==0)
+    return {uid=uid,epoch=epoch,seq=0,last=-1,gas=0,steer=0,brake=1}
+end
+local function accept(s:State,uid:number,epoch:number,seq:number,gas:number,
+    steer:number,brake:number,now:number):(State,string)
+    if uid~=s.uid or epoch~=s.epoch then return s,&quot;pilot&quot; end
+    if not bounded(seq,1,2147483647) or seq%1~=0 or seq&lt;=s.seq then return s,&quot;sequence&quot; end
+    if not bounded(now,0,1e12) or now-s.last&lt;1/40 then return s,&quot;rate&quot; end
+    if not bounded(gas,-1,1) or not bounded(steer,-1,1) or not bounded(brake,0,1) then
+        return s,&quot;input&quot;
+    end
+    return {uid=uid,epoch=epoch,seq=seq,last=now,gas=gas,steer=steer,brake=brake},&quot;accepted&quot;
+end
+local function read(s:State?,now:number):(number,number,number)
+    if not s or s.seq==0 or not bounded(now-s.last,0,0.35) then return 0,0,1 end
+    return s.gas,s.steer,s.brake
+end
+return table.freeze({start=start,accept=accept,read=read})
+</pre></details><details><summary>Pilot.spec.luau</summary><pre tabindex="0">local P=require(&quot;./Pilot&quot;)
+local s=P.start(101,8)
+local function expect(user,epoch,seq,gas,turn,brake,now,want)
+    local nextState,why=P.accept(s,user,epoch,seq,gas,turn,brake,now)
+    assert(why==want)
+    if why~=&quot;accepted&quot; then assert(nextState==s) end
+    s=nextState
+end
+expect(202,8,1,1,0,0,1,&quot;pilot&quot;)
+expect(101,7,1,1,0,0,1,&quot;pilot&quot;)
+expect(101,8,1,1,0,0,1,&quot;accepted&quot;)
+expect(101,8,1,0,0,0,1.1,&quot;sequence&quot;)
+expect(101,8,2,0,0,0,1.01,&quot;rate&quot;)
+expect(101,8,2,0/0,0,0,1.1,&quot;input&quot;)
+expect(101,8,2,0,math.huge,0,1.1,&quot;input&quot;)
+expect(101,8,2,0,0,-1,1.1,&quot;input&quot;)
+assert(P.read(s,1.3)==1)
+local gas,turn,brake=P.read(s,1.4)
+assert(gas==0 and turn==0 and brake==1)
+s=P.start(202,9)
+expect(101,8,999,1,0,0,1.5,&quot;pilot&quot;)
+expect(202,9,1,0.4,-0.2,0,1.5,&quot;accepted&quot;)
+</pre></details><details><summary>Rig.luau</summary><pre tabindex="0">-- Ejemplo para servidor. No crea nada por require. Devuelve un modelo sin Parent.
+local function build(name,frame)
+    local model=Instance.new(&quot;Model&quot;)
+    model.Name=name
+    local body=Instance.new(&quot;Part&quot;)
+    body.Name=&quot;Chassis&quot;
+    body.Size=Vector3.new(5.4,1.2,9)
+    body.Color=Color3.fromRGB(19,107,118)
+    body.CustomPhysicalProperties=PhysicalProperties.new(1,0.3,0.05)
+    body.CFrame=frame
+    body.Parent=model
+    model.PrimaryPart=body
+    local function join(part,offset)
+        part.CFrame=frame*offset
+        part.Massless=true
+        part.Parent=model
+        local weld=Instance.new(&quot;WeldConstraint&quot;)
+        weld.Part0=body
+        weld.Part1=part
+        weld.Parent=part
+    end
+    local seat=Instance.new(&quot;Seat&quot;)
+    seat.Name=&quot;Driver&quot;
+    seat.Size=Vector3.new(2,0.5,2)
+    join(seat,CFrame.new(0,0.85,0.4))
+    local nose=Instance.new(&quot;Part&quot;)
+    nose.Name=&quot;Front&quot;
+    nose.Size=Vector3.new(4.8,0.2,0.5)
+    nose.CanCollide=false
+    nose.Color=Color3.fromRGB(255,178,55)
+    join(nose,CFrame.new(0,0.7,-4))
+    for id,pos in pairs({FL=Vector3.new(-2.1,0,-3.1),FR=Vector3.new(2.1,0,-3.1),
+        RL=Vector3.new(-2.1,0,3.1),RR=Vector3.new(2.1,0,3.1)}) do
+        local a=Instance.new(&quot;Attachment&quot;)
+        a.Name=id
+        a.Position=pos
+        a.Parent=body
+    end
+    local channel=Instance.new(&quot;RemoteEvent&quot;)
+    channel.Name=&quot;Drive&quot;
+    channel.Parent=model
+    return model
+end
+return table.freeze({build=build})
+</pre></details><details><summary>Road.luau</summary><pre tabindex="0">--!strict
+-- Magnitudes de simulación en studs, masa de Roblox, segundos y radianes.
+local function finite(x:number):boolean
+    return type(x)==&quot;number&quot; and x==x and math.abs(x)&lt;math.huge
+end
+local function spring(m:number,g:number,sag:number,zeta:number):(number,number)
+    assert(finite(m) and m&gt;0 and finite(g) and g&gt;0 and finite(sag) and sag&gt;0)
+    assert(finite(zeta) and zeta&gt;=0)
+    local k=m*g/sag
+    return k,2*zeta*math.sqrt(k*m)
+end
+local function support(compression:number,separating:number,k:number,c:number,limit:number):number
+    assert(finite(compression) and finite(separating) and finite(k) and finite(c) and finite(limit))
+    assert(k&gt;=0 and c&gt;=0 and limit&gt;=0)
+    if compression&lt;=0 then return 0 end
+    return math.clamp(compression*k-separating*c,0,limit)
+end
+local function grip(long:number,side:number,load:number,mu:number):(number,number)
+    assert(finite(long) and finite(side) and finite(load) and finite(mu) and load&gt;=0 and mu&gt;=0)
+    local demand=math.sqrt(long*long+side*side)
+    local factor=if demand&gt;0 then math.min(1,load*mu/demand) else 0
+    return long*factor,side*factor
+end
+-- Positivo significa giro a la derecha. Devuelve ángulo izquierdo y derecho.
+local function steer(angle:number,base:number,track:number):(number,number)
+    assert(finite(angle) and math.abs(angle)&lt;math.pi/2 and finite(base) and base&gt;0 and finite(track) and track&gt;0)
+    if math.abs(angle)&lt;1e-6 then return 0,0 end
+    local radius=base/math.tan(math.abs(angle))
+    assert(radius&gt;track/2,&quot;steer_limit&quot;)
+    local inner=math.atan(base/(radius-track/2))
+    local outer=math.atan(base/(radius+track/2))
+    if angle&gt;0 then return outer,inner end
+    return -inner,-outer
+end
+-- Valores de respuesta elegidos para una muestra arcade. No son especificaciones de Roblox.
+local function tire(speed:number,lateral:number,gas:number,brake:number,share:number,load:number,mu:number):(number,number)
+    assert(finite(speed) and finite(lateral) and finite(gas) and finite(brake) and finite(share))
+    assert(math.abs(gas)&lt;=1 and brake&gt;=0 and brake&lt;=1 and share&gt;0)
+    local reversing=speed*gas&lt;0 and math.abs(speed)&gt;1
+    local stop=if reversing then math.max(brake,math.abs(gas)) else brake
+    local target=if gas&lt;0 then 24 else 80
+    local drive=gas*42*math.clamp(1-math.max(0,speed*math.sign(gas))/target,0,1)
+    if stop&gt;0 then drive=-math.clamp(speed*8,-64*stop,64*stop) end
+    return grip((drive-0.12*speed)*share,-lateral*7*share,load,mu)
+end
+return table.freeze({spring=spring,support=support,grip=grip,steer=steer,tire=tire})
+</pre></details><details><summary>Road.spec.luau</summary><pre tabindex="0">local R=require(&quot;./Road&quot;)
+local function near(a,b) assert(math.abs(a-b)&lt;1e-6) end
+local k,c=R.spring(20,196.2,0.5,1)
+near(k,7848)
+near(c,2*math.sqrt(7848*20))
+near(R.support(0.5,0,k,c,10000),3924)
+near(R.support(0, -8,k,c,10000),0)
+near(R.support(0.5,100,k,c,10000),0)
+near(R.support(0.5,-100,k,c,5000),5000)
+local x,y=R.grip(12,16,20,0.5)
+near(x,6)
+near(y,8)
+local l,r=R.steer(0.4,6.2,4.2)
+assert(l&gt;0 and r&gt;l)
+local a,b=R.steer(-0.4,6.2,4.2)
+near(a,-r)
+near(b,-l)
+assert(not pcall(R.steer,1.56,1,5))
+assert(not pcall(R.grip,0/0,1,100,1))
+local long,side=R.tire(0,0,1,0,10,0,1)
+near(long,0)
+near(side,0)
+local slowing=R.tire(20,0,-1,0,10,1000,1)
+assert(slowing&lt;0)
+for lat=-40,40 do
+    local f,s=R.tire(15,lat,1,0,10,120,0.8)
+    assert(f*f+s*s&lt;=(120*0.8)^2+1e-5)
+    assert(s*lat&lt;=0)
+end
+</pre></details><details><summary>default.project.json</summary><pre tabindex="0">{
+  &quot;name&quot;: &quot;Estela&quot;,
+  &quot;tree&quot;: {
+    &quot;$className&quot;: &quot;DataModel&quot;,
+    &quot;$ignoreUnknownInstances&quot;: true,
+    &quot;ServerScriptService&quot;: {
+      &quot;$className&quot;: &quot;ServerScriptService&quot;,
+      &quot;$ignoreUnknownInstances&quot;: true,
+      &quot;Estela&quot;: {
+        &quot;$className&quot;: &quot;Folder&quot;,
+        &quot;Road&quot;: {
+          &quot;$path&quot;: &quot;Road.luau&quot;
+        },
+        &quot;Motion&quot;: {
+          &quot;$path&quot;: &quot;Motion.luau&quot;
+        },
+        &quot;Gaits&quot;: {
+          &quot;$path&quot;: &quot;Gaits.luau&quot;
+        },
+        &quot;Pilot&quot;: {
+          &quot;$path&quot;: &quot;Pilot.luau&quot;
+        },
+        &quot;Chassis&quot;: {
+          &quot;$path&quot;: &quot;Chassis.luau&quot;
+        },
+        &quot;DriveServer&quot;: {
+          &quot;$path&quot;: &quot;DriveServer.luau&quot;
+        },
+        &quot;Rig&quot;: {
+          &quot;$path&quot;: &quot;Rig.luau&quot;
+        }
+      }
+    },
+    &quot;ReplicatedStorage&quot;: {
+      &quot;$className&quot;: &quot;ReplicatedStorage&quot;,
+      &quot;$ignoreUnknownInstances&quot;: true,
+      &quot;EstelaClient&quot;: {
+        &quot;$className&quot;: &quot;Folder&quot;,
+        &quot;DriveClient&quot;: {
+          &quot;$path&quot;: &quot;DriveClient.luau&quot;
+        }
+      }
+    }
+  }
+}
+</pre></details></section></main><script>
+const q=document.getElementById('q'),area=document.getElementById('area')
+function norm(t){return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function filter(){
+ let n=0
+ for(const group of document.querySelectorAll('.chapters')){
+ let visible=0
+ for(const item of group.querySelectorAll('details')){
+ item.hidden=(area.value&&group.id!==area.value)||!norm(item.textContent).includes(norm(q.value.trim()))
+ if(!item.hidden)visible++
+ }
+ group.hidden=!visible;n+=visible
+ }
+ document.getElementById('count').textContent=n+' capítulos'
+}
+function reveal(){let el=document.getElementById(location.hash.slice(1));if(el&&el.closest('.chapters')){q.value='';area.value='';filter();if(el.tagName==='DETAILS')el.open=true;el.scrollIntoView()}}
+q.oninput=area.onchange=filter;window.addEventListener('hashchange',reveal);filter();reveal()
+</script></html>

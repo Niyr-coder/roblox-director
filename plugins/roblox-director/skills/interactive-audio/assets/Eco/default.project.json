@@ -1,0 +1,29 @@
+{
+  "name": "Eco",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "Eco": {
+        "$className": "Folder",
+        "Policy": {
+          "$path": "Policy.luau"
+        },
+        "Catalog": {
+          "$path": "Catalog.luau"
+        }
+      }
+    },
+    "ServerScriptService": {
+      "EcoServer": {
+        "$path": "Port.server.luau"
+      }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "EcoClient": {
+          "$path": "Mix.client.luau"
+        }
+      }
+    }
+  }
+}

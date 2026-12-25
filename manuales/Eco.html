@@ -1,0 +1,484 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Eco · Audio y acceso · Roblox Director</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f6f3e9;color:#162d39;font:17px/1.56 system-ui;width:min(1110px,92vw)}header,nav,.line{display:flex;gap:15px;flex-wrap:wrap;align-items:center}header{padding:24px 0;justify-content:space-between;font-size:15px}a{color:#005d5a;text-underline-offset:4px}h1,h2,h3,p{margin:0 0 15px}h1,h2{line-height:1.07;letter-spacing:-.045em}h1{font-size:clamp(56px,8vw,96px)}h2{font-size:clamp(30px,4vw,46px);max-width:28ch}section{margin:46px 0}.hero{background:#132f3c;color:#fff5db;border-radius:22px;padding:clamp(24px,5vw,58px);display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}.tag{color:#ffa985;letter-spacing:.09em;font:bold 14px monospace}.flow div{border-left:3px solid #78e0c4;padding:9px 18px;margin-bottom:8px;background:#1e414c}.flow b{color:#a1e9d9}.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{padding:22px;background:white;border-radius:15px}.card h3{margin-top:0}.card a{display:block;margin:8px 0}b{color:#005d5a}p{max-width:79ch}details{border-top:1px solid #b9c5c6;padding:16px 0;overflow-wrap:anywhere}summary{cursor:pointer;font-size:19px;font-weight:650}h3{margin-top:24px}aside{background:#e0ece5;padding:14px 18px;margin:12px 0;border-radius:10px;max-width:85ch}input,select{font:inherit;border-radius:10px;padding:10px 14px;background:white;color:inherit;max-width:100%;border:1px solid #7e939b}pre{background:#102935;color:#e0f5f3;white-space:pre;overflow:auto;padding:18px;border-radius:12px;font:14px/1.6 monospace;max-height:70vh}details a{font-size:15px}footer{padding:24px 0 48px}:focus-visible{outline:3px solid #c6522c;outline-offset:3px}
+@media(max-width:750px){.hero,.cards{grid-template-columns:1fr}nav{gap:11px}.line{align-items:stretch}section{margin:32px 0}}
+</style>
+<header><strong>ROBLOX DIRECTOR　/　0.28</strong><nav><a href="#audio">35 · Audio</a><a href="#access">36 · Acceso</a><a href="#source">Código y casos</a></nav></header>
+<main><div class="hero"><div><p class="tag">CUADERNO DE PRODUCCIÓN　/　35 + 36</p><h1>Eco</h1><p>La sirena del muelle avisa de un peligro. ¿Qué entiende quien tiene el sonido apagado o acaba de entrar?</p><p class="tag">24 CAPÍTULOS　/　96 CASOS PROPUESTOS</p></div>
+<div class="flow"><div>01　El servidor fija el inicio</div><div>02　El texto explica cómo actuar</div><div>03　La música baja y suena la baliza si está lista</div><div>04　La mezcla recupera el volumen elegido</div></div></div>
+<section><h2>Una señal, dos canales</h2><p>Empieza por <a href="#A03">el grafo de audio</a>, <a href="#A08">el reloj</a> y <a href="#G04">la equivalencia de señales</a>. Eco incluye el código y un catálogo local en dos idiomas. El sonido requiere archivos autorizados. Las guías amplían el ejemplo con decisiones de producción.</p><p>Investiga la fuente y sus límites. Propón alternativas. Elige con un criterio explícito. Expón la objeción más fuerte. Recupera la memoria vigente. Resuelve incompatibilidades entre áreas. Convierte los errores en casos de regresión pendientes. Avanza solo dentro del alcance autorizado.</p></section>
+<section><h2>Biblioteca · 55 fuentes</h2><p>Los casos están pendientes de ejecución. Las cifras de diseño son ejemplos. Xbox, W3C, Unicode y Wwise aportan criterios externos que requieren adaptación a Roblox.</p><div class="line"><input id="q" type="search" placeholder="Buscar bucle, alarma, foco, idioma…" aria-label="Buscar"><select id="area" aria-label="Especialidad"><option value="">Ambas especializaciones</option><option value="audio">35 · Audio</option><option value="access">36 · Acceso</option></select><output id="count" aria-live="polite"></output></div></section>
+<section class="chapters" id="audio"><h2>35 · Advanced Audio Engineering, Interactive Music &amp; Spatial Sound</h2><details id="A01"><summary>A01 · Dirección sonora y jerarquía de información</summary><h3>Mapa de escucha</h3><p>Por escena anota qué debe entender el jugador con los ojos cerrados y qué debe poder hacer en silencio. Clasifica los eventos en peligro, confirmación, orientación y ambiente. En un puerto, una alarma que invita a refugiarse tiene precedencia sobre monedas y gaviotas.</p><aside><b>Caso propuesto · </b>Activar alarma y premio juntos conserva la acción de refugiarse en los dos canales.</aside><h3>Identidad</h3><p>Define material, gesto y espacio como variables independientes. En Beyond the Dark el tanque combina un río grabado con síntesis. Para Eco propone metal resonante y aire costero, con ataque corto para señalar y cola amplia para describir distancia.</p><aside><b>Caso propuesto · </b>Sustituir el aire por maquinaria mantiene reconocible la señal.</aside><h3>Punto de escucha</h3><p>El caso Duvall Drive permite estudiar fuentes extensas. Dibuja dónde el jugador espera oír la lluvia al cruzar un techo. Una lámina de lluvia requiere transición espacial distinta de la campana de un solo faro.</p><aside><b>Caso propuesto · </b>Mover la cámara paralela al tejado evita un salto de lado injustificado.</aside><h3>Biblioteca de motivos</h3><p>Asigna ritmo e intervalo a una familia de acciones. Reserva la resolución armónica para confirmaciones definitivas. Una intención pendiente puede tener ataque neutro y carecer de resolución.</p><aside><b>Caso propuesto · </b>Una compra cancelada nunca reproduce el motivo de inventario adquirido.</aside><p><a href="https://create.roblox.com/docs/audio">Roblox · audio</a> · <a href="https://create.roblox.com/docs/resources/the-mystery-of-duvall-drive/design-dark-soundscapes">Roblox · design dark soundscapes</a> · <a href="https://create.roblox.com/docs/resources/beyond-the-dark/sound-design">Roblox · sound design</a> · <a href="https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/103">Xbox · XAG 103</a></p></details><details id="A02"><summary>A02 · Producción, edición y derechos</summary><h3>Captura</h3><p>Guarda toma original, entorno, licencia, intérprete, micrófono y margen antes y después del gesto. Separa mecánica cercana y aire de sala para cambiar la perspectiva sin duplicar reverberación.</p><aside><b>Caso propuesto · </b>Una grabación con música de terceros al fondo queda excluida hasta aclarar derechos.</aside><h3>Edición</h3><p>Conserva ataque, recorta ruido no intencional y aplica fundidos cortos donde el corte introduce un salto. Alinea variantes por impacto perceptivo. Igualar el inicio de archivo puede dejar ataques con distinta latencia.</p><aside><b>Caso propuesto · </b>El tercer golpe del conjunto tiene su ataque en el mismo marcador que los otros.</aside><h3>Bucles</h3><p>Edita por periodo musical y continuidad de fase. Para colas largas mezcla el final sobre el comienzo en una copia de trabajo. Documenta punto de entrada, longitud útil y cola independiente.</p><aside><b>Caso propuesto · </b>El empalme de oleaje no duplica una ola llamativa en cada vuelta.</aside><h3>Entrega</h3><p>Conserva máster editable y exportación de distribución. Consulta límites actuales de Roblox antes de subir. Registra ID, propietario, experiencia autorizada y estado de moderación. El acceso del editor no garantiza reproducción al publicar.</p><aside><b>Caso propuesto · </b>Un asset pendiente conserva mensaje visual y queda fuera del catálogo activo.</aside><p><a href="https://create.roblox.com/docs/audio/assets">Roblox · assets</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/AudioPlayer">Roblox · AudioPlayer</a> · <a href="https://create.roblox.com/docs/resources/beyond-the-dark/sound-design">Roblox · sound design</a></p></details><details id="A03"><summary>A03 · Grafo de audio moderno en Roblox</summary><h3>Ruta directa</h3><p>Traza AudioPlayer → AudioFader → AudioDeviceOutput para música local. Cada Wire declara origen y destino. Si el proyecto ya dispone de salida, identifica quién controla ganancia y ciclo de vida antes de añadir otra.</p><aside><b>Caso propuesto · </b>Pausar música respeta los avisos de interfaz.</aside><h3>Ruta espacial</h3><p>Conecta reproductor a AudioEmitter en Attachment. AudioListener en cámara entrega la señal a la salida mediante Wire. Aísla el grupo de interacción si creas escucha propia. Registra si el proyecto usa escucha automática.</p><aside><b>Caso propuesto · </b>Una campana conserva una sola ruta audible cuando cambia la cámara.</aside><h3>Propiedad</h3><p>El servidor decide hechos compartidos. El cliente elige mezcla, idioma y presentación. Conserva el identificador del evento y consume una sola vez. Evita disparar el mismo sonido localmente y al recibir su confirmación.</p><aside><b>Caso propuesto · </b>La confirmación repetida de un evento no duplica el ataque.</aside><h3>Migración</h3><p>Inventaría Sound, SoundGroup, efectos, scripts y rutas nuevas por categoría. Migra primero una familia aislada. Mantén una opción de retorno que desconecte el grafo nuevo antes de restaurar el anterior.</p><aside><b>Caso propuesto · </b>Cambiar de versión no deja dos músicas activas.</aside><p><a href="https://create.roblox.com/docs/audio">Roblox · audio</a> · <a href="https://create.roblox.com/docs/audio/objects">Roblox · objects</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/AudioPlayer">Roblox · AudioPlayer</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/AudioEmitter">Roblox · AudioEmitter</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/AudioListener">Roblox · AudioListener</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/Wire">Roblox · Wire</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/AudioDeviceOutput">Roblox · AudioDeviceOutput</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/SoundService">Roblox · SoundService</a> · <a href="https://create.roblox.com/docs/tutorials/use-case-tutorials/audio/add-2D-audio">Roblox · add 2D audio</a> · <a href="https://create.roblox.com/docs/tutorials/use-case-tutorials/audio/add-3D-audio">Roblox · add 3D audio</a></p></details><details id="A04"><summary>A04 · Espacio, distancia y orientación</summary><h3>Anclaje</h3><p>Usa el punto mecánico que produce el sonido. Un motor sigue el chasis y una espada sigue la empuñadura hasta el contacto. Al impactar transfiere la cola al mundo si el arma ya se retira.</p><aside><b>Caso propuesto · </b>Un golpe contra pared se desvanece en la pared.</aside><h3>Caída</h3><p>Dibuja pares distancia en studs y ganancia. Para una baliza de ejemplo usa 0→1, 12→1, 45→0,35 y 90→0. Ajusta según velocidad de desplazamiento y tiempo para decidir. Asegura otra señal cuando la cámara se aleja.</p><aside><b>Caso propuesto · </b>Al salir del radio audible la indicación de destino permanece.</aside><h3>Directividad</h3><p>Relación entre eje frontal del emisor y oyente determina qué ángulos deben conservar claridad. Una bocina apunta al mar y un ambiente difuso cubre el espacio. Comprueba en el diseño la orientación del Attachment después de girar el modelo.</p><aside><b>Caso propuesto · </b>Una bocina invertida se detecta por su eje y la región prevista.</aside><h3>Perspectiva</h3><p>Cámara y avatar divergen al hacer zoom o espectar. Decide qué posición representa la escucha y cuál calcula peligro. Para accesibilidad describe la fuente respecto al mismo marco que usa la flecha.</p><aside><b>Caso propuesto · </b>Girar la cámara actualiza el indicador relativo sin cambiar el daño.</aside><p><a href="https://create.roblox.com/docs/reference/engine/classes/AudioEmitter">Roblox · AudioEmitter</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/AudioListener">Roblox · AudioListener</a> · <a href="https://create.roblox.com/docs/resources/the-mystery-of-duvall-drive/design-dark-soundscapes">Roblox · design dark soundscapes</a> · <a href="https://create.roblox.com/docs/tutorials/use-case-tutorials/audio/add-3D-audio">Roblox · add 3D audio</a> · <a href="https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/103">Xbox · XAG 103</a></p></details><details id="A05"><summary>A05 · Interiores, oclusión y efectos</summary><h3>Oclusión</h3><p>Para una solución manual estima obstrucción con varias trayectorias al volumen emisor. Ignora decoraciones irrelevantes. Interpola atenuación y filtro en vez de alternar al cruzar una barandilla. Revisa primero si el motor ya modela ese efecto.</p><aside><b>Caso propuesto · </b>Un poste delgado no silencia una sirena por completo.</aside><h3>Portales</h3><p>Representa salas como nodos y puertas como enlaces con pérdida. El sonido que llega por una abertura puede orientar hacia la salida correcta. Limita rutas simultáneas y conserva una sola copia directa.</p><aside><b>Caso propuesto · </b>Dos habitaciones contiguas separadas por pared gruesa suenan distintas al abrir la puerta.</aside><h3>Reflexiones</h3><p>Distingue señal directa de envío reverberado. Un almacén admite cola mayor que una cabina. En un envío paralelo evita añadir otra copia seca. Al cambiar de sala deja morir la cola anterior con límite.</p><aside><b>Caso propuesto · </b>Cruzar el umbral no duplica el volumen directo.</aside><h3>Transiciones</h3><p>Usa zonas de entrada y salida separadas para estabilizar cambios. Calcula pesos normalizados en intersecciones. Si hay prioridades incompatibles, elige interior de vehículo antes que plaza pública y conserva el contexto exterior.</p><aside><b>Caso propuesto · </b>Oscilar junto a una ventana no reinicia reverberación ni ambiente.</aside><p><a href="https://create.roblox.com/docs/audio/effects">Roblox · effects</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/AudioEmitter">Roblox · AudioEmitter</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/AudioListener">Roblox · AudioListener</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/AudioReverb">Roblox · AudioReverb</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/AudioFilter">Roblox · AudioFilter</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/AudioEcho">Roblox · AudioEcho</a> · <a href="https://create.roblox.com/docs/resources/the-mystery-of-duvall-drive/design-dark-soundscapes">Roblox · design dark soundscapes</a></p></details><details id="A06"><summary>A06 · Mezcla, dinámica y legibilidad</summary><h3>Presupuesto</h3><p>Separa música, voz, efectos, ambiente y avisos. Establece margen para coincidencias. Dos copias coherentes de igual amplitud pueden sumar unos 6 dB. Corrige duplicación y balance antes del limitador.</p><aside><b>Caso propuesto · </b>El ataque de una explosión deja inteligible el primer fonema de una orden.</aside><h3>Ecualización</h3><p>Localiza qué instrumento compite con la voz y reduce selectivamente esa banda en el acompañamiento. Compara intención en auriculares, móvil y mono como casos futuros. Evita recortar graves de todas las familias por sistema.</p><aside><b>Caso propuesto · </b>La alarma se reconoce incluso si se pierde su componente más grave.</aside><h3>Atenuación automática</h3><p>Usa voz como control lateral de un compresor en la música o programa una envolvente en el fader. Separa ataque, espera y recuperación. Con varias voces, libera al terminar la última. Multiplica por la preferencia vigente.</p><aside><b>Caso propuesto · </b>Bajar música a cero durante una frase mantiene el silencio al finalizar.</aside><h3>Medición</h3><p>AudioAnalyzer permite observar nivel de señal. Distingue pico, RMS y sonoridad percibida. Un limitador controla picos, pero no establece la claridad de la mezcla. Registra sobre qué punto del grafo se mide.</p><aside><b>Caso propuesto · </b>Una medición anterior al fader no se presenta como nivel final de salida.</aside><p><a href="https://create.roblox.com/docs/audio/effects">Roblox · effects</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/AudioFader">Roblox · AudioFader</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/AudioCompressor">Roblox · AudioCompressor</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/AudioEqualizer">Roblox · AudioEqualizer</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/AudioLimiter">Roblox · AudioLimiter</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/AudioAnalyzer">Roblox · AudioAnalyzer</a> · <a href="https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/104">Xbox · XAG 104</a></p></details><details id="A07"><summary>A07 · Composición interactiva y capas</summary><h3>Partitura</h3><p>Declara tempo, unidad de pulso, compás, anacrusa y puntos de salida. Con 96 negras por minuto en 4/4 cada compás dura 2,5 segundos. En 6/8 especifica si el pulso es corchea o negra con puntillo.</p><aside><b>Caso propuesto · </b>Una frase de cuatro compases en el primer ejemplo ocupa diez segundos.</aside><h3>Capas verticales</h3><p>Exporta base, percusión y textura con igual origen y longitud. Si comparten transporte, cambia ganancias en frontera musical. Para ahorrar voces, entra en fase calculada y espera disponibilidad. Anota posibles colas.</p><aside><b>Caso propuesto · </b>Un refuerzo que llega a mitad de frase no reinicia la melodía.</aside><h3>Montaje horizontal</h3><p>Diseña segmentos con entradas, salidas y tonalidades compatibles. Para pasar de calma a combate decide si cabe una transición breve o un corte en el próximo pulso. Mantén la alerta urgente independiente de la espera musical.</p><aside><b>Caso propuesto · </b>La emboscada se comunica de inmediato aunque falte un compás.</aside><h3>Acentos</h3><p>Reserva stingers para hitos discretos. Etiqueta tonalidad, prioridad y ventana. Descarta un acento vencido si otra escena ya comenzó. Evita que una misma victoria dispare fanfarria de misión y de grupo.</p><aside><b>Caso propuesto · </b>El final de ronda durante una subida de tensión elige un solo cierre.</aside><p><a href="https://create.roblox.com/docs/reference/engine/classes/AudioPlayer">Roblox · AudioPlayer</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/AudioFader">Roblox · AudioFader</a> · <a href="https://create.roblox.com/docs/tutorials/use-case-tutorials/audio/add-2D-audio">Roblox · add 2D audio</a> · <a href="https://www.audiokinetic.com/download/documents/WwiseProjectAdventure_en.pdf">Audiokinetic · The Wwise Project</a></p></details><details id="A08"><summary>A08 · Relojes, sincronización y música adaptativa</summary><h3>Tiempo compartido</h3><p>Envía época de servidor, revisión y duración. Calcula fase como tiempo transcurrido módulo duración útil. GetServerTimeNow aporta una referencia compartida aproximada. No presupongas sincronía de muestras entre dispositivos.</p><aside><b>Caso propuesto · </b>Dos llegadas separadas por un ciclo completo solicitan la misma posición musical.</aside><h3>Planificador</h3><p>Calcula el siguiente límite desde la época original y el margen de preparación. Si faltan datos al llegar, reprograma desde el reloj actual. Encadenar esperas por compás acumula retrasos del planificador.</p><aside><b>Caso propuesto · </b>Un frame lento salta al próximo límite admisible sin reproducir transiciones atrasadas.</aside><h3>Histéresis</h3><p>Usa umbral de entrada alto y salida más baja. Por ejemplo, entra con amenaza 0,7 y sal por debajo de 0,4. Añade permanencia mínima donde convenga. Un final confirmado puede interrumpirla.</p><aside><b>Caso propuesto · </b>Una señal que oscila entre 0,60 y 0,69 conserva el estado previo.</aside><h3>Corrección</h3><p>Mide diferencia circular mínima entre posición esperada y actual. Reserva resincronización fuerte para desvíos importantes y puntos poco expuestos. Si hay salto de escena cancela trabajos de la revisión anterior.</p><aside><b>Caso propuesto · </b>Posiciones 9,98 y 0,02 en un bucle de diez segundos difieren en 0,04.</aside><p><a href="https://create.roblox.com/docs/reference/engine/classes/AudioPlayer">Roblox · AudioPlayer</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/Workspace">Roblox · Workspace</a> · <a href="https://create.roblox.com/docs/tutorials/use-case-tutorials/audio/add-2D-audio">Roblox · add 2D audio</a> · <a href="https://www.audiokinetic.com/download/documents/WwiseProjectAdventure_en.pdf">Audiokinetic · The Wwise Project</a></p></details><details id="A09"><summary>A09 · Foley, animación y respuesta</summary><h3>Pasos</h3><p>Relaciona marcador de apoyo, pie y superficie bajo el contacto. Selecciona material en el instante de apoyo. Define quién emite el paso cuando se mezclan caminar y correr.</p><aside><b>Caso propuesto · </b>Dos animaciones mezcladas generan un contacto por pie apoyado.</aside><h3>Impacto</h3><p>Estructura ataque, cuerpo y resonancia. Elige cuerpo por pareja de materiales y ganancia por intensidad acotada. El cliente puede anticipar el movimiento, pero reserva confirmación de daño para el hecho autorizado.</p><aside><b>Caso propuesto · </b>Un golpe bloqueado reproduce metal y carece de confirmación de daño.</aside><h3>Variación</h3><p>Crea una bolsa de variantes sin repetición inmediata. Limita alteración de afinación si el sonido codifica rango o rareza. Mantén un conjunto alternativo si solo queda un archivo disponible.</p><aside><b>Caso propuesto · </b>Una bolsa de un elemento siempre termina sin búsqueda infinita.</aside><h3>Interfaz</h3><p>Distingue foco, activación, espera, éxito y rechazo. Agrupa pasos de foco rápidos. Un cursor que cruza una lista no debería enmascarar un error de conexión. Con mando conserva confirmación visual.</p><aside><b>Caso propuesto · </b>Mantener una dirección en una lista larga no dispara una ráfaga ilimitada.</aside><p><a href="https://create.roblox.com/docs/audio/objects">Roblox · objects</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/AudioPlayer">Roblox · AudioPlayer</a> · <a href="https://create.roblox.com/docs/resources/beyond-the-dark/sound-design">Roblox · sound design</a> · <a href="https://create.roblox.com/docs/tutorials/use-case-tutorials/audio/add-3D-audio">Roblox · add 3D audio</a> · <a href="https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/103">Xbox · XAG 103</a></p></details><details id="A10"><summary>A10 · Paisajes sonoros y eventos en vivo</summary><h3>Planos</h3><p>Distribuye fondo continuo, actividad intermedia y detalle cercano. En el puerto deja viento suave, cuerdas esporádicas y motor localizado. Mantén espacios de silencio para que la llegada de un barco se entienda.</p><aside><b>Caso propuesto · </b>Quitar el detalle ambiental conserva orientación y señal de llegada.</aside><h3>Población</h3><p>Genera eventos menores con intervalos y zonas acotadas. Evita sincronizar todas las aves en un mismo segundo. Agrupa fuentes lejanas por sector y reserva fuentes individuales para interacción cercana.</p><aside><b>Caso propuesto · </b>Una bandada distante consume una capa ambiental.</aside><h3>Clima</h3><p>Mezcla interior, exterior, intensidad y protección del techo. Separa aviso jugable de rayo y trueno decorativo tardío. Si termina la tormenta, cancela anuncios pendientes que transmitirían peligro falso.</p><aside><b>Caso propuesto · </b>Entrar bajo techo atenúa lluvia sin eliminar la orden de evacuación.</aside><h3>Evento global</h3><p>Define fases previas, inicio, desarrollo y salida con época y revisión. Prepara música de reserva y señal textual. Ante un recurso retirado continúa la fase jugable y documenta el cambio de catálogo.</p><aside><b>Caso propuesto · </b>Un jugador tardío recibe la fase actual sin introducción repetida.</aside><p><a href="https://create.roblox.com/docs/audio">Roblox · audio</a> · <a href="https://create.roblox.com/docs/resources/the-mystery-of-duvall-drive/design-dark-soundscapes">Roblox · design dark soundscapes</a> · <a href="https://create.roblox.com/docs/resources/beyond-the-dark/sound-design">Roblox · sound design</a> · <a href="https://create.roblox.com/docs/tutorials/use-case-tutorials/audio/add-3D-audio">Roblox · add 3D audio</a></p></details><details id="A11"><summary>A11 · Diálogo, doblaje y señales accesibles</summary><h3>Guion de voz</h3><p>Mantén ID semántico, intención, personaje, pronunciación, toma, idioma, licencia y duración. Alinea subtítulos a bloques de sentido del doblaje correspondiente y ofrece texto si falta la voz local.</p><aside><b>Caso propuesto · </b>Una toma sustituida invalida tiempos antiguos sin borrar traducción aprobada.</aside><h3>Interrupción</h3><p>Define si cada voz puede interrumpirse, retomarse o consultarse después. Una orden de seguridad puede desplazar una broma. Mantén el resumen disponible mientras siga vigente la acción.</p><aside><b>Caso propuesto · </b>Una segunda alarma reemplaza la instrucción vencida sin perder la actual.</aside><h3>Información sonora</h3><p>Para sonidos relevantes incluye fuente, hecho y acción. «Sirena del muelle. Busca refugio» comunica más que «ruido». Si la posición es relativa, actualízala o usa un lugar estable.</p><aside><b>Caso propuesto · </b>Con mezcla silenciada se conoce el objetivo y el lugar.</aside><h3>Preferencias</h3><p>Separa volumen, subtítulos de diálogo y descripciones de efectos. Conserva señales críticas alternativas. Aplica preferencias a nuevos reproductores antes de conectarlos a la salida para evitar picos iniciales.</p><aside><b>Caso propuesto · </b>Un jugador con música silenciada reaparece sin oír el primer instante.</aside><p><a href="https://create.roblox.com/docs/audio/assets">Roblox · assets</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/AudioPlayer">Roblox · AudioPlayer</a> · <a href="https://create.roblox.com/docs/production/publishing/accessibility">Roblox · accessibility</a> · <a href="https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/104">Xbox · XAG 104</a> · <a href="https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/103">Xbox · XAG 103</a></p></details><details id="A12"><summary>A12 · Escala, observabilidad y entrega</summary><h3>Presupuesto de voces</h3><p>Cuenta fuentes activas, rutas, analizadores y efectos por categoría. Reserva capacidad para peligro y voz. Para elegir qué retirar considera prioridad, audibilidad estimada, edad y coste de reanudar.</p><aside><b>Caso propuesto · </b>Ante treinta monedas simultáneas se agrupan premios y sobrevive la sirena.</aside><h3>Disponibilidad</h3><p>Comprueba IsReady antes de depender del audio. Define fecha límite para sonidos efímeros y fase de reentrada para bucles. Una carga sin respuesta nunca debe bloquear acciones ni subtítulos.</p><aside><b>Caso propuesto · </b>Una campana que carga después del vencimiento queda descartada.</aside><h3>Limpieza</h3><p>Asigna propietario a reproductores, cables, listeners y conexiones. Al descargar una zona cancela tareas y suelta referencias. Al reutilizar una voz reinicia posición, volumen, grupo y efectos.</p><aside><b>Caso propuesto · </b>Una fuente reutilizada en exterior no conserva el filtro de una cueva.</aside><h3>Diagnóstico</h3><p>Prepara trazas por categoría con solicitudes, descartes por motivo, tiempo hasta disponibilidad y máximo de voces. Contrasta con capturas futuras del MicroProfiler y observación auditiva. Guarda versión previa del catálogo.</p><aside><b>Caso propuesto · </b>Un pico de descartes por falta de permisos dirige la revisión al inventario de assets.</aside><p><a href="https://create.roblox.com/docs/audio/assets">Roblox · assets</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/AudioPlayer">Roblox · AudioPlayer</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/Wire">Roblox · Wire</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/AudioAnalyzer">Roblox · AudioAnalyzer</a> · <a href="https://create.roblox.com/docs/performance-optimization/microprofiler">Roblox · microprofiler</a></p></details></section><section class="chapters" id="access"><h2>36 · Accessibility, Localization &amp; Global Player Experience</h2><details id="G01"><summary>G01 · Acceso desde el primer minuto</summary><h3>Mapa de barreras</h3><p>Descompón entrar, orientarse, actuar, interpretar y recuperarse en demandas visuales, auditivas, motoras y cognitivas. Para cada barrera pregunta qué información falta y qué acción queda imposible. Prioriza lo que impide continuar.</p><aside><b>Caso propuesto · </b>Un tutorial silencioso y sin color sigue indicando dónde y cómo actuar.</aside><h3>Inicio</h3><p>Ofrece ajustes antes del primer estímulo intenso, con valores conservadores y salida reconocible. Permite revisar la explicación tras cambiar idioma. Mantén ayuda y preferencias disponibles dentro de la partida.</p><aside><b>Caso propuesto · </b>Un jugador puede reducir movimiento antes de la primera cinemática.</aside><h3>Preferencias</h3><p>Distingue preferencias del sistema, ajustes del juego y necesidades temporales. Declara precedencia por propiedad. Para reducir movimiento usa la opción más protectora entre plataforma y experiencia. Conserva el valor original al restaurar.</p><aside><b>Caso propuesto · </b>Una actualización del perfil no reactiva sacudidas deshabilitadas en Roblox.</aside><h3>Alcance</h3><p>Registra por tarea barrera, alternativa, responsable y estado de evidencia. Usa Xbox y WCAG como referencias de diseño con contexto de plataforma. Un documento de criterios no acredita conformidad ni compatibilidad con tecnología asistiva.</p><aside><b>Caso propuesto · </b>La ficha de una función no evaluada permanece pendiente.</aside><p><a href="https://create.roblox.com/docs/production/publishing/accessibility">Roblox · accessibility</a> · <a href="https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/103">Xbox · XAG 103</a> · <a href="https://gameaccessibilityguidelines.com/full-list/">Game Accessibility Guidelines</a> · <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a></p></details><details id="G02"><summary>G02 · Lectura, escala y composición adaptable</summary><h3>Jerarquía</h3><p>Separa instrucción, estado, descripción y acción mediante tamaño, peso y espacio. Mantén diferencias visibles cuando el usuario aumenta texto. Preserva glifos y acentos en el estilo elegido.</p><aside><b>Caso propuesto · </b>Una letra con signos superiores e inferiores conserva su caja sin recortes.</aside><h3>Escala</h3><p>Consulta PreferredTextSize y su efecto en los controles elegidos. Evita aplicar dos veces el incremento. TextScaled puede contradecir una preferencia de aumento. Prioriza texto envuelto, altura flexible y desplazamiento accesible.</p><aside><b>Caso propuesto · </b>Al aumentar tamaño, un párrafo gana líneas en vez de reducir el cuerpo.</aside><h3>Distribución</h3><p>Define márgenes seguros, orden de lectura y anchura máxima. Reserva espacio para controles táctiles y barras del sistema. Si aumenta el contenido, mueve acciones a otra fila antes de superponerlas.</p><aside><b>Caso propuesto · </b>Una pantalla estrecha en vertical mantiene visible el botón de salida.</aside><h3>Estados</h3><p>Diseña carga, vacío, error, desconexión, progreso y éxito con la cadena más larga plausible. Mantén estable el punto de interacción al llegar datos para evitar una pulsación equivocada.</p><aside><b>Caso propuesto · </b>Una traducción tardía no mueve el botón de compra bajo el dedo.</aside><p><a href="https://create.roblox.com/docs/production/publishing/accessibility">Roblox · accessibility</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/GuiService">Roblox · GuiService</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/TextLabel">Roblox · TextLabel</a> · <a href="https://create.roblox.com/docs/ui/size-modifiers">Roblox · size modifiers</a> · <a href="https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/101">Xbox · XAG 101</a> · <a href="https://www.w3.org/International/articles/article-text-size/">W3C · Expansión</a></p></details><details id="G03"><summary>G03 · Color, contraste y orientación</summary><h3>Contraste</h3><p>Para dos luminancias relativas usa (L clara + 0,05) dividido por (L oscura + 0,05). Como referencia web WCAG AA propone 4,5 a 1 para texto normal y 3 a 1 para texto grande. En 3D considera el fondo compuesto real.</p><aside><b>Caso propuesto · </b>Texto blanco sobre nieve recibe panel opaco o alternativa oscura.</aside><h3>Codificación</h3><p>Combina color con icono, forma, trazo o etiqueta. Dos facciones pueden usar círculo continuo y rombo discontinuo. Evita que rareza y peligro compartan la misma combinación.</p><aside><b>Caso propuesto · </b>Una captura monocroma distingue aliado, enemigo y objetivo.</aside><h3>Transparencia</h3><p>Calcula BackgroundTransparency desde el valor de diseño original multiplicado por PreferredTransparency. Reaplica al cambiar preferencia. Multiplicar el estado ya reducido produciría deriva.</p><aside><b>Caso propuesto · </b>Alternar la preferencia devuelve exactamente la transparencia original.</aside><h3>Navegación espacial</h3><p>Relaciona hito lejano, confirmación en cruce y señal próxima. Indica si el destino queda arriba o abajo. Protege información competitiva limitando marcadores a datos que el jugador ya puede conocer.</p><aside><b>Caso propuesto · </b>Dos plantas superpuestas conservan una indicación inequívoca.</aside><p><a href="https://create.roblox.com/docs/production/publishing/accessibility">Roblox · accessibility</a> · <a href="https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/101">Xbox · XAG 101</a> · <a href="https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/103">Xbox · XAG 103</a> · <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a></p></details><details id="G04"><summary>G04 · Subtítulos, transcripciones y juego en silencio</summary><h3>Cobertura</h3><p>Separa diálogo, sonido significativo y ambientación opcional. Para cada evento define texto breve, fuente y alternativa persistente. Evita que subtítulos ambientales saturen órdenes importantes.</p><aside><b>Caso propuesto · </b>La rotura de una puerta detrás del jugador deja una pista localizable.</aside><h3>Sincronía</h3><p>Segmenta por unidad de sentido y pausas. Ajusta la exposición al idioma, densidad y contexto. Permite consultar mensajes críticos o avanzar manualmente en conversaciones seguras. No hagas depender la acción de la duración del clip.</p><aside><b>Caso propuesto · </b>Un doblaje más breve conserva tiempo suficiente para consultar el objetivo.</aside><h3>Colisiones</h3><p>Asigna regiones distintas para subtítulos, chat y botones. Prioriza avisos vigentes, agrupa repeticiones y conserva historial cuando el diseño lo permita. Evita superponer nombres de hablante al texto en pantallas estrechas.</p><aside><b>Caso propuesto · </b>Tres avisos del mismo objeto se agrupan y la orden urgente permanece.</aside><h3>Equivalencia</h3><p>Una pista auditiva espacial puede revelar dirección aproximada. Su alternativa evita regalar coordenadas o enemigos ocultos. Define el mismo rango de información para todos los canales.</p><aside><b>Caso propuesto · </b>En PvP el icono indica sector audible sin mostrar al rival detrás del muro.</aside><p><a href="https://create.roblox.com/docs/production/publishing/accessibility">Roblox · accessibility</a> · <a href="https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/104">Xbox · XAG 104</a> · <a href="https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/103">Xbox · XAG 103</a></p></details><details id="G05"><summary>G05 · Entrada multimodal y foco</summary><h3>Intención</h3><p>Define acciones semánticas para confirmar, volver, saltar y pausar. Asocia contextos por modo de juego. Usa Activated en botones compatibles y evita registrar a la vez el mismo gesto como acción global.</p><aside><b>Caso propuesto · </b>Una pulsación de mando abre el menú una sola vez.</aside><h3>Foco</h3><p>Al abrir un modal conserva selección anterior, selecciona una acción segura y limita la navegación al diálogo. Al cerrar recupera la selección si existe o busca el siguiente elemento válido.</p><aside><b>Caso propuesto · </b>Un objeto vendido desaparece y el mando regresa al siguiente artículo.</aside><h3>Cambio de dispositivo</h3><p>PreferredInput sirve para adaptar indicaciones. No retires rutas alternativas solo porque cambió la entrada reciente. Al desconectar el mando conserva la intención y restituye controles táctiles válidos.</p><aside><b>Caso propuesto · </b>Tocar una pantalla mientras hay mando cambia los glifos sin cerrar la compra.</aside><h3>Captura</h3><p>Distingue escritura en un cuadro de texto, navegación por interfaz y movimiento del avatar. Desactiva contextos inferiores cuando corresponda. Libera estados sostenidos al perder foco o reaparecer.</p><aside><b>Caso propuesto · </b>Escribir una tecla de habilidad en chat no activa combate.</aside><p><a href="https://create.roblox.com/docs/reference/engine/classes/GuiService">Roblox · GuiService</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/UserInputService">Roblox · UserInputService</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/GuiButton">Roblox · GuiButton</a> · <a href="https://create.roblox.com/docs/ui/buttons">Roblox · buttons</a> · <a href="https://create.roblox.com/docs/input/gamepad">Roblox · gamepad</a> · <a href="https://create.roblox.com/docs/input/input-action-system">Roblox · input action system</a> · <a href="https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/107">Xbox · XAG 107</a></p></details><details id="G06"><summary>G06 · Accesibilidad motora y esfuerzo</summary><h3>Objetivos</h3><p>Distingue dibujo visible y zona activable. Reserva separación para errores de dedo y soporte con una mano. Las medidas CSS de WCAG no se trasladan automáticamente a píxeles Roblox. Decide con dispositivo y distancia de uso.</p><aside><b>Caso propuesto · </b>Dos iconos pequeños contiguos conservan zonas activables sin solaparse.</aside><h3>Esfuerzo</h3><p>Ofrece alternar o mantener para acciones prolongadas. Evita pulsaciones rápidas obligatorias y combinaciones simultáneas innecesarias. Define cancelación, pérdida de foco y representación del estado activado.</p><aside><b>Caso propuesto · </b>Un jugador puede correr con alternancia y detenerse al abrir la pausa.</aside><h3>Precisión</h3><p>Para apuntar define sensibilidad por eje, inversión, zonas muertas y curva. Incluye opciones de cámara o fijación donde sean compatibles con la modalidad. Documenta efectos sobre equilibrio competitivo.</p><aside><b>Caso propuesto · </b>Un pequeño desplazamiento involuntario del stick no hace vibrar la selección.</aside><h3>Tiempo</h3><p>Identifica qué límites forman parte del desafío y cuáles son costes de interfaz. Permite recuperar mensajes y conservar borradores. Para acciones irreversibles ofrece resumen, cancelación previa y confirmación clara.</p><aside><b>Caso propuesto · </b>Una oferta que caduca mientras se lee vuelve a estado informativo sin cobrar.</aside><p><a href="https://create.roblox.com/docs/ui/buttons">Roblox · buttons</a> · <a href="https://create.roblox.com/docs/input/input-action-system">Roblox · input action system</a> · <a href="https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/107">Xbox · XAG 107</a> · <a href="https://gameaccessibilityguidelines.com/full-list/">Game Accessibility Guidelines</a> · <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a></p></details><details id="G07"><summary>G07 · Movimiento, fotosensibilidad y atención</summary><h3>Movimiento reducido</h3><p>Lee ReducedMotionEnabled antes de animar y escucha cambios. Sustituye zoom, paralaje, rebote y temblor por cambio estático de jerarquía. Al cancelar un tween fija el estado final y libera bloqueos.</p><aside><b>Caso propuesto · </b>Activar reducción a mitad de transición deja el botón operativo.</aside><h3>Cámara</h3><p>Distingue seguimiento voluntario de sacudidas y giros impuestos. Permite reducir balanceo, desenfoque y cambios bruscos de campo visual. Al omitir una secuencia restaura modo, objetivo y entrada según el estado actual.</p><aside><b>Caso propuesto · </b>Reaparecer durante un plano recupera cámara jugable.</aside><h3>Destellos</h3><p>Evita parpadeos intensos, rojo saturado alternante y patrones de alto contraste extensos. Evalúa conjuntamente impactos, iluminación y overlays. Las pautas incluyen área y luminancia además de frecuencia. No declares seguridad sin evaluación específica.</p><aside><b>Caso propuesto · </b>Varias explosiones simultáneas comparten un límite global de estímulo y una opción estática.</aside><h3>Carga cognitiva</h3><p>Una instrucción debe ofrecer acción, objeto y siguiente paso. Revela información por etapas y deja repetir. Evita combinar lectura nueva, desplazamiento de cámara y temporizador de respuesta.</p><aside><b>Caso propuesto · </b>Después de una interrupción el resumen recupera el objetivo activo.</aside><p><a href="https://create.roblox.com/docs/production/publishing/accessibility">Roblox · accessibility</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/GuiService">Roblox · GuiService</a> · <a href="https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/117">Xbox · XAG 117</a> · <a href="https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/118">Xbox · XAG 118</a> · <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a></p></details><details id="G08"><summary>G08 · Arquitectura de localización</summary><h3>Catálogo</h3><p>Define clave estable por significado, texto fuente, contexto, descripción, variables, propietario y revisión. Dos usos de «Banco» necesitan claves distintas si designan mueble y entidad financiera. Evita usar la traducción como ID lógico.</p><aside><b>Caso propuesto · </b>Una edición de estilo no rompe los enlaces del inventario.</aside><h3>Captura</h3><p>Usa captura automática para encontrar texto elegible y altas manuales para estados raros, imágenes y guiones dinámicos. Prepara un inventario de rutas difícilmente visitadas. Excluye datos personales del catálogo.</p><aside><b>Caso propuesto · </b>El error de migración cuenta con clave propia aunque nunca aparezca en una sesión normal.</aside><h3>Resolución</h3><p>Para tablas de experiencia obtén el traductor de forma asíncrona con manejo de errores. Usa FormatByKey dentro de una ruta protegida. Mientras llega muestra respaldo legible. Para una demostración aislada usa LocalizationTable en memoria.</p><aside><b>Caso propuesto · </b>Sin conexión al servicio queda una instrucción útil en idioma de respaldo.</aside><h3>Actualización</h3><p>Vincula cada petición al idioma y generación de la pantalla. Al regresar una traducción obsoleta, descártala. Evita AutoLocalize sobre un texto ya formateado manualmente. Libera conexiones al destruir la vista.</p><aside><b>Caso propuesto · </b>Cambiar idioma dos veces conserva el último seleccionado aunque las respuestas lleguen invertidas.</aside><p><a href="https://create.roblox.com/docs/production/localization">Roblox · localization</a> · <a href="https://create.roblox.com/docs/production/localization/automatic-translations">Roblox · automatic translations</a> · <a href="https://create.roblox.com/docs/production/localization/manual-translations">Roblox · manual translations</a> · <a href="https://create.roblox.com/docs/production/localization/localize-with-scripting">Roblox · localize with scripting</a> · <a href="https://create.roblox.com/docs/production/localization/add-source-content">Roblox · add source content</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/LocalizationService">Roblox · LocalizationService</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/Translator">Roblox · Translator</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/LocalizationTable">Roblox · LocalizationTable</a></p></details><details id="G09"><summary>G09 · Variables, pluralización y formatos</summary><h3>Parámetros</h3><p>Usa oraciones completas con argumentos nombrados. Proporciona ejemplos y significado de cada variable. Evita concatenar artículo, sustantivo y cantidad. El idioma de destino puede invertir todo el orden.</p><aside><b>Caso propuesto · </b>Una traducción coloca el recuento al final sin tocar el código.</aside><h3>Plural</h3><p>Consulta categorías CLDR del idioma y del tipo de número. Determina qué admite el formateador de Roblox. Si faltan reglas, encarga variantes revisadas o reformula como «Total de llaves». Evita asumir dos categorías universales.</p><aside><b>Caso propuesto · </b>Cero, uno, dos, cinco, once y una fracción reciben formulación válida según el idioma.</aside><h3>Valores</h3><p>Mantén precios, cantidades y tiempos como datos hasta presentar. Distingue separador decimal, agrupación y abreviaturas. Evita extraer cantidades desde etiquetas traducidas o redondear de manera que cambie una decisión.</p><aside><b>Caso propuesto · </b>Un saldo cercano al precio conserva la cantidad exacta en confirmación.</aside><h3>Fechas</h3><p>Mantén una época común y comunica claramente el huso o una cuenta atrás. Distingue duración de instante. Evita fechas ambiguas cuando el orden mes y día cambia. La autoridad sobre el cierre del evento permanece en servidor.</p><aside><b>Caso propuesto · </b>Dos jugadores con calendarios locales distintos comparten el mismo cierre.</aside><p><a href="https://create.roblox.com/docs/production/localization/localize-with-scripting">Roblox · localize with scripting</a> · <a href="https://create.roblox.com/docs/production/localization/translate-dynamic-content">Roblox · translate dynamic content</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/Translator">Roblox · Translator</a> · <a href="https://unicode.org/reports/tr35/tr35-numbers.html">CLDR · Números</a></p></details><details id="G10"><summary>G10 · Unicode, escritura bidireccional y expansión</summary><h3>Grafemas</h3><p>Un carácter visible puede contener varios puntos de código. Evita truncar por bytes. Para revelado utiliza MaxVisibleGraphemes o segmentación adecuada. Conserva el texto completo para no romper formato ni reflujo.</p><aside><b>Caso propuesto · </b>Una letra acentuada combinada y un emoji compuesto aparecen íntegros.</aside><h3>Dirección</h3><p>Distingue dirección del párrafo, alineación y orden de controles. Usa TextDirection cuando corresponda. Conserva orden lógico de caracteres y revisa casos mixtos con números e identificadores. Las técnicas HTML son conceptuales en Roblox.</p><aside><b>Caso propuesto · </b>Una frase árabe con código A-24 y precio mantiene el código legible.</aside><h3>Espejo</h3><p>Refleja controles que representan avance de lectura cuando proceda. Conserva orientación de mapas, brújulas, controles físicos y marcas. Separa dirección textual de posición real en el mundo.</p><aside><b>Caso propuesto · </b>Una flecha hacia el oeste permanece apuntando al oeste al cambiar la interfaz.</aside><h3>Expansión</h3><p>Propón pseudolocalización con acentos, delimitadores y cadenas de tamaños variados. Las etiquetas cortas pueden crecer proporcionalmente más. Incluye escrituras altas, CJK y palabras largas sin espacios. Evita porcentajes únicos.</p><aside><b>Caso propuesto · </b>Una acción larga pasa a dos filas y sigue accesible con texto grande.</aside><p><a href="https://create.roblox.com/docs/reference/engine/classes/TextLabel">Roblox · TextLabel</a> · <a href="https://create.roblox.com/docs/ui/size-modifiers">Roblox · size modifiers</a> · <a href="https://www.w3.org/International/articles/article-text-size/">W3C · Expansión</a> · <a href="https://www.w3.org/International/articles/inline-bidi-markup/">W3C · Texto bidireccional</a> · <a href="https://www.unicode.org/reports/tr29/">Unicode · Segmentación</a></p></details><details id="G11"><summary>G11 · Adaptación cultural y producción lingüística</summary><h3>Priorización</h3><p>Combina demanda por idioma, barreras por tarea, esfuerzo editorial y soporte. Distingue idioma de territorio, identidad y capacidad de compra. No infieras región personal ni políticas del usuario a partir del locale.</p><aside><b>Caso propuesto · </b>Una persona que juega en otro idioma mantiene su configuración comercial autorizada.</aside><h3>Glosario</h3><p>Define tono, tratamiento, género contextual, términos de facción y nombres que permanecen en marca. Entrega capturas de contexto y límites flexibles. Registra quién puede aprobar cambios.</p><aside><b>Caso propuesto · </b>Un objeto llamado «Núcleo» mantiene la misma denominación en tienda y misión.</aside><h3>Arte y voz</h3><p>Separa capas de texto de carteles y miniaturas. Para material localizado selecciona recursos desde un catálogo autorizado con respaldo. Encarga revisión cultural de humor, gestos e iconografía. Mantén subtítulos independientes del doblaje.</p><aside><b>Caso propuesto · </b>Un cartel traducido pendiente de moderación usa versión neutra con etiqueta local.</aside><h3>Revisión</h3><p>Usa traducción automática como borrador cuando sea apropiado. Prioriza revisión humana de compras, instrucciones, advertencias y narrativa sensible. Marca cambios de significado como pendientes aunque la clave no cambie.</p><aside><b>Caso propuesto · </b>Al cambiar «temporal» por «permanente» se retiran las traducciones anteriores de la publicación.</aside><p><a href="https://create.roblox.com/docs/production/localization">Roblox · localization</a> · <a href="https://create.roblox.com/docs/production/localization/automatic-translations">Roblox · automatic translations</a> · <a href="https://create.roblox.com/docs/production/localization/manual-translations">Roblox · manual translations</a> · <a href="https://create.roblox.com/docs/production/localization/localize-with-scripting">Roblox · localize with scripting</a> · <a href="https://create.roblox.com/docs/production/localization/add-source-content">Roblox · add source content</a> · <a href="https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/104">Xbox · XAG 104</a></p></details><details id="G12"><summary>G12 · Operación global, métricas y mantenimiento</summary><h3>Matriz</h3><p>Cruza tareas críticas con entrada, tamaño, idioma, movimiento y disponibilidad de audio. Diseña pares de condiciones para cobertura general y combinaciones completas para riesgos altos. Registra dispositivo y versión solo cuando haya evidencia.</p><aside><b>Caso propuesto · </b>Mando, texto grande y traducción extensa forman un caso explícito de confirmación.</aside><h3>Métricas</h3><p>Separa cobertura de claves, respaldo visible, errores de formato y finalización por paso. Define denominador de exposiciones y evita etiquetas de alta cardinalidad. No uses opciones de accesibilidad para atribuir diagnósticos personales.</p><aside><b>Caso propuesto · </b>Una cadena ausente incrementa el motivo de respaldo sin registrar texto privado.</aside><h3>Investigación inclusiva</h3><p>Prepara tareas voluntarias con personas que utilicen las opciones correspondientes. Pregunta qué señal permitió decidir y dónde se perdió control. Conserva observaciones por tarea y evita generalizar desde una persona. Requiere autorización antes de convocar o ejecutar.</p><aside><b>Caso propuesto · </b>Un hallazgo futuro sobre foco se convierte en caso reproducible con estado inicial y final.</aside><h3>Reversión</h3><p>Versiona texto, recursos, ajustes y reglas de compatibilidad. Mantén respaldo local y vuelve al último catálogo aprobado cuando la traducción cambie la intención. Conserva preferencias válidas entre actualizaciones.</p><aside><b>Caso propuesto · </b>Revertir idioma de una pantalla no reinicia los volúmenes ni la reducción de movimiento.</aside><p><a href="https://create.roblox.com/docs/performance-optimization/microprofiler">Roblox · microprofiler</a> · <a href="https://create.roblox.com/docs/production/publishing/accessibility">Roblox · accessibility</a> · <a href="https://create.roblox.com/docs/production/localization">Roblox · localization</a> · <a href="https://create.roblox.com/docs/production/localization/manual-translations">Roblox · manual translations</a> · <a href="https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/101">Xbox · XAG 101</a> · <a href="https://gameaccessibilityguidelines.com/full-list/">Game Accessibility Guidelines</a></p></details></section><section id="source"><h2>Eco · Código y pruebas pendientes</h2><details><summary>README.md</summary><pre tabindex="0"># Eco · Contrato de una señal de puerto
+Fuentes para un lugar de ejemplo con suelo y spawn cercanos al origen. No se ha construido, abierto ni probado el lugar. El puerto y el agua son contexto narrativo. El único objeto físico que crea el ejemplo es una baliza. Reserva el nombre EcoBeacon.
+
+## Integración futura
+default.project.json describe la jerarquía para Rojo. En Studio la correspondencia manual es una carpeta ReplicatedStorage/Eco con los ModuleScripts Policy y Catalog, un Script EcoServer en ServerScriptService y un LocalScript EcoClient en StarterPlayerScripts. Los spec quedan fuera del proyecto. No lances nada al consultar esta guía.
+
+En la carpeta Eco define antes de iniciar dos atributos string MusicAsset y BellAsset con valores rbxassetid:// seguidos de IDs de audio con permiso para esa experiencia. No se distribuyen grabaciones, licencias ni IDs de terceros. Usa una cama musical perfectamente cíclica y una señal corta, de preferencia menor que dos segundos. Si faltan se conserva la ruta textual. El reemplazo en caliente de archivos no está implementado.
+
+En el LocalScript usa atributos numéricos Music y Effects entre 0 y 1. Valores iniciales sugeridos 0,25 y 0,6. Para fijar idioma usa atributo string Locale, por ejemplo es-MX o en-US. En su ausencia se usa RobloxLocaleId. El catálogo local cubre español e inglés y vuelve a inglés para otros idiomas. Es una muestra de integración sin selector gráfico ni guardado de ajustes. La interfaz es estática para todos los usuarios.
+
+## Contrato de tiempo
+El servidor valida proximidad, personaje, línea de visión y ventana de activación. Publica Signal como tiempo de inicio. Ese valor también identifica el aviso. Durante doce segundos los clientes muestran la acción aunque falte la baliza local. La campana espacial se admite una sola vez durante los primeros 1,5 segundos si está disponible. La música baja al 35 % de la ganancia elegida durante la alerta y recupera la preferencia vigente. Esta atenuación es escalonada. Para producción aplicar la envolvente de A06.
+
+La música usa la edad de Epoch módulo TimeLength al iniciar y no corrige deriva posterior. Se supone velocidad uno y bucle del archivo completo. Policy.boundary e intense son utilidades opcionales para compases y tensión, fuera del flujo de la demo. El cliente actualiza a intervalos aproximados de 100 ms. No usar este intervalo para sincronización rítmica precisa. Para ampliar, separar eventos de preferencias, disponibilidad y sustitución de cámara del reloj de presentación.
+
+## Riesgos y decisiones
+El ejemplo supone una sola fuente y alerta de alcance global. En mundos grandes limita la entrega por zona y relevancia. No conviertas cada fuente en un bucle Heartbeat. El aviso visual global sería inapropiado para una posición enemiga secreta. Port.server fija sus coordenadas y no crea mapa, navegación ni evacuación. La disponibilidad física de suelo y la mezcla en dispositivo quedan pendientes. Ante una incidencia conserva versión, idioma, canal, estado y resultado esperado, sin registrar contenido del jugador.
+</pre></details><details><summary>Mezcla.md</summary><pre tabindex="0"># Mapa de escucha
+Proyecto ___ / tarea ___ / versión ___ / propietario ___
+
+Ejemplo Eco · Sirena del muelle / grupo EcoPier / música a 0,35 de la preferencia / mensaje 12 s / ataque hasta 1,5 s
+
+## 1 · Investigación
+Biblioteca y derechos ___
+
+Fundamento ___ / decisión ___ / evidencia pendiente ___
+
+## 2 · Creatividad
+Dos motivos y su significado ___
+
+Fundamento ___ / decisión ___ / evidencia pendiente ___
+
+## 3 · Criterio
+Prioridad y espacio ___
+
+Fundamento ___ / decisión ___ / evidencia pendiente ___
+
+## 4 · Autocrítica
+Colisión entre voz y peligro ___
+
+Fundamento ___ / decisión ___ / evidencia pendiente ___
+
+## 5 · Memoria
+Versión del catálogo y época ___
+
+Fundamento ___ / decisión ___ / evidencia pendiente ___
+
+## 6 · Coherencia
+Evento, mezcla, texto y gesto ___
+
+Fundamento ___ / decisión ___ / evidencia pendiente ___
+
+## 7 · Aprendizaje de errores
+Causa y regresión de doble ataque ___
+
+Fundamento ___ / decisión ___ / evidencia pendiente ___
+
+## 8 · Dirección autónoma
+Responsable del retorno de versión ___
+
+Fundamento ___ / decisión ___ / evidencia pendiente ___
+
+## Relevo
+ID del evento | Productor | Consumidor | Excepción | Recuperación | Caso pendiente
+---|---|---|---|---|---
+___|___|___|___|___|___
+
+No ejecutar pruebas sin la solicitud expresa del usuario.
+</pre></details><details><summary>Acceso.md</summary><pre tabindex="0"># Matriz de acceso
+Proyecto ___ / tarea ___ / versión ___ / propietario ___
+
+Ejemplo Eco · Aviso / texto persistente durante alarma / español e inglés / respaldo inglés / sin animación
+
+## 1 · Investigación
+Barrera y guía pertinente ___
+
+Fundamento ___ / decisión ___ / evidencia pendiente ___
+
+## 2 · Creatividad
+Dos vías equivalentes ___
+
+Fundamento ___ / decisión ___ / evidencia pendiente ___
+
+## 3 · Criterio
+Decisión y esfuerzo requerido ___
+
+Fundamento ___ / decisión ___ / evidencia pendiente ___
+
+## 4 · Autocrítica
+Peor combinación de pantalla e idioma ___
+
+Fundamento ___ / decisión ___ / evidencia pendiente ___
+
+## 5 · Memoria
+Glosario y preferencias vigentes ___
+
+Fundamento ___ / decisión ___ / evidencia pendiente ___
+
+## 6 · Coherencia
+Acción, foco, texto y rescate ___
+
+Fundamento ___ / decisión ___ / evidencia pendiente ___
+
+## 7 · Aprendizaje de errores
+Incidente y caso pendiente ___
+
+Fundamento ___ / decisión ___ / evidencia pendiente ___
+
+## 8 · Dirección autónoma
+Responsable de revisión y reversión ___
+
+Fundamento ___ / decisión ___ / evidencia pendiente ___
+
+## Relevo
+ID del evento | Productor | Consumidor | Excepción | Recuperación | Caso pendiente
+---|---|---|---|---|---
+___|___|___|___|___|___
+
+No ejecutar pruebas sin la solicitud expresa del usuario.
+</pre></details><details><summary>Escenarios.md</summary><pre tabindex="0"># Plan pendiente · Eco
+No ejecutar por defecto. Music.spec.luau y Access.spec.luau son archivos Luau independientes pensados para Lune con require relativo. Cubren solo Policy. La tabla es para una futura sesión autorizada de integración.
+
+Situación | Acción prevista | Resultado esperado
+---|---|---
+Sin archivos | Activar baliza | Texto y estado siguen disponibles
+Audio solo de ambiente | Activar | Baja música y aparece instrucción
+Campana lista a los dos segundos | Esperar | No se reproduce ataque atrasado
+Campana lista al segundo | Mantener señal | Una sola reproducción
+Dos clientes | Activar casi a la vez | Una época compartida
+Entrada tardía al segundo ocho | Entrar en zona | Quedan unos cuatro segundos de texto sin campana
+Sin visibilidad del origen | Interactuar tras una pared | El servidor conserva el estado previo
+Música silenciada | Activar y esperar cierre | Ganancia permanece en cero
+Cambio de volumen | Editar Music durante alarma | Se recupera el nuevo valor
+Sin baliza local | Recibir Signal | Texto disponible sin emisor
+Cambio de cámara | Sustituir cámara activa | Un listener válido sin duplicar señal
+Reaparición | Morir durante alarma | Una sola pantalla y misma época
+Idioma | Pasar de es-MX a en-US durante alerta | Cambia texto y prompt sin repetir audio
+Idioma no cubierto | Usar ja-JP | Respaldo inglés
+Preferencia opaca | Reducir transparencia a cero | Panel opaco
+Texto grande | Usar pantalla vertical estrecha | Texto accesible, registrar si requiere desplazamiento
+Mando | Activar con prompt | Una activación y retorno a movimiento
+Sin movimiento | Activar con reducción habilitada | Sin zoom, vibración de cámara ni parpadeos
+Música lenta en cargar | Iniciar al segundo nueve con ciclo de ocho | Fase inicial aproximada de un segundo
+Reactivación | Volver a activar tras el cierre | Nueva época sin duplicar la anterior
+
+Para documentar después de autorización registrar caso, revisión, entorno, condición, esperado, observado, evidencia, responsable y estado. Ninguna fila tiene resultado observado.
+</pre></details><details><summary>Access.spec.luau</summary><pre tabindex="0">local p = require(&quot;./Policy&quot;)
+local cases = {
+	{99,100,0,true,false,false},
+	{100,100,0,false,true,false},
+	{100,100,0,true,true,true},
+	{101,100,100,true,true,false},
+	{101.5,100,0,true,true,false},
+	{111,100,0,true,true,false},
+	{112,100,0,true,false,false},
+	{112,112,100,true,true,true},
+}
+for i,c in ipairs(cases) do
+	local visible, ring = p.cue(c[1],c[2],c[3],c[4])
+	assert(visible == c[5] and ring == c[6], &quot;cue &quot;..i)
+end
+assert(p.language(&quot;es-MX&quot;) == &quot;es&quot;)
+assert(p.language(&quot;ES_es&quot;) == &quot;es&quot;)
+assert(p.language(&quot;es&quot;) == &quot;es&quot;)
+assert(p.language(&quot;et&quot;) == &quot;en&quot;)
+assert(p.language(&quot;esperanto&quot;) == &quot;en&quot;)
+</pre></details><details><summary>Catalog.luau</summary><pre tabindex="0">local texts = {
+	Idle = {&quot;Pier beacon • Ready&quot;, &quot;Baliza del muelle • Disponible&quot;},
+	Alert = {&quot;Pier siren • Move away from the water&quot;, &quot;Sirena del muelle • Aléjate del agua&quot;},
+	Action = {&quot;Sound alarm&quot;, &quot;Activar alarma&quot;},
+	Pier = {&quot;Pier&quot;, &quot;Muelle&quot;},
+}
+local catalog = Instance.new(&quot;LocalizationTable&quot;)
+catalog.SourceLocaleId = &quot;en&quot;
+local entries = {}
+for key, pair in pairs(texts) do
+	table.insert(entries, {Key=key, Source=pair[1], Context=&quot;&quot;, Example=&quot;Eco&quot;,
+		Values={en=pair[1], es=pair[2]}})
+end
+catalog:SetEntries(entries)
+return function(language, key)
+	local ok, result = pcall(function()
+		return catalog:GetTranslator(language):FormatByKey(key)
+	end)
+	if ok and result ~= &quot;&quot; and result ~= key then return result end
+	local pair = texts[key] or texts.Idle
+	return pair[language == &quot;es&quot; and 2 or 1]
+end
+</pre></details><details><summary>Mix.client.luau</summary><pre tabindex="0">local Players = game:GetService(&quot;Players&quot;)
+local Gui = game:GetService(&quot;GuiService&quot;)
+local Locale = game:GetService(&quot;LocalizationService&quot;)
+local shared = game:GetService(&quot;ReplicatedStorage&quot;):WaitForChild(&quot;Eco&quot;)
+local policy = require(shared:WaitForChild(&quot;Policy&quot;))
+local translate = require(shared:WaitForChild(&quot;Catalog&quot;))
+local player = Players.LocalPlayer
+local screen = Instance.new(&quot;ScreenGui&quot;)
+screen.Name = &quot;Eco&quot;
+screen.ResetOnSpawn = false
+screen.ScreenInsets = Enum.ScreenInsets.CoreUISafeInsets
+screen.Parent = player:WaitForChild(&quot;PlayerGui&quot;)
+local panel = Instance.new(&quot;ScrollingFrame&quot;)
+panel.AnchorPoint = Vector2.new(.5, 0)
+panel.Position = UDim2.fromScale(.5, .04)
+panel.Size = UDim2.fromScale(.9, .24)
+panel.BackgroundColor3 = Color3.fromRGB(13, 25, 40)
+panel.AutomaticCanvasSize = Enum.AutomaticSize.Y
+panel.CanvasSize = UDim2.new()
+panel.ScrollingDirection = Enum.ScrollingDirection.Y
+panel.Parent = screen
+local label = Instance.new(&quot;TextLabel&quot;)
+label.BackgroundTransparency = 1
+label.Position = UDim2.fromOffset(10, 6)
+label.Size = UDim2.new(1, -24, 0, 0)
+label.AutomaticSize = Enum.AutomaticSize.Y
+label.TextWrapped = true
+label.AutoLocalize = false
+label.Font = Enum.Font.GothamMedium
+label.TextSize = 21
+label.TextColor3 = Color3.new(1, 1, 1)
+label.Parent = panel
+local function make(kind, parent)
+	local obj = Instance.new(kind)
+	obj.Parent = parent
+	return obj
+end
+local function connect(source, target)
+	local wire = make(&quot;Wire&quot;, screen)
+	wire.SourceInstance = source
+	wire.TargetInstance = target
+	return wire
+end
+local function sound(key, loop)
+	local audio = make(&quot;AudioPlayer&quot;, screen)
+	audio.Looping = loop
+	local id = shared:GetAttribute(key)
+	if typeof(id) == &quot;string&quot; and id:match(&quot;^rbxassetid://[1-9]%d*$&quot;) then
+		audio.Asset = id
+	end
+	return audio
+end
+local output = make(&quot;AudioDeviceOutput&quot;, screen)
+local music = sound(&quot;MusicAsset&quot;, true)
+local bell = sound(&quot;BellAsset&quot;, false)
+local bed = make(&quot;AudioFader&quot;, screen)
+local fx = make(&quot;AudioFader&quot;, screen)
+bed.Volume, fx.Volume = 0, 0
+connect(music, bed)
+connect(bed, output)
+connect(bell, fx)
+local emitter = Instance.new(&quot;AudioEmitter&quot;)
+emitter.AudioInteractionGroup = &quot;EcoPier&quot;
+emitter:SetDistanceAttenuation({[0]=1,[12]=1,[45]=.35,[90]=0})
+local emitterWire = connect(fx, emitter)
+local listener = Instance.new(&quot;AudioListener&quot;)
+listener.AudioInteractionGroup = &quot;EcoPier&quot;
+local listenerWire = connect(listener, output)
+local function gain(key, fallback)
+	local value = script:GetAttribute(key)
+	return typeof(value) == &quot;number&quot; and value or fallback
+end
+local consumed = 0
+-- Mantener las instancias propias fuera de un objeto que vaya a destruirse.
+local function follow(obj, parent)
+	if obj.Parent == parent then return obj end
+	local ok = pcall(function() obj.Parent = parent end)
+	if ok then return obj end
+	local fresh = Instance.new(obj.ClassName)
+	fresh.AudioInteractionGroup = &quot;EcoPier&quot;
+	if fresh:IsA(&quot;AudioEmitter&quot;) then
+		fresh:SetDistanceAttenuation({[0]=1,[12]=1,[45]=.35,[90]=0})
+		emitterWire.TargetInstance = fresh
+	else
+		listenerWire.SourceInstance = fresh
+	end
+	fresh.Parent = parent
+	return fresh
+end
+local previous = &quot;&quot;
+local tickTime = 0
+local connection = game:GetService(&quot;RunService&quot;).Heartbeat:Connect(function(dt)
+	tickTime += dt
+	if tickTime &lt; .1 then return end
+	tickTime = 0
+	local part = workspace:FindFirstChild(&quot;EcoBeacon&quot;)
+	local camera = workspace.CurrentCamera
+	listener = follow(listener, camera)
+	emitter = follow(emitter, part)
+	local now = workspace:GetServerTimeNow()
+	local at = shared:GetAttribute(&quot;Signal&quot;) or 0
+	local active, play = policy.cue(now, at, consumed, bell.IsReady and part ~= nil and camera ~= nil)
+	local lang = policy.language(script:GetAttribute(&quot;Locale&quot;) or Locale.RobloxLocaleId)
+	local key = active and &quot;Alert&quot; or &quot;Idle&quot;
+	local token = lang .. key
+	if token ~= previous then
+		previous = token
+		label.Text = translate(lang, key)
+		panel.CanvasPosition = Vector2.zero
+	end
+	local prompt = part and part:FindFirstChildOfClass(&quot;ProximityPrompt&quot;)
+	if prompt and prompt:GetAttribute(&quot;EcoLanguage&quot;) ~= lang then
+		prompt.AutoLocalize = false
+		prompt.ActionText = translate(lang, &quot;Action&quot;)
+		prompt.ObjectText = translate(lang, &quot;Pier&quot;)
+		prompt:SetAttribute(&quot;EcoLanguage&quot;, lang)
+	end
+	panel.BackgroundTransparency = .12 * Gui.PreferredTransparency
+	bed.Volume = policy.gain(gain(&quot;Music&quot;, .25), active and .35 or 1)
+	fx.Volume = policy.gain(gain(&quot;Effects&quot;, .6), 1)
+	if play then
+		consumed = at
+		bell.TimePosition = 0
+		bell:Play()
+	elseif not active and bell.IsPlaying then
+		bell:Stop()
+	end
+	local epoch = shared:GetAttribute(&quot;Epoch&quot;)
+	if epoch and music.IsReady and not music.IsPlaying then
+		local position = policy.phase(now, epoch, music.TimeLength)
+		if position then
+			music.TimePosition = position
+			music:Play()
+		end
+	end
+end)
+script.Destroying:Connect(function()
+	connection:Disconnect()
+	emitter:Destroy()
+	listener:Destroy()
+	screen:Destroy()
+end)
+</pre></details><details><summary>Music.spec.luau</summary><pre tabindex="0">local p = require(&quot;./Policy&quot;)
+assert(p.phase(109,100,8) == 1)
+assert(p.phase(98,100,8) == nil)
+assert(p.phase(101,100,0) == nil)
+assert(p.boundary(101,100,96,4,0) == 102.5)
+assert(p.boundary(102.5,100,96,4,.05) == 105)
+assert(p.boundary(102.5,100,0,4,.05) == nil)
+assert(p.intense(false,.7))
+assert(p.intense(true,.4))
+assert(not p.intense(true,.39))
+assert(not p.intense(false,.69))
+assert(p.gain(0,.35)==0)
+assert(p.gain(2,.5)==.5)
+assert(p.gain(0/0,1)==0)
+</pre></details><details><summary>Policy.luau</summary><pre tabindex="0">--!strict
+local Policy = {}
+local function finite(x: number): boolean
+	return x == x and math.abs(x) &lt; math.huge
+end
+
+function Policy.phase(now: number, epoch: number, length: number): number?
+	if not finite(now) or not finite(epoch) or not finite(length)
+		or length &lt;= 0 or now &lt; epoch then return nil end
+	return (now - epoch) % length
+end
+
+function Policy.boundary(now: number, epoch: number, bpm: number, beats: number, margin: number): number?
+	if not finite(bpm) or bpm &lt;= 0 or not finite(beats) or beats &lt; 1 or beats % 1 ~= 0
+		or not finite(margin) or margin &lt; 0 or not finite(now) or not finite(epoch) then return nil end
+	local bar = 60 * beats / bpm
+	return epoch + math.max(0, math.ceil((now + margin - epoch) / bar)) * bar
+end
+
+function Policy.intense(previous: boolean, threat: number): boolean
+	if not finite(threat) then return previous end
+	if previous then return threat &gt;= 0.4 end
+	return threat &gt;= 0.7
+end
+
+function Policy.gain(user: number, duck: number): number
+	if not finite(user) or not finite(duck) then return 0 end
+	return math.clamp(user, 0, 1) * math.clamp(duck, 0, 1)
+end
+
+function Policy.cue(now: number, start: number, consumed: number, ready: boolean): (boolean, boolean)
+	if not finite(start) or start &lt;= 0 or not finite(now) then return false, false end
+	local age = now - start
+	local visible = age &gt;= 0 and age &lt; 12
+	return visible, visible and age &lt; 1.5 and ready and start &gt; consumed
+end
+
+function Policy.language(locale: string): string
+	if string.lower(locale):match(&quot;^es[%_%-]&quot;) or string.lower(locale) == &quot;es&quot; then return &quot;es&quot; end
+	return &quot;en&quot;
+end
+return table.freeze(Policy)
+</pre></details><details><summary>Port.server.luau</summary><pre tabindex="0">--!strict
+-- Sesión ilustrativa. Un único escritor para el tiempo de alerta.
+local channel = game:GetService(&quot;ReplicatedStorage&quot;):WaitForChild(&quot;Eco&quot;)
+local part = Instance.new(&quot;Part&quot;)
+part.Name = &quot;EcoBeacon&quot;
+part.Anchored = true
+part.Size = Vector3.new(2, 6, 2)
+part.Position = Vector3.new(0, 3, -14)
+part.CanCollide = false
+part.Material = Enum.Material.Neon
+part.Color = Color3.fromRGB(255, 182, 54)
+local prompt = Instance.new(&quot;ProximityPrompt&quot;)
+prompt.ActionText = &quot;Signal / Avisar&quot;
+prompt.ObjectText = &quot;Pier / Muelle&quot;
+prompt.MaxActivationDistance = 10
+prompt.RequiresLineOfSight = true
+prompt.Parent = part
+local last = -math.huge
+channel:SetAttribute(&quot;Epoch&quot;, workspace:GetServerTimeNow())
+prompt.Triggered:Connect(function(player)
+	local now = workspace:GetServerTimeNow()
+	if now - last &lt; 12 then return end
+	local actor = player.Character
+	local root = actor and actor:FindFirstChild(&quot;HumanoidRootPart&quot;)
+	local human = actor and actor:FindFirstChildOfClass(&quot;Humanoid&quot;)
+	if not actor or not root or not root:IsA(&quot;BasePart&quot;) or not human or human.Health &lt;= 0 then return end
+	local delta = part.Position - root.Position
+	if delta.Magnitude &gt; 10 then return end
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Exclude
+	params.FilterDescendantsInstances = {actor}
+	local hit = workspace:Raycast(root.Position, delta, params)
+	if hit and hit.Instance ~= part then return end
+	last = now
+	channel:SetAttribute(&quot;Signal&quot;, now)
+	prompt.Enabled = false
+	task.delay(12, function()
+		if part.Parent and last == now then prompt.Enabled = true end
+	end)
+end)
+part.Parent = workspace
+</pre></details><details><summary>default.project.json</summary><pre tabindex="0">{
+  &quot;name&quot;: &quot;Eco&quot;,
+  &quot;tree&quot;: {
+    &quot;$className&quot;: &quot;DataModel&quot;,
+    &quot;ReplicatedStorage&quot;: {
+      &quot;Eco&quot;: {
+        &quot;$className&quot;: &quot;Folder&quot;,
+        &quot;Policy&quot;: {
+          &quot;$path&quot;: &quot;Policy.luau&quot;
+        },
+        &quot;Catalog&quot;: {
+          &quot;$path&quot;: &quot;Catalog.luau&quot;
+        }
+      }
+    },
+    &quot;ServerScriptService&quot;: {
+      &quot;EcoServer&quot;: {
+        &quot;$path&quot;: &quot;Port.server.luau&quot;
+      }
+    },
+    &quot;StarterPlayer&quot;: {
+      &quot;StarterPlayerScripts&quot;: {
+        &quot;EcoClient&quot;: {
+          &quot;$path&quot;: &quot;Mix.client.luau&quot;
+        }
+      }
+    }
+  }
+}
+</pre></details></section></main><script>
+const q=document.getElementById('q'),area=document.getElementById('area')
+function norm(t){return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function filter(){
+ let n=0
+ for(const group of document.querySelectorAll('.chapters')){
+ let visible=0
+ for(const item of group.querySelectorAll('details')){
+ item.hidden=(area.value&&group.id!==area.value)||!norm(item.textContent).includes(norm(q.value.trim()))
+ if(!item.hidden)visible++
+ }
+ group.hidden=!visible;n+=visible
+ }
+ document.getElementById('count').textContent=n+' capítulos'
+}
+function reveal(){let el=document.getElementById(location.hash.slice(1));if(el&&el.closest('.chapters')){q.value='';area.value='';filter();if(el.tagName==='DETAILS')el.open=true;el.scrollIntoView()}}
+q.oninput=area.onchange=filter;window.addEventListener('hashchange',reveal);filter();reveal()
+</script></html>

@@ -1,0 +1,38 @@
+{
+  "models": {
+    "near": {
+      "file": "Near.glb",
+      "triangles": 1200,
+      "instances": 1,
+      "primitives": 1,
+      "materials": 1,
+      "pixels": 16384,
+      "bytes": 60000
+    },
+    "far": {
+      "file": "Far.glb",
+      "triangles": 600,
+      "instances": 1,
+      "primitives": 1,
+      "materials": 1,
+      "pixels": 16384,
+      "bytes": 30000
+    }
+  },
+  "scenes": {
+    "plaza": {
+      "copies": {
+        "near": 4,
+        "far": 8
+      },
+      "maxTriangles": 9600
+    },
+    "horizon": {
+      "copies": {
+        "near": 0,
+        "far": 12
+      },
+      "maxTriangles": 7200
+    }
+  }
+}

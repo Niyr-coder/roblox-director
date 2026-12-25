@@ -1,0 +1,17 @@
+{
+  "name": "roblox-local",
+  "plugins": [
+    {
+      "name": "roblox-director",
+      "source": {
+        "source": "local",
+        "path": "./plugins/roblox-director"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

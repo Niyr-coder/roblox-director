@@ -1,0 +1,90 @@
+<section id="manual-review" hidden><h2 tabindex="-1" id="review-title">Revisar corrección</h2>
+<dl><dt>Cambio registrado</dt><dd id="review-change"></dd><dt>Archivos</dt><dd id="review-files"></dd><dt>Revisión corregida</dt><dd id="review-build"></dd><dt>Qué comprobar</dt><dd id="review-goal"></dd></dl>
+<form id="review-form"><label>Resultado observado <select id="review-result" required><option value="">Elige un resultado</option><option value="conforme">Lo comprobé y funciona · verificar</option><option value="discrepancia">Sigue fallando · reabrir</option></select></label>
+<p><label>Qué observaste en esa revisión<br><textarea id="review-note" required rows="3"></textarea></label></p>
+<p id="review-impact" aria-live="polite"></p><label>Siguiente mejora <select id="review-next"></select></label>
+<p><button type="button" id="review-commit">Guardar decisión en el proyecto</button></p>
+<label>Alternativa por descarga · elegir audit-game.review.json vigente <input type="file" id="review-download" accept=".json,application/json"></label>
+<button type="button" id="review-cancel">Volver al plan</button></form><output aria-live="polite" id="review-message"></output></section>
+<script>
+(()=>{
+const by=id=>document.getElementById(id), items=JSON.parse(by("review-data").textContent);
+let current;
+const text=(id,value)=>by(id).textContent=value;
+function forecast(result){
+ const status=new Map(items.map(i=>[i.id,i.status]));
+ if(result)status.set(current.id,result==="conforme"?"Verificado":"Por corregir");
+ const pending=i=>[...new Set([...i.dependsOn.filter(id=>status.get(id)!=="Verificado"),...i.journalOpen])];
+ const eligible=i=>status.get(i.id)!=="Verificado"&&!(status.get(i.id)==="Corregido · por verificar"&&!i.reviewFix)&&!pending(i).length&&!["blocked","waiting"].includes(i.taskState);
+ const eligibleItems=items.filter(eligible);
+ const count=i=>items.filter(j=>status.get(j.id)!=="Verificado"&&!j.otherBlock&&!["blocked","waiting"].includes(j.taskState)&&!j.journalOpen.includes(i.id)&&pending(j).length===1&&pending(j)[0]===i.id).length;
+ eligibleItems.sort((a,b)=>a.priority.localeCompare(b.priority)||count(b)-count(a)||(a.id<b.id?-1:a.id>b.id?1:0));
+ return {eligibleItems,status,opened:eligibleItems.filter(i=>i.pendingDependencies.length>0).map(i=>i.title)};
+}
+function choices(){
+ const next=by("review-next");next.replaceChildren(new Option("Decidir después",""));
+ const result=by("review-result").value;
+ const f=forecast(result);
+ for(const item of f.eligibleItems){
+ if(f.status.get(item.id)!=="Por corregir")continue;
+ next.add(new Option((item===f.eligibleItems[0]?"Recomendada · ":"")+item.priority+" · "+item.title,item.id))}
+ const first=f.eligibleItems[0];
+ text("review-impact",result?("Si guardas esta decisión · Desbloqueadas: "+(f.opened.join(", ")||"ninguna")+". Siguiente: "+(first?first.priority+" · "+first.title+" ("+f.status.get(first.id)+")":"ninguna elegible")):"");
+}
+function open(item){
+ current=item;by("manual-review").hidden=false;by("review-form").reset();
+ text("review-title",item.title);text("review-change",item.fix.evidence);
+ text("review-files",(item.fix.files||[]).join(", ")||"Consultar la referencia del cambio");
+ text("review-build",item.fix.build);text("review-goal",item.fix.pending||item.criterion);
+ choices();text("review-message","");by("review-title").focus();by("manual-review").scrollIntoView()}
+document.querySelectorAll(".manual-open").forEach(b=>b.onclick=()=>open(items.find(i=>i.id===b.dataset.id)));
+by("review-result").onchange=choices;by("review-cancel").onclick=()=>{by("manual-review").hidden=true};
+function find(rows,item){
+ const matches=rows.filter(r=>r.id===item.id||(!r.id&&r.title===item.title&&r.area===item.area));
+ if(matches.length!==1)throw Error("ID ambiguo o ausente. Actualiza el panel.");
+ const row=matches[0];
+ if(!["Arreglar","Falta"].includes(row.status)||["area","title","priority","source","action"].some(k=>row[k]!==item[k])||(row.criterion||"Revisar la condición descrita en el hallazgo sobre la revisión corregida.")!==item.criterion||["verification","handoff"].some(k=>JSON.stringify(row[k]??null)!==JSON.stringify(item[k]??null))||JSON.stringify(row.fix??null)!==JSON.stringify(item.reviewFix??null))throw Error("La revisión cambió. Actualiza el panel antes de continuar.");
+ return row;
+}
+async function prepare(file){
+ if(file.name!=="audit-game.review.json"||file.size>512000)throw Error("Selecciona la revisión vigente de este proyecto.");
+ const raw=await file.text(),rows=JSON.parse(raw.replace(/^\uFEFF/,""));
+ if(!Array.isArray(rows))throw Error("Formato de revisión desconocido.");
+ const result=by("review-result").value,evidence=by("review-note").value.trim();
+ if(!["conforme","discrepancia"].includes(result)||!evidence)throw Error("Indica el resultado y la observación de tu comprobación.");
+ const scope=rows.filter(r=>["Arreglar","Falta"].includes(r.status));
+ if(scope.length!==items.length)throw Error("Cambió el plan de mejoras. Actualiza el panel.");
+ for(const item of items){
+ const row=find(rows,item);
+ if(JSON.stringify([...new Set(row.dependsOn||[])].sort())!==JSON.stringify([...item.dependsOn].sort()))throw Error("Las dependencias cambiaron. Actualiza el panel.");
+ }
+ const prediction=forecast(result);
+ const impact={opened:prediction.opened,next:prediction.eligibleItems[0]?.title||null};
+ const row=find(rows,current), next=items.find(i=>i.id===by("review-next").value), selected=next?find(rows,next):null;
+ if(row.verification)(row.verificationHistory??=[]).push(row.verification);
+ row.id=current.id;row.verification={build:current.fix.build,evidence,result,at:new Date().toISOString(),origin:"manual",impact};
+ if(row.handoff)row.handoff.selected=false;
+ if(next){
+ for(const r of rows)if(r.handoff)r.handoff.selected=false;
+ const reusable=next.id!==current.id&&selected.handoff?.source===next.source&&selected.handoff?.action===next.action&&selected.handoff?.criterion===next.criterion;
+ selected.id=next.id;selected.handoff={selected:true,step:reusable?selected.handoff.step:0,notes:reusable?selected.handoff.notes:[],owner:next.owner,savedAt:new Date().toISOString(),source:next.source,action:next.action,criterion:next.criterion};
+ }
+ return {raw,json:JSON.stringify(rows,null,2)+"\n",result,next,impact};
+}
+function valid(){return by("review-form").reportValidity()}
+by("review-commit").onclick=async()=>{try{
+ if(!valid())return;
+ if(!window.showOpenFilePicker)throw Error("Usa la opción de descarga.");
+ const [handle]=await window.showOpenFilePicker({multiple:false});
+ const c=await prepare(await handle.getFile());
+ if(await(await handle.getFile()).text()!==c.raw)throw Error("Archivo modificado durante la edición.");
+ const writer=await handle.createWritable();await writer.write(c.json);await writer.close();
+ text("review-message",(c.result==="conforme"?"Verificada":"Reabierta")+" · "+current.fix.build+(c.next?" · Siguiente: "+c.next.title:"")+". Desbloqueadas: "+(c.impact.opened.join(", ")||"ninguna")+". Recomendación: "+(c.impact.next||"ninguna")+". Actualiza /audit-game para refrescar los paneles.");
+}catch(e){text("review-message",e.message)}};
+by("review-download").onchange=async e=>{try{
+ if(!valid()||!e.target.files[0])return;const c=await prepare(e.target.files[0]);
+ const url=URL.createObjectURL(new Blob([c.json],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="audit-game.review.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+ text("review-message","Descarga preparada. Sustituye el archivo seleccionado y actualiza /audit-game.");
+}catch(err){text("review-message",err.message)}finally{e.target.value=""}};
+})();
+</script>

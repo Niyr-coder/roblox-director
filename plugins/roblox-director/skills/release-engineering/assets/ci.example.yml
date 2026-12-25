@@ -1,0 +1,31 @@
+name: PrismaPulse offline
+on:
+  workflow_dispatch:
+    inputs:
+      previous:
+        description: Previous reviewed revision
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: prisma-qa-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  local:
+    if: github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, Windows, prisma-ephemeral]
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build and review without publishing
+        shell: pwsh
+        env:
+          PREVIOUS_REVISION: ${{ inputs.previous }}
+          PYTHONUTF8: '1'
+        run: |
+          python -B plugins/roblox-director/skills/release-engineering/scripts/ci.py --out "build/$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT" --revision "$env:GITHUB_SHA" --rollback "$env:PREVIOUS_REVISION"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Get-Content "build/$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT/review.json"

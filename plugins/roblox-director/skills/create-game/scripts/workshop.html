@@ -1,0 +1,83 @@
+<section id="workshop" hidden aria-labelledby="work-title">
+<style>#workshop{padding:20px;background:#fff;border:2px solid #267466;border-radius:12px;margin:16px 0}#workshop label{display:block;margin:12px 0}#workshop input:not([type=file]),#workshop textarea{box-sizing:border-box;width:100%;padding:9px;font:inherit}#workshop button,.choose-fix{font:inherit;cursor:pointer;padding:8px 13px;margin:5px 5px 0 0}#workshop output{display:block;font-weight:bold;margin-top:10px}</style>
+<h2 id="work-title" tabindex="-1">Trabajar en una mejora</h2>
+<p id="work-owner"></p><p id="work-step"></p><h3 id="work-heading"></h3><p id="work-prompt"></p>
+<button type="button" id="work-copy">Preparar encargo para el especialista</button><textarea id="work-brief" readonly hidden aria-label="Encargo para el especialista"></textarea><label id="work-notes-label">Notas del paso<textarea id="work-notes" rows="3"></textarea></label>
+<div id="work-finish" hidden>
+<label>Revisión corregida<input id="work-build"></label>
+<label>Evidencia del cambio aplicado<textarea id="work-proof" rows="2" placeholder="Archivo, función y cambio realizado"></textarea></label>
+<p>Selecciona audit-game.review.json de este proyecto. El panel incorporará la corrección a esa revisión y conservará los demás hallazgos.</p>
+<button type="button" id="work-save">Guardar corrección en el proyecto</button>
+<label>Alternativa por descarga · seleccionar el archivo vigente<input type="file" id="work-file" accept=".json,application/json"></label>
+</div>
+<button type="button" id="work-back">Anterior</button><button type="button" id="work-next">Continuar</button><button type="button" id="work-pause">Elegir esta mejora para «continúa» y guardar avance</button><label>Guardar avance por descarga<input type="file" id="work-checkpoint-file" accept=".json,application/json"></label><button type="button" id="work-close">Volver al plan</button>
+<output aria-live="polite" id="work-msg"></output></section>
+<script>
+(()=>{
+const get=id=>document.getElementById(id), box=get("workshop"), db=JSON.parse(get("work-data").textContent);
+const storage="director.improvement.v1:"+location.pathname.replace(/(?:DirectorPlan\/Recorrido|AuditoriaJuego)\.html$/i,"");
+let memory={};try{memory=JSON.parse(localStorage.getItem(storage)||"{}")||{}}catch{}
+let active=null,draft=null;
+const tell=t=>get("work-msg").textContent=t;
+function persist(){try{localStorage.setItem(storage,JSON.stringify(memory))}catch{tell("El navegador conserva el borrador durante esta apertura.")}}
+function show(){
+ get("work-brief").hidden=true; const k=draft.step;box.hidden=false;
+ get("work-title").textContent=active.title;
+ get("work-owner").textContent="Especialista responsable · "+active.owner+"　|　"+active.priority+"　|　"+active.area;
+ get("work-step").textContent="Paso "+(k+1)+" de 4";
+ get("work-heading").textContent=["Delimitar el hallazgo","Preparar el cambio","Aplicar la corrección","Registrar y dejar pendiente de verificar"][k];
+ get("work-prompt").textContent=[active.source+" · Describe el síntoma y el alcance que conservarás.",active.guidance+" Criterio de aceptación: "+active.criterion,active.action+" · Lleva este encargo al especialista y apunta qué archivo o decisión cambió. El paso requiere una corrección real.", "Registra la revisión y el artefacto corregido. La verificación queda pendiente."][k];
+ get("work-notes-label").hidden=k===3;get("work-notes").value=draft.notes[k]||"";
+ get("work-finish").hidden=k!==3;get("work-next").hidden=k===3;get("work-back").disabled=k===0;
+ get("work-build").value=draft.build||"";get("work-proof").value=draft.proof||"";
+}
+function choose(id){active=db.find(i=>i.id===id);if(!active)return;
+ const signature=JSON.stringify([active.title,active.action,active.source,active.criterion,active.fix,active.verification,active.handoff]);
+ draft=memory[id];if(!draft||draft.signature!==signature){const same=active.handoff?.source===active.source&&active.handoff?.action===active.action&&active.handoff?.criterion===active.criterion;draft={signature,step:same?active.handoff.step:0,notes:same?[...active.handoff.notes]:[]};memory[id]=draft}
+ memory.$selected=id;persist();show();tell("");box.scrollIntoView({block:"start"});get("work-title").focus()}
+document.querySelectorAll(".choose-fix").forEach(b=>b.onclick=()=>choose(b.dataset.id));
+get("work-copy").onclick=()=>{const field=get("work-brief");field.value=[active.owner+" · "+active.title,active.source,active.action,"Aceptar cuando: "+active.criterion,...draft.notes.filter(Boolean),"Documentar archivo y revisión corregida. Verificación pendiente."].join("\n");field.hidden=false;field.focus();field.select();tell("Encargo seleccionado para copiar al asistente del proyecto.")};
+get("work-notes").oninput=e=>{draft.notes[draft.step]=e.target.value;persist()};
+for(const [id,key] of [["work-build","build"],["work-proof","proof"]])get(id).oninput=e=>{draft[key]=e.target.value;persist()};
+get("work-next").onclick=()=>{if(!draft.notes[draft.step]?.trim()){tell("Anota el resultado de este paso para el relevo.");return}draft.step++;persist();show();tell("")};
+get("work-back").onclick=()=>{draft.step--;persist();show();tell("")};
+get("work-close").onclick=()=>{box.hidden=true;delete memory.$selected;persist();document.getElementById("mejoras").scrollIntoView()};
+async function updated(file,pause=false){
+ if(file.name!=="audit-game.review.json"||file.size>512000)throw Error("Selecciona el archivo de revisión vigente.");
+ const raw=await file.text(), rows=JSON.parse(raw.replace(/^\uFEFF/,""));if(!Array.isArray(rows))throw Error("Formato de revisión inesperado.");
+ const found=rows.filter(r=>r.id===active.id||(!r.id&&r.area===active.area&&r.title===active.title));
+ if(found.length!==1)throw Error("El hallazgo cambió. Actualiza el panel.");
+ const r=found[0];if(["area","title","source","action","priority"].some(k=>r[k]!==active[k])||!["Falta","Arreglar"].includes(r.status)||(r.criterion||"Revisar la condición descrita en el hallazgo sobre la revisión corregida.")!==active.criterion||JSON.stringify(r.fix||null)!==JSON.stringify(active.reviewFix||null)||JSON.stringify(r.verification||null)!==JSON.stringify(active.verification||null))throw Error("La revisión cambió. Regenera el panel antes de guardar.");
+ if(JSON.stringify(r.handoff||null)!==JSON.stringify(active.handoff||null))throw Error("Hay un relevo más reciente. Actualiza el panel.");
+ if(pause){
+    r.id=active.id;
+    for(const other of rows)if(other.handoff)other.handoff.selected=false;
+    r.handoff={selected:true,step:draft.step,notes:[...draft.notes],owner:active.owner,savedAt:new Date().toISOString(),source:r.source,action:r.action,criterion:active.criterion};
+    return {raw,text:JSON.stringify(rows,null,2)+"\n",handoff:r.handoff};
+ }
+ delete r.handoff;
+ const build=draft.build?.trim(),evidence=draft.proof?.trim();if(!build||!evidence)throw Error("Indica revisión y evidencia del cambio aplicado.");
+ if(r.verification){(r.verificationHistory??=[]).push(r.verification);delete r.verification}
+ if(r.fix)(r.fixHistory??=[]).push(r.fix);
+ r.id=active.id;r.fix={build,evidence,at:new Date().toISOString()};r.repairSteps=[...draft.notes];r.specialist=active.owner;
+ return {raw,text:JSON.stringify(rows,null,2)+"\n"}}
+function finished(msg){tell(msg);get("work-heading").textContent="Corrección documentada · verificación pendiente"}
+async function saveProject(pause){try{
+ if(!window.showOpenFilePicker)throw Error("Usa la alternativa por descarga de este panel.");
+ const [handle]=await window.showOpenFilePicker({multiple:false});const change=await updated(await handle.getFile(),pause);
+ if(await (await handle.getFile()).text()!==change.raw)throw Error("Archivo modificado durante la edición.");
+ const writer=await handle.createWritable();await writer.write(change.text);await writer.close();
+ if(pause){active.handoff=change.handoff;tell("Relevo guardado en el proyecto. Refresca el panel al cambiar de cliente.");return}
+ finished("Corrección guardada. Refresca /audit-game para actualizar ambos paneles.");
+}catch(e){tell(e.message)}};
+get("work-save").onclick=()=>saveProject(false);
+get("work-pause").onclick=()=>saveProject(true);
+async function download(e,pause){try{const file=e.target.files[0];if(!file)return;const change=await updated(file,pause);
+ const url=URL.createObjectURL(new Blob([change.text],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download="audit-game.review.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+ tell("Copia preparada. Sustituye la revisión seleccionada por la descarga y refresca /audit-game.");}catch(err){tell(err.message)}finally{e.target.value=""}};
+get("work-file").onchange=e=>download(e,false);
+get("work-checkpoint-file").onchange=e=>download(e,true);
+const recent=db.filter(i=>i.handoff&&i.handoff.selected!==false&&i.handoff.source===i.source&&i.handoff.action===i.action&&i.handoff.criterion===i.criterion).sort((a,b)=>String(b.handoff.savedAt).localeCompare(String(a.handoff.savedAt)))[0];
+if(memory.$selected&&db.some(i=>i.id===memory.$selected))choose(memory.$selected);else if(recent)choose(recent.id);
+})();
+</script>

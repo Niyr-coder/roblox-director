@@ -1,0 +1,595 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Deriva · Roblox Director 0.27</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f6f3e9;color:#162d39;font:17px/1.56 system-ui;width:min(1110px,92vw)}header,nav,.line{display:flex;gap:15px;flex-wrap:wrap;align-items:center}header{padding:24px 0;justify-content:space-between;font-size:15px}a{color:#005d5a;text-underline-offset:4px}h1,h2,h3,p{margin:0 0 15px}h1,h2{line-height:1.07;letter-spacing:-.045em}h1{font-size:clamp(56px,8vw,96px)}h2{font-size:clamp(30px,4vw,46px);max-width:28ch}section{margin:46px 0}.hero{background:#132f3c;color:#fff5db;border-radius:22px;padding:clamp(24px,5vw,58px);display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}.tag{color:#ffa985;letter-spacing:.09em;font:bold 14px monospace}.flow div{border-left:3px solid #78e0c4;padding:9px 18px;margin-bottom:8px;background:#1e414c}.flow b{color:#a1e9d9}.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{padding:22px;background:white;border-radius:15px}.card h3{margin-top:0}.card a{display:block;margin:8px 0}b{color:#005d5a}p{max-width:79ch}details{border-top:1px solid #b9c5c6;padding:16px 0;overflow-wrap:anywhere}summary{cursor:pointer;font-size:19px;font-weight:650}h3{margin-top:24px}aside{background:#e0ece5;padding:14px 18px;margin:12px 0;border-radius:10px;max-width:85ch}input,select{font:inherit;border-radius:10px;padding:10px 14px;background:white;color:inherit;max-width:100%;border:1px solid #7e939b}pre{background:#102935;color:#e0f5f3;white-space:pre;overflow:auto;padding:18px;border-radius:12px;font:14px/1.6 monospace;max-height:70vh}details a{font-size:15px}footer{padding:24px 0 48px}:focus-visible{outline:3px solid #c6522c;outline-offset:3px}
+@media(max-width:750px){.hero,.cards{grid-template-columns:1fr}nav{gap:11px}.line{align-items:stretch}section{margin:32px 0}}
+</style>
+<header><strong>ROBLOX DIRECTOR　/　0.27</strong><nav><a href="#story">33 · Misiones</a><a href="#world">34 · Mundos</a><a href="#source">Código y casos</a></nav></header>
+<main><div class="hero"><div><p class="tag">CUADERNO DE PRODUCCIÓN　/　33 + 34</p><h1>Deriva</h1><p>Una batería, dos destinos. ¿Cómo cambia la historia si el jugador elige la clínica y el mapa cambia en cada expedición?</p><p class="tag">24 CAPÍTULOS　/　96 CASOS PROPUESTOS</p></div>
+<div class="flow"><div>01　Vera ofrece la batería</div><div>02　El jugador elige flota o clínica</div><div>03　El servidor reconoce la reparación</div><div>04　Vera recuerda la elección</div></div></div>
+<section><h2>Del guion al recorrido</h2><p>Empieza por <a href="#Q06">los estados</a> y <a href="#W07">la ruta</a>. El mundo se comparte. El progreso es individual y dura una sesión. Los capítulos también plantean extensiones para producción.</p><p>Investiga la fuente y sus límites. Propón alternativas. Elige con un criterio explícito. Expón la objeción más fuerte. Recupera la memoria vigente. Resuelve incompatibilidades entre áreas. Convierte los errores en casos de regresión pendientes. Avanza solo dentro del alcance autorizado.</p></section>
+<section><h2>Biblioteca · 64 fuentes</h2><p>Los casos quedan sin ejecutar. Los valores de diseño son ejemplos. Las experiencias públicas se usan para observación, sin atribuirles algoritmos internos.</p><div class="line"><input id="q" type="search" placeholder="Buscar puente, rama, clima…" aria-label="Buscar"><select id="area" aria-label="Especialidad"><option value="">Ambas especializaciones</option><option value="story">33 · Misiones</option><option value="world">34 · Mundos</option></select><output id="count" aria-live="polite"></output></div></section>
+<section class="chapters" id="story"><h2>33 · Narrative Design, Quest Systems &amp; Dialogue Engineering</h2><details id="Q01"><summary>Q01 · Promesa, género y verbo narrativo</summary><h3>Fantasía</h3><p>Completa «soy…, hago…, cambia…» antes de escribir diálogo. En Deriva eres responsable de una batería y decides a quién orientar. Si ambos destinos ofrecen idéntica información, la elección queda reducida a distancia.</p><aside><b>Caso propuesto · </b>Quitar la introducción y pedir al lector que identifique a quién ayuda.</aside><h3>Género</h3><p>Para exploración estudia los hitos visibles de Expedition Antarctica. Para un RPG como World Zero analiza cómo distinguir objetivo de combate y destino. Son preguntas de observación de experiencias públicas, sin inferir su tecnología.</p><aside><b>Caso propuesto · </b>Redactar dos versiones de la misma misión cambiando orientación por defensa e identificar la habilidad aprendida.</aside><h3>Tutorial</h3><p>Introduce un verbo en una situación recuperable. Muestra la estación apagada antes de explicar su función y reserva el vocabulario del mundo para después del primer éxito.</p><aside><b>Caso propuesto · </b>Salir del diálogo inicial debe dejar una forma clara de retomarlo.</aside><h3>Ritmo</h3><p>Dibuja la secuencia decidir, cruzar, confirmar, volver. El regreso necesita una pregunta abierta o un cambio perceptible. Si solo añade tiempo, ofrece cierre remoto cuando el relato lo permita.</p><aside><b>Caso propuesto · </b>Imaginar el camino de vuelta sin audio y localizar la información nueva.</aside><p><a href="https://create.roblox.com/docs/production/game-design/introduction-to-quest-design">Roblox · Diseño de misiones</a> · <a href="https://create.roblox.com/docs/production/game-design/onboarding">Roblox · Tutoriales</a> · <a href="https://www.gamedeveloper.com/design/an-iterative-approach-to-quest-design">Game Developer · Iteración de misiones</a> · <a href="https://www.roblox.com/games/2693023319/Expedition-Antarctica">Expedition Antarctica</a> · <a href="https://www.roblox.com/games/2727067538/World-Zero-Anime-RPG">World Zero</a></p></details><details id="Q02"><summary>Q02 · Lore, facciones y narrativa ambiental</summary><h3>Canon</h3><p>Separa hechos inmutables, rumores y conocimiento del jugador. «Queda una batería» es una regla local del encargo. Tratarla como inventario mundial contradice la posibilidad de elecciones simultáneas.</p><aside><b>Caso propuesto · </b>Dos jugadores eligen destinos opuestos sin agotar el recurso del otro.</aside><h3>Facciones</h3><p>Define necesidad, aportación, coste y límite moral por grupo. Una clínica pide luz para atracar y la flota para regresar. Explica la incertidumbre sin inventar víctimas como castigo oculto.</p><aside><b>Caso propuesto · </b>Una línea posterior debe recordar el beneficio elegido y reconocer la alternativa.</aside><h3>Composición</h3><p>Distribuye pista lejana, confirmación intermedia y detalle cercano. Usa silueta de mástil y patrón de bandas además del color. Reserva el texto pequeño para información opcional.</p><aside><b>Caso propuesto · </b>Con niebla y escala de grises aún se distinguen los destinos previstos.</aside><h3>Ambientación</h3><p>En una isla habitada deriva desgaste, mercancía y señalética de las rutas de trabajo. Marca como opcionales los objetos de historia que pueden desaparecer con streaming.</p><aside><b>Caso propuesto · </b>Retirar el almacén decorativo conserva la pista imprescindible en el diario.</aside><p><a href="https://emshort.blog/2019/11/29/storylets-you-want-them/">Emily Short · Storylets</a> · <a href="https://gdcvault.com/play/1023867/The-Living-World-of-The">GDC · Mundo vivo</a> · <a href="https://www.roblox.com/games/2693023319/Expedition-Antarctica">Expedition Antarctica</a> · <a href="https://www.roblox.com/games/4872321990/Islands">Islands</a></p></details><details id="Q03"><summary>Q03 · Voces, personajes y memoria del NPC</summary><h3>Voz</h3><p>Ficha de Vera propuesta. Mecánica de guardia, habla en verbos cortos y evita explicar lo que el jugador ve. Cambia «proceda a la reparación» por «Gira la llave cuando veas el muelle».</p><aside><b>Caso propuesto · </b>Intercambiar líneas entre Vera y un aprendiz y detectar qué léxico los distingue.</aside><h3>Conocimiento</h3><p>Cada intervención declara hechos necesarios y momento de adquisición. Una reparación observada por el servidor puede habilitar informe. Acercarse al destino no basta.</p><aside><b>Caso propuesto · </b>Al volver antes de activar la baliza Vera da una pista sin anticipar el final.</aside><h3>Prioridad</h3><p>Ordena interrupciones por urgencia, relevancia y antigüedad. Una alarma desplaza el saludo y guarda la intención de conversación con caducidad. Descarta saludos vencidos.</p><aside><b>Caso propuesto · </b>Cerrar la alarma una vez completada la misión no recupera una oferta vieja.</aside><h3>Reacción</h3><p>Relaciona gesto, subtítulo y pausa con el estado vigente. Si falta la animación, libera el control y permite avanzar mediante texto. Guarda el ID de línea para reanudar.</p><aside><b>Caso propuesto · </b>Cambiar de personaje a mitad de frase cancela el gesto anterior.</aside><p><a href="https://emshort.blog/2019/11/29/storylets-you-want-them/">Emily Short · Storylets</a> · <a href="https://docs.yarnspinner.dev/write-yarn-scripts/scripting-fundamentals/lines-nodes-and-options">Yarn Spinner · Nodos y opciones</a> · <a href="https://docs.yarnspinner.dev/write-yarn-scripts/scripting-fundamentals/smart-variables">Yarn Spinner · Variables</a> · <a href="https://create.roblox.com/docs/production/publishing/accessibility">Roblox · Accesibilidad</a></p></details><details id="Q04"><summary>Q04 · Diálogos y grafos de decisiones</summary><h3>Nodos</h3><p>Separa ID estable, hablante, clave de texto, opciones y salida. Cada arista lleva condición y destino. Mantén acciones persistentes en el servidor fuera de los callbacks de presentación.</p><aside><b>Caso propuesto · </b>Una traducción modificada conserva la arista y el identificador.</aside><h3>Elección</h3><p>Presenta acciones con verbos y sujeto explícito. «Guiar a la flota» y «Señalizar la clínica» anticipan consecuencias. Si la elección consume algo escaso, indica cuándo queda fijada.</p><aside><b>Caso propuesto · </b>Volver atrás antes de confirmar no debe gastar el recurso.</aside><h3>Ciclos</h3><p>Una rueda de preguntas admite repetición voluntaria con salida permanente. Para saltos automáticos exige un límite de pasos y devuelve el control si no hay destino válido.</p><aside><b>Caso propuesto · </b>Dos nodos automáticos que se remiten mutuamente terminan en salida de recuperación.</aside><h3>Interrupción</h3><p>Vincula cada vista a una conversación y una revisión. Al cerrar desconecta entradas y descarta efectos visuales antiguos. Si llegó una confirmación válida, conserva el estado actualizado.</p><aside><b>Caso propuesto · </b>Una respuesta tardía actualiza el diario sin abrir de nuevo el modal.</aside><p><a href="https://github.com/inkle/ink/blob/master/Documentation/WritingWithInk.md">Inkle · Writing with ink</a> · <a href="https://docs.yarnspinner.dev/write-yarn-scripts/scripting-fundamentals/lines-nodes-and-options">Yarn Spinner · Nodos y opciones</a> · <a href="https://docs.yarnspinner.dev/write-yarn-scripts/scripting-fundamentals/smart-variables">Yarn Spinner · Variables</a> · <a href="https://gdcvault.com/play/1027048/-Disco-Elysium-Meaningless-Choices">GDC · Elecciones de Disco Elysium</a></p></details><details id="Q05"><summary>Q05 · Consecuencias, ramas y reconvergencia</summary><h3>Coste de autoría</h3><p>Enumera líneas, planos, objetivos y estados únicos por rama. Dos rutas que regresan a Vera pueden compartir navegación y conservar cierres diferentes. Presupuesta también traducción y mantenimiento.</p><aside><b>Caso propuesto · </b>Retirar una variante secundaria deja comprensible el cierre principal.</aside><h3>Alcance</h3><p>Distingue consecuencias expresivas, mecánicas y mundiales. Una frase personal es adecuada si la oferta promete reconocimiento. Prometer una ruta permanente exige conservar el cambio.</p><aside><b>Caso propuesto · </b>El resumen final describe exactamente el efecto otorgado.</aside><h3>Reconvergencia</h3><p>Fusiona estados por el próximo verbo común y conserva el hecho que distingue la decisión. En report hacen falta tanto la fase como la rama para elegir el texto.</p><aside><b>Caso propuesto · </b>Dos informes en la misma fase producen respuestas distintas según destino.</aside><h3>Fracaso útil</h3><p>Ante una derrota ofrece rescate, pista o ruta de coste conocido. Decide qué persiste al reaparecer. Evita repetir una conversación larga por una caída después de decidir.</p><aside><b>Caso propuesto · </b>Una caída después de reparar conserva el informe pendiente.</aside><p><a href="https://emshort.blog/2019/11/29/storylets-you-want-them/">Emily Short · Storylets</a> · <a href="https://github.com/inkle/ink/blob/master/Documentation/WritingWithInk.md">Inkle · Writing with ink</a> · <a href="https://gdcvault.com/play/1027048/-Disco-Elysium-Meaningless-Choices">GDC · Elecciones de Disco Elysium</a> · <a href="https://gdcvault.com/play/1023867/The-Living-World-of-The">GDC · Mundo vivo</a></p></details><details id="Q06"><summary>Q06 · Objetivos, prerrequisitos y estados</summary><h3>Dependencias</h3><p>Dibuja un grafo de requisitos obligatorios y alternativas. Para «A o B» basta una ruta disponible. Para «A y B» reserva recursos compatibles. Identifica dependencias mutuas sin acceso inicial.</p><aside><b>Caso propuesto · </b>Una llave obtenida exclusivamente tras su propia puerta bloquea la propuesta.</aside><h3>Máquina de estados</h3><p>Oferta acepta destino, activa admite reparación, informe permite cierre y terminada solo consulta. El servidor calcula el siguiente estado con identidad, mundo, fase y revisión actuales.</p><aside><b>Caso propuesto · </b>Informar desde oferta deja intacta la revisión.</aside><h3>Contadores</h3><p>Para reunir tres piezas distintas registra IDs de objetos aceptados y deriva el total. Para mantener una posición suma intervalos válidos del reloj de servidor y define si salir reinicia el tiempo.</p><aside><b>Caso propuesto · </b>Reenviar la misma pieza dos veces suma una sola unidad.</aside><h3>Interacción</h3><p>Un indicador de proximidad comunica una posibilidad. Antes de cambiar estado comprueba personaje vivo, posición, distancia, visibilidad y destino asignado. Limita frecuencia y devuelve una razón recuperable.</p><aside><b>Caso propuesto · </b>Activar desde otra plataforma tras una reaparición deja el objetivo disponible.</aside><p><a href="https://create.roblox.com/docs/production/game-design/introduction-to-quest-design">Roblox · Diseño de misiones</a> · <a href="https://www.gamedeveloper.com/design/an-iterative-approach-to-quest-design">Game Developer · Iteración de misiones</a> · <a href="https://create.roblox.com/docs/ui/proximity-prompts">Roblox · Proximidad</a> · <a href="https://create.roblox.com/docs/scripting/security/client-server-boundary">Roblox · Seguridad</a> · <a href="https://create.roblox.com/docs/scripting/events/remote">Roblox · Remotos</a></p></details><details id="Q07"><summary>Q07 · Misiones secundarias, dinámicas y repetibles</summary><h3>Historias breves</h3><p>Modela episodios como condiciones, contenido y efectos. Filtra primero lo elegible, prioriza urgencia y evita repeticiones recientes. Deja una actividad base si el conjunto está vacío.</p><aside><b>Caso propuesto · </b>Sin facción desbloqueada aparece una tarea neutral.</aside><h3>Encargos generados</h3><p>Selecciona verbo y objetivo con etiquetas compatibles y ruta disponible. Calcula dificultad según trayecto, riesgo y retorno. Fija el destino una vez aceptado.</p><aside><b>Caso propuesto · </b>Si el evento cambia de zona, el contrato vigente conserva una solución.</aside><h3>Repetición</h3><p>Usa una clave de periodo calculada en servidor. Separa cuota diaria, progreso de campaña y recompensa de temporada. Publica la hora y política de gracia.</p><aside><b>Caso propuesto · </b>Aceptar antes del cambio diario y terminar después aplica una única ventana documentada.</aside><h3>Variedad</h3><p>Para una mazmorra como referencia de diseño, alterna explorar, proteger y evacuar. Mide qué decisiones cambian, pues sustituir solo el nombre del enemigo conserva la rutina.</p><aside><b>Caso propuesto · </b>Dos encargos consecutivos exigen decisiones espaciales distintas.</aside><p><a href="https://create.roblox.com/docs/production/game-design/introduction-to-quest-design">Roblox · Diseño de misiones</a> · <a href="https://create.roblox.com/docs/production/game-design/season-pass-design">Roblox · Temporadas</a> · <a href="https://emshort.blog/2019/11/29/storylets-you-want-them/">Emily Short · Storylets</a> · <a href="https://create.roblox.com/docs/production/configs">Roblox · Configuración</a> · <a href="https://www.roblox.com/games/2414851778/Dungeon-Quest-RPG-Adventure">Dungeon Quest</a></p></details><details id="Q08"><summary>Q08 · Cooperación y atribución de crédito</summary><h3>Propiedad</h3><p>Distingue actor, grupo, instancia y beneficiario. Deriva comparte terreno y mantiene progresión personal. Para una expedición cooperativa crea ID de intento y listado de participación.</p><aside><b>Caso propuesto · </b>Un jugador que abandona el grupo no hereda contribución del siguiente intento.</aside><h3>Contribución</h3><p>Registra acciones de apoyo, transporte y rescate además del último golpe. Define ventana de actividad y mínimo accesible. Evalúa desconexiones breves antes de cerrar reparto.</p><aside><b>Caso propuesto · </b>Quien transporta la batería recibe crédito aunque otro pulse el interruptor.</aside><h3>Decisión colectiva</h3><p>Explica quién decide, plazo y desempate. Una votación puede determinar la ruta del barco mientras cada diario conserva su opinión. Ante falta de votos prepara ruta segura.</p><aside><b>Caso propuesto · </b>Salida del líder durante empate deriva en una decisión definida.</aside><h3>Viaje</h3><p>Guarda el intento autorizado en origen y recupera los hechos desde servidor en destino. Usa el identificador de traslado como correlación. Prepara reentrada individual para grupos separados.</p><aside><b>Caso propuesto · </b>Una llegada parcial conserva plazas hasta vencer la reserva.</aside><p><a href="https://create.roblox.com/docs/scripting/security/client-server-boundary">Roblox · Seguridad</a> · <a href="https://create.roblox.com/docs/scripting/events/remote">Roblox · Remotos</a> · <a href="https://create.roblox.com/docs/cloud-services/data-stores/player-data-purchasing">Roblox · Datos y sesiones</a> · <a href="https://create.roblox.com/docs/projects/teleport">Roblox · Viajes</a> · <a href="https://create.roblox.com/docs/projects/client-server">Roblox · Modelo cliente y servidor</a></p></details><details id="Q09"><summary>Q09 · Campañas, capítulos y continuidad</summary><h3>Arco</h3><p>Divide campaña en promesa, cambio de interpretación y resolución jugable. Reutiliza el verbo inicial con mayor responsabilidad. Tras guiar un barco, el jugador puede diseñar una cadena de señales.</p><aside><b>Caso propuesto · </b>El último capítulo exige una habilidad practicada antes.</aside><h3>Resumen</h3><p>Genera el recordatorio con hechos confirmados, último hito y próximo verbo. Oculta desenlaces de otras ramas. Incluye ubicación y vía de recuperación.</p><aside><b>Caso propuesto · </b>Un regreso en informe señala a Vera y recuerda a quién se ayudó.</aside><h3>Caducidad</h3><p>Separa la historia indispensable del contenido temporal. Conserva una recapitulación o sustituto cuando termina la temporada. Distingue recompensa exclusiva de requisito de acceso.</p><aside><b>Caso propuesto · </b>Un jugador nuevo alcanza el capítulo posterior sin evento antiguo.</aside><h3>Versiones</h3><p>Ancla cada intento a una revisión narrativa. Si cambia el orden de escenas, migra por significado del hito y conserva decisiones previas.</p><aside><b>Caso propuesto · </b>Insertar una escena antes del cierre no vuelve a pedir la batería.</aside><p><a href="https://create.roblox.com/docs/production/game-design/onboarding">Roblox · Tutoriales</a> · <a href="https://create.roblox.com/docs/production/game-design/season-pass-design">Roblox · Temporadas</a> · <a href="https://emshort.blog/2019/11/29/storylets-you-want-them/">Emily Short · Storylets</a> · <a href="https://create.roblox.com/docs/cloud-services/data-stores/player-data-purchasing">Roblox · Datos y sesiones</a> · <a href="https://create.roblox.com/docs/projects/teleport">Roblox · Viajes</a></p></details><details id="Q10"><summary>Q10 · Persistencia, premios y migraciones</summary><h3>Garantía</h3><p>Explicita si el progreso dura una vida, sesión o campaña. Para ampliar Deriva guarda versión, rama, fase, mundo y registro de premios por usuario. Ante lectura fallida evita sobrescribir datos con valores iniciales.</p><aside><b>Caso propuesto · </b>La ausencia de respuesta de almacenamiento aplaza la entrega durable.</aside><h3>Concesión</h3><p>Si saldo y misión comparten perfil, aplica cambio y marca de recibo en una actualización condicional del mismo registro. Mantén la transformación sin efectos externos porque puede repetirse.</p><aside><b>Caso propuesto · </b>Reintentar la entrega con la misma clave devuelve el resultado previo.</aside><h3>Servicios separados</h3><p>Si el premio depende de otro sistema registra intención pendiente y un identificador estable. El consumidor debe deduplicar y reconciliar entregas inciertas antes de anunciar éxito.</p><aside><b>Caso propuesto · </b>Tras perder la respuesta del inventario, el reintento consulta el recibo.</aside><h3>Migración</h3><p>Define tabla de equivalencias entre objetivos antiguos y nuevos. Conserva respaldo y ruta de compensación para IDs retirados. Bloquea escrituras desde versiones incompatibles.</p><aside><b>Caso propuesto · </b>Un perfil con una baliza retirada mantiene su derecho al cierre.</aside><p><a href="https://create.roblox.com/docs/scripting/security/client-server-boundary">Roblox · Seguridad</a> · <a href="https://create.roblox.com/docs/cloud-services/data-stores/player-data-purchasing">Roblox · Datos y sesiones</a> · <a href="https://create.roblox.com/docs/cloud-services/data-stores/best-practices">Roblox · Persistencia</a> · <a href="https://create.roblox.com/docs/production/configs">Roblox · Configuración</a></p></details><details id="Q11"><summary>Q11 · Autoría por datos, localización y accesibilidad</summary><h3>Catálogo</h3><p>Asocia clave de línea, contexto, hablante, variables tipadas y alternativa por defecto. Mantén texto editable separado de condiciones y de comandos permitidos.</p><aside><b>Caso propuesto · </b>Si falta la clave traducida aparece la línea de respaldo.</aside><h3>Idioma</h3><p>Traduce oraciones completas con parámetros nombrados. Entrega a traducción el significado de «banco» y el género del interlocutor cuando corresponda. Reserva espacio flexible y respeta grafemas.</p><aside><b>Caso propuesto · </b>Una traducción larga redistribuye botones sin ocultar la salida.</aside><h3>Texto social</h3><p>Distingue guion curado de entradas de jugadores. Usa los canales de chat admitidos y filtrado de plataforma para texto personalizado visible. Si falla, conserva una etiqueta neutra.</p><aside><b>Caso propuesto · </b>Un barco renombrado no muestra texto sin filtrar al resto.</aside><h3>Acceso</h3><p>Permite avance manual, repetición y omisión con resumen. Devuelve el foco al elemento vigente al cerrar. Acompaña sonidos de pistas visuales y gestos de texto.</p><aside><b>Caso propuesto · </b>Mando conectado durante lectura permite cerrar y regresar al movimiento.</aside><p><a href="https://docs.yarnspinner.dev/write-yarn-scripts/scripting-fundamentals/lines-nodes-and-options">Yarn Spinner · Nodos y opciones</a> · <a href="https://docs.yarnspinner.dev/3.1/yarn-spinner-for-unity/assets-and-localization">Yarn Spinner · Localización</a> · <a href="https://create.roblox.com/docs/production/localization">Roblox · Localización</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/Translator">Translator</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/TextService">TextService</a> · <a href="https://create.roblox.com/docs/chat/in-experience-text-chat">Roblox · Chat</a> · <a href="https://create.roblox.com/docs/production/publishing/accessibility">Roblox · Accesibilidad</a> · <a href="https://create.roblox.com/docs/production/publishing/adaptive-design">Roblox · Preferencias de dispositivo</a> · <a href="https://create.roblox.com/docs/ui/buttons">Roblox · Botones</a></p></details><details id="Q12"><summary>Q12 · Integración, telemetría y soporte</summary><h3>Ensamblaje</h3><p>Relaciona módulo de historia, controlador del servidor, interfaz y etiquetas de estaciones con un responsable por enlace. Si falta una estación esencial, suspende nuevas ofertas y ofrece recuperación.</p><aside><b>Caso propuesto · </b>Dos instancias con el mismo ID no asignan un destino ambiguo.</aside><h3>Embudo</h3><p>Define cohorte por inicio elegible y pasos oferta vista, decisión aceptada, reparación y cierre. Separa exposición cliente de avance servidor. Mide abandono por rama controlando longitud del trayecto.</p><aside><b>Caso propuesto · </b>Una oferta reabierta no duplica inicios del mismo intento.</aside><h3>Diagnóstico</h3><p>Registra códigos acotados de rechazo y revisión en trazas de soporte. Evita texto libre e IDs de alta cardinalidad en dimensiones agregadas. Distingue espera de navegación de espera de respuesta.</p><aside><b>Caso propuesto · </b>Un pico de rechazos por distancia dirige la revisión al punto de interacción.</aside><h3>Publicación</h3><p>Entrega manifiesto de dependencias, migración, apagado de nuevas ofertas y política para intentos activos. Conserva una versión anterior compatible con perfiles ya actualizados.</p><aside><b>Caso propuesto · </b>Un apagado de emergencia mantiene la posibilidad de liquidar informes válidos.</aside><p><a href="https://create.roblox.com/docs/production/analytics/funnel-events">Roblox · Embudos</a> · <a href="https://create.roblox.com/docs/production/analytics/custom-events">Roblox · Eventos</a> · <a href="https://create.roblox.com/docs/workspace/streaming">Roblox · Streaming</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/CollectionService">CollectionService</a> · <a href="https://rojo.space/docs/v7/project-format/">Rojo · Jerarquía</a> · <a href="https://create.roblox.com/docs/projects/assets/packages">Roblox · Paquetes</a></p></details></section><section class="chapters" id="world"><h2>34 · Procedural Generation &amp; Dynamic World Systems</h2><details id="W01"><summary>W01 · Contrato de generación, semillas y reproducción</summary><h3>Identidad</h3><p>Versiona algoritmo, semilla, tamaño, catálogo y parámetros que alteran el resultado. En Deriva la clave lógica usa versión, tamaño y semilla. Si cambia el orden de vecinos, incrementa la versión.</p><aside><b>Caso propuesto · </b>Un informe con semilla idéntica y algoritmo diferente se trata como otro mundo.</aside><h3>Aleatoriedad</h3><p>Separa decisiones de topología, botín y decoración mediante secuencias independientes. Deriva solo necesita una para el árbol. Evita el generador global cuando otras tareas pueden consumir números.</p><aside><b>Caso propuesto · </b>Añadir dos sorteos para flores conserva las conexiones.</aside><h3>Orden</h3><p>Usa listas ordenadas y desempate por ID. Genera primero el plano sin depender de tiempos de carga, orden de instancias o finalización de tareas asíncronas.</p><aside><b>Caso propuesto · </b>Dos lotes de regiones que llegan en orden inverso conservan los mismos portales.</aside><h3>Límites</h3><p>Rechaza parámetros no enteros, valores fuera de rango y combinaciones imposibles antes de crear instancias. Estima celdas con lado al cuadrado. Duplicar el lado cuadruplica trabajo por celda.</p><aside><b>Caso propuesto · </b>Una petición fuera del intervalo de 4 a 16 en Deriva no debe crear un mapa parcial.</aside><p><a href="https://www.pcgbook.com/chapter03.pdf">PCG Book · Algoritmos constructivos</a> · <a href="https://www.pcgbook.com/chapter12.pdf">PCG Book · Evaluación</a> · <a href="https://create.roblox.com/docs/reference/engine/datatypes/Random">Random</a> · <a href="https://create.roblox.com/docs/reference/engine/libraries/math">Luau · math</a></p></details><details id="W02"><summary>W02 · Topología, laberintos y mazmorras</summary><h3>Árbol</h3><p>En DFS parte del origen, visita un vecino nuevo, apila y retrocede cuando falten candidatos. Cada nodo nuevo aporta una arista. Con N nodos conectados y N menos una aristas existe una ruta simple por pareja.</p><aside><b>Caso propuesto · </b>Un muelle aislado invalida el plano aunque el total de conexiones coincida.</aside><h3>Bucles</h3><p>Añadir una arista entre nodos ya conectados abre una alternativa. Prioriza pares cercanos en espacio y lejanos por ruta. Recalcula distancia y requisitos antes de conservarla.</p><aside><b>Caso propuesto · </b>Un atajo que evita la primera llave se descarta o se bloquea.</aside><h3>Partición</h3><p>Para salas rectangulares divide regiones reservando tamaño mínimo, pared y conexión. Une salas hermanas antes de unir subárboles. En una mazmorra por oleadas añade vestíbulo seguro antes del combate.</p><aside><b>Caso propuesto · </b>Una división que deja un corredor más estrecho que el agente se cancela.</aside><h3>Ritmo espacial</h3><p>Clasifica ruta crítica, descansos y ramales según tiempo de retorno y visibilidad. En un árbol, un desvío de tres aristas añade seis recorridos de arista al volver al cruce.</p><aside><b>Caso propuesto · </b>Un cofre opcional al fondo justifica el viaje sin bloquear la campaña.</aside><p><a href="https://www.roblox.com/games/2414851778/Dungeon-Quest-RPG-Adventure">Dungeon Quest</a> · <a href="https://www.pcgbook.com/chapter03.pdf">PCG Book · Algoritmos constructivos</a> · <a href="https://www.redblobgames.com/pathfinding/a-star/introduction.html">Red Blob · Caminos</a> · <a href="https://roguebasin.com/index.php/Basic_BSP_Dungeon_generation">RogueBasin · BSP</a></p></details><details id="W03"><summary>W03 · Gramáticas, módulos y restricciones</summary><h3>Gramática</h3><p>Expande símbolos de función antes de elegir modelos. Puerto se convierte en salida, cruce, servicio y regreso. Cada producción consume presupuesto y ofrece un final sin recursión.</p><aside><b>Caso propuesto · </b>Con presupuesto mínimo todavía existe una secuencia completa.</aside><h3>Conectores</h3><p>Guarda tipo, orientación, anchura, cota y espacio libre de cada unión. Alinea el conector entrante al saliente con orientación opuesta y aplica la transformación al pivote del módulo.</p><aside><b>Caso propuesto · </b>Un giro de noventa grados mantiene el suelo continuo y los pasamanos fuera del paso.</aside><h3>Restricciones locales</h3><p>En WFC conserva candidatos por celda, elige una de baja incertidumbre y propaga incompatibilidades a vecinos hasta estabilizar. Una celda vacía exige retroceso. Verifica aparte el camino global.</p><aside><b>Caso propuesto · </b>Piezas compatibles localmente pueden encerrar la salida en un anillo.</aside><h3>Recuperación</h3><p>Limita retrocesos, tiempo y reintentos. Registra índice del intento y regla conflictiva. Mantén un módulo neutral de enlace con las mismas dimensiones y un plano seguro de reserva.</p><aside><b>Caso propuesto · </b>Un catálogo sin esquinas compatibles termina de forma acotada.</aside><p><a href="https://www.pcgbook.com/chapter03.pdf">PCG Book · Algoritmos constructivos</a> · <a href="https://github.com/mxgmn/WaveFunctionCollapse">Gumin · Wave Function Collapse</a> · <a href="https://www.boristhebrave.com/permanent/21/08/Tessera_A_Practical_System_for_WFC.pdf">BorisTheBrave · Tessera</a> · <a href="https://create.roblox.com/docs/projects/assets/packages">Roblox · Paquetes</a></p></details><details id="W04"><summary>W04 · Terreno, costas y biomas</summary><h3>Relieve</h3><p>Muestrea coordenadas mundiales a varias frecuencias. Ondas largas definen masas y las cortas aportan irregularidad. Aplica una máscara de distancia al borde para islas. Reserva el área inicial antes de añadir detalle.</p><aside><b>Caso propuesto · </b>Dos vecinos generan la misma altura en el límite compartido.</aside><h3>Agua</h3><p>Distingue mar conectado al borde de depresiones interiores. Para ríos deriva drenaje, resuelve mesetas y suma cuenca aguas abajo. Decide si cada depresión es lago o requiere desagüe.</p><aside><b>Caso propuesto · </b>Una meseta plana no induce un ciclo infinito de drenaje.</aside><h3>Bioma</h3><p>Cruza altitud, humedad y pendiente con reglas de transición. Mezcla vegetación en bordes y protege rutas de lectura. Un bosque denso puede abrirse antes del mirador sin romper su identidad.</p><aside><b>Caso propuesto · </b>Cambiar el follaje no elimina el acceso al faro.</aside><h3>Materialización</h3><p>En Terrain alinea regiones a la cuadrícula de vóxeles y prepara materiales y ocupación con dimensiones coherentes. Para WriteVoxels usa resolución de 4 studs. Separa margen de lectura y zona que cada región escribe.</p><aside><b>Caso propuesto · </b>Dos regiones contiguas comparten muestras sin sobrescribir construcciones vecinas.</aside><p><a href="https://www.redblobgames.com/maps/terrain-from-noise/">Red Blob · Ruido y terreno</a> · <a href="https://www.redblobgames.com/maps/terrain-from-noise/islands.html">Red Blob · Islas</a> · <a href="https://www.redblobgames.com/maps/mapgen4/">Red Blob · Mapgen4</a> · <a href="https://create.roblox.com/docs/reference/engine/libraries/math">Luau · math</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/Terrain">Terrain</a> · <a href="https://create.roblox.com/docs/parts/terrain">Editor de terreno</a></p></details><details id="W05"><summary>W05 · Recursos, distribución y economía</summary><h3>Densidad</h3><p>Calcula candidatos sobre área utilizable, excluye agua, pendientes y zona de aparición. Distribuye con separación mínima mediante una cuadrícula auxiliar. Fija número máximo de intentos.</p><aside><b>Caso propuesto · </b>Si quedan diez posiciones válidas para doce objetos, comunica el déficit.</aside><h3>Acceso</h3><p>Usa distancia por recorrido y riesgo para valorar rendimiento. Seis minerales en un minuto y doce en tres equivalen a seis y cuatro por minuto antes de competencia y espera.</p><aside><b>Caso propuesto · </b>Una veta al otro lado de un barranco se valora por su acceso real.</aside><h3>Garantías</h3><p>Reserva primero los materiales indispensables por zona de inicio. Sortea excedentes después. Si un recurso es compartido, dimensiona reposición y alternativas frente a extracción simultánea.</p><aside><b>Caso propuesto · </b>La última persona en aparecer aún puede fabricar la herramienta inicial.</aside><h3>Reposición</h3><p>Registra nodo, ciclo y próxima disponibilidad con tiempo de servidor. Separa apariencia local de disponibilidad efectiva. Evita regenerar el nodo cada vez que un cliente vuelve a verlo.</p><aside><b>Caso propuesto · </b>Dos solicitudes simultáneas consumen una única unidad disponible.</aside><p><a href="https://www.roblox.com/games/4872321990/Islands">Islands</a> · <a href="https://www.pcgbook.com/chapter12.pdf">PCG Book · Evaluación</a> · <a href="https://www.redblobgames.com/maps/terrain-from-noise/">Red Blob · Ruido y terreno</a> · <a href="https://www.redblobgames.com/pathfinding/tower-defense/index.html">Red Blob · Campos de distancia</a></p></details><details id="W06"><summary>W06 · Asentamientos, ciudades y edificios</summary><h3>Red viaria</h3><p>Conecta primero servicios esenciales usando pendientes y coste de terreno. Añade calles secundarias, plazas y accesos de emergencia. Conserva cruces visibles como hitos.</p><aside><b>Caso propuesto · </b>La ruta del puerto al mercado admite el vehículo de diseño.</aside><h3>Parcelas</h3><p>Recorta manzanas por calles y reserva frente utilizable, profundidad y retirada. Divide solo si ambas parcelas siguen teniendo entrada. Rechaza puertas orientadas hacia muros.</p><aside><b>Caso propuesto · </b>Una parcela estrecha se convierte en patio en lugar de tienda inaccesible.</aside><h3>Interiores</h3><p>Asigna función a las salas y dibuja adyacencias. Conecta planta y escalera antes de poblar. Deduce espacio de giro y volumen de cámara del avatar objetivo.</p><aside><b>Caso propuesto · </b>Abrir una puerta no encierra al jugador entre hoja y mostrador.</aside><h3>Vestido</h3><p>Etiqueta puntos de interés por función y compón familias de materiales, rótulos y desgaste. Mantén la decoración secundaria fuera de la silueta de objetivos interactivos.</p><aside><b>Caso propuesto · </b>Un cambio estacional conserva el contraste del acceso principal.</aside><p><a href="https://www.roblox.com/games/4872321990/Islands">Islands</a> · <a href="https://www.pcgbook.com/chapter03.pdf">PCG Book · Algoritmos constructivos</a> · <a href="https://roguebasin.com/index.php/Basic_BSP_Dungeon_generation">RogueBasin · BSP</a> · <a href="https://github.com/mxgmn/WaveFunctionCollapse">Gumin · Wave Function Collapse</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/CollectionService">CollectionService</a></p></details><details id="W07"><summary>W07 · Conectividad, llaves y accesibilidad</summary><h3>Distancias</h3><p>BFS mide saltos en aristas de coste uniforme. Deriva elige la flota más alejada del inicio y maximiza para clínica la menor distancia al inicio y a la flota. Con costes variables usa Dijkstra y considera el regreso.</p><aside><b>Caso propuesto · </b>Un puente lento puede cambiar el destino preferible aunque cuente como una arista.</aside><h3>Estado ampliado</h3><p>Explora pares de posición y llaves poseídas. Recoger una llave crea un nuevo estado en la misma posición. Para consumibles incluye cantidad y puertas ya abiertas. Acota combinaciones por zona.</p><aside><b>Caso propuesto · </b>Una llave para dos cerraduras obligatorias sin retorno obliga a revisar el diseño.</aside><h3>Paso físico</h3><p>Traduce aristas a superficies con ancho, pendiente, altura libre y apoyo. En Deriva centros separados 26 studs y muelles de 15 dejan 11 de hueco. Un puente centrado de 12 solapa medio stud por extremo. Eso describe la geometría nominal.</p><aside><b>Caso propuesto · </b>Con un avatar ancho considera barandas, salto y cámara antes de declarar transitable el puente.</aside><h3>Navegación</h3><p>Distingue ruta de NPC, trayectoria del jugador y región disponible en cliente. Recalcula cuando el bloqueo afecta al tramo por recorrer. Limita intentos y ofrece una salida señalizada.</p><aside><b>Caso propuesto · </b>Un puente descargado localmente no elimina su nodo del servidor.</aside><p><a href="https://create.roblox.com/docs/workspace/streaming">Roblox · Streaming</a> · <a href="https://www.redblobgames.com/pathfinding/a-star/introduction.html">Red Blob · Caminos</a> · <a href="https://create.roblox.com/docs/characters/pathfinding">Roblox · Navegación</a> · <a href="https://create.roblox.com/docs/workspace/collisions">Roblox · Colisiones</a> · <a href="https://create.roblox.com/docs/workspace/raycasting">Roblox · Rayos</a></p></details><details id="W08"><summary>W08 · Encuentros y colocación de enemigos</summary><h3>Intensidad</h3><p>Coloca encuentros sobre distancias de ruta y recursos esperados. Alterna presión y descanso. Para grupos considera cuántos enemigos pueden atacar a la vez desde el espacio disponible.</p><aside><b>Caso propuesto · </b>Una sala pequeña reparte una oleada si faltan posiciones de ataque.</aside><h3>Aparición</h3><p>Filtra por distancia a todos los jugadores, superficie y salida. Evita sorpresas sobre el objetivo de interacción y da una señal previa. Si no hay lugar, retrasa la oleada.</p><aside><b>Caso propuesto · </b>Un jugador rezagado no recibe enemigos encima por estar lejos del líder.</aside><h3>Composición</h3><p>Asigna costes según alcance, control del espacio y combinaciones. Un empujón en un puente puede ser más peligroso que el mismo daño en una plaza. Reserva espacio para esquivar.</p><aside><b>Caso propuesto · </b>Un grupo de bloqueo y empuje deja una salida legible.</aside><h3>Recompensa</h3><p>Vincula botín al intento y dificultad declarados. Mantén estable el resultado elegible si vuelve a cargarse la habitación. Ajusta por riesgo real y coste del regreso.</p><aside><b>Caso propuesto · </b>Salir de la sala y entrar otra vez no genera una segunda recompensa.</aside><p><a href="https://www.roblox.com/games/2727067538/World-Zero-Anime-RPG">World Zero</a> · <a href="https://www.roblox.com/games/2414851778/Dungeon-Quest-RPG-Adventure">Dungeon Quest</a> · <a href="https://www.pcgbook.com/chapter12.pdf">PCG Book · Evaluación</a> · <a href="https://www.redblobgames.com/pathfinding/tower-defense/index.html">Red Blob · Campos de distancia</a> · <a href="https://create.roblox.com/docs/characters/pathfinding">Roblox · Navegación</a></p></details><details id="W09"><summary>W09 · Eventos dinámicos y ciclos de clima</summary><h3>Tiempo</h3><p>Modela anuncio, activo, retirada y reposo mediante instantes de servidor y revisión del evento. El cliente calcula progreso desde el inicio vigente para incorporarse tarde.</p><aside><b>Caso propuesto · </b>Al entrar a mitad de tormenta aparece la fase actual sin repetir el anuncio inicial.</aside><h3>Composición visual</h3><p>Define propietario único de iluminación y prioridades de interiores, clima y cinemática. Al salir de una escena recalcula la mezcla actual. Evita restaurar valores capturados antes del cambio de hora.</p><aside><b>Caso propuesto · </b>Cerrar una cinemática al amanecer devuelve la luz del amanecer.</aside><h3>Jugabilidad</h3><p>Separa lluvia cosmética de inundación que altera navegación. Antes de cerrar un puente reserva desvío o evacuación. Anuncia consecuencias con señales visuales y auditivas accesibles.</p><aside><b>Caso propuesto · </b>Una misión activa conserva acceso al destino durante el cambio.</aside><h3>Coordinación</h3><p>Usa mensajes para avisar de una revisión y una fuente consultable para reconstruir el estado. Reserva almacenamiento temporal para coordinación efímera. Descarta revisiones antiguas.</p><aside><b>Caso propuesto · </b>Un servidor que perdió el anuncio recupera el evento al sincronizar.</aside><p><a href="https://create.roblox.com/docs/production/configs">Roblox · Configuración</a> · <a href="https://create.roblox.com/docs/environment">Roblox · Cielo y mundo</a> · <a href="https://create.roblox.com/docs/environment/clouds">Roblox · Nubes</a> · <a href="https://create.roblox.com/docs/environment/atmosphere">Roblox · Atmósfera</a> · <a href="https://create.roblox.com/docs/cloud-services/cross-server-messaging">Roblox · Mensajes entre servidores</a> · <a href="https://create.roblox.com/docs/cloud-services/memory-stores">Roblox · Memoria temporal</a></p></details><details id="W10"><summary>W10 · Regiones, streaming y rendimiento</summary><h3>Residencia</h3><p>Separa plano autoritativo, objetos físicos del servidor y contenido que ve cada cliente. El streaming del motor y la generación de regiones son decisiones distintas. Conserva objetivos por ID estable.</p><aside><b>Caso propuesto · </b>Un destino distante figura en el diario aunque falte su modelo local.</aside><h3>Ciclo regional</h3><p>Define solicitada, calculada, materializada, activa y liberada. Usa generación por solicitud y descarta tareas antiguas. Descarga a mayor distancia de la usada para cargar para evitar oscilación.</p><aside><b>Caso propuesto · </b>Cruzar repetidamente el límite no acumula conexiones ni módulos.</aside><h3>Planificación</h3><p>Divide cálculo puro y aplicación a instancias. Para trabajo paralelo respeta seguridad de cada API y sincroniza escrituras necesarias. Prioriza suelo y colisiones antes de efectos. Limita cola y cancela regiones remotas.</p><aside><b>Caso propuesto · </b>Un teletransporte invalida trabajos visuales del lugar anterior.</aside><h3>Medición futura</h3><p>Propón etiquetas de perfil para plano, instancias, física y decoración. Registra percentiles de tiempo por frame, memoria máxima y tiempo hasta suelo utilizable según dispositivo y población. Evita fijar presupuestos universales.</p><aside><b>Caso propuesto · </b>Con presión de memoria reduce detalle opcional antes de quitar superficies.</aside><p><a href="https://create.roblox.com/docs/workspace/streaming">Roblox · Streaming</a> · <a href="https://create.roblox.com/docs/performance-optimization/design">Roblox · Optimización</a> · <a href="https://create.roblox.com/docs/performance-optimization/microprofiler">MicroProfiler</a> · <a href="https://create.roblox.com/docs/scripting/multithreading">Roblox · Paralelismo</a> · <a href="https://create.roblox.com/docs/workspace/streaming/techniques">Roblox · Streaming avanzado</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/ContentProvider">Roblox · Gestión de contenido</a> · <a href="https://create.roblox.com/docs/performance-optimization/test-on-hardware">Roblox · Medición en hardware</a></p></details><details id="W11"><summary>W11 · Persistencia de mundos y versiones</summary><h3>Base y cambios</h3><p>Guarda identidad del generador y modificaciones por región. Cada cambio lleva ID estable y revisión. Para reconstruir aplica cambios sobre la misma base y conserva marcas de eliminación.</p><aside><b>Caso propuesto · </b>Un árbol talado sigue ausente tras regenerar la región.</aside><h3>Escritura</h3><p>Coordina un propietario lógico por región. Usa actualizaciones condicionales que rechacen revisiones antiguas y tokens de propietario vencidos. Una reserva temporal por sí sola no protege la escritura durable.</p><aside><b>Caso propuesto · </b>Un servidor anterior no sobreescribe la construcción del nuevo propietario.</aside><h3>Migración</h3><p>Conserva versión previa para mapas activos o transforma posiciones respecto de anclas estables. Si una construcción cae al agua, ofrece relocalización o recuperación de materiales y conserva el original.</p><aside><b>Caso propuesto · </b>Un nuevo litoral deja disponible la casa previa o una compensación trazable.</aside><h3>Viajes</h3><p>Asocia destino con mundo, región, revisión y llegada segura. Recupera identidad desde servidor y confirma disponibilidad del suelo antes de liberar control. Prevé retorno si falla el traslado.</p><aside><b>Caso propuesto · </b>Un jugador enviado a una región retirada aparece en un refugio válido.</aside><p><a href="https://create.roblox.com/docs/cloud-services/data-stores/player-data-purchasing">Roblox · Datos y sesiones</a> · <a href="https://create.roblox.com/docs/cloud-services/data-stores/best-practices">Roblox · Persistencia</a> · <a href="https://create.roblox.com/docs/projects/teleport">Roblox · Viajes</a> · <a href="https://create.roblox.com/docs/cloud-services/cross-server-messaging">Roblox · Mensajes entre servidores</a> · <a href="https://create.roblox.com/docs/cloud-services/memory-stores">Roblox · Memoria temporal</a> · <a href="https://create.roblox.com/docs/projects/assets/packages">Roblox · Paquetes</a></p></details><details id="W12"><summary>W12 · Evaluación de variedad y recuperación</summary><h3>Invariantes</h3><p>Define condiciones obligatorias independientes del estilo. Inicio seguro, estaciones distintas, ida y regreso y requisitos satisfacibles. Un mapa bello que rompe una condición requiere reparación o sustitución.</p><aside><b>Caso propuesto · </b>Una salida conectada solo en sentido contrario invalida la misión.</aside><h3>Variedad</h3><p>Diseña una muestra reproducible con semillas límite, tamaños y casos históricos. Cruza longitud crítica con número de elecciones útiles. Examina vacíos y concentraciones en la distribución junto a la tasa de descarte.</p><aside><b>Caso propuesto · </b>Muchos colores con una única ruta funcional indican variedad superficial.</aside><h3>Percepción</h3><p>Prepara una lectura a pie y otra desde cámara elevada. Registra cuándo se distingue cada hito, errores de orientación y tiempo sin decisión. Contrasta con la intención de exploración de cada región.</p><aside><b>Caso propuesto · </b>Un cruce matemáticamente distinto pero visualmente indistinguible necesita señalización.</aside><h3>Incidencias</h3><p>Conserva semilla, catálogo, revisión, parámetros, plataforma y tramo afectado. Aísla la menor regla en conflicto. Documenta reparación y caso pendiente antes de proponer otro despliegue.</p><aside><b>Caso propuesto · </b>Si se agotan reintentos, activa el mapa seguro y deja evidencia del motivo.</aside><p><a href="https://www.roblox.com/games/2693023319/Expedition-Antarctica">Expedition Antarctica</a> · <a href="https://www.pcgbook.com/chapter12.pdf">PCG Book · Evaluación</a> · <a href="https://www.redblobgames.com/pathfinding/a-star/introduction.html">Red Blob · Caminos</a> · <a href="https://create.roblox.com/docs/characters/pathfinding">Roblox · Navegación</a> · <a href="https://create.roblox.com/docs/performance-optimization/microprofiler">MicroProfiler</a> · <a href="https://create.roblox.com/docs/performance-optimization/test-on-hardware">Roblox · Medición en hardware</a></p></details></section><section id="source"><h2>Fuentes del ejemplo y pruebas pendientes</h2><details><summary>README.md</summary><pre tabindex="0"># Deriva · Fuentes para una misión ligada al mundo
+
+Material de diseño sin ejecutar. Cada servidor prepara un trazado compartido de 5 × 5 muelles. La semilla inicial propuesta es 147, como atributo Seed de HarborServer. Es configurable para una sesión nueva. No se genera una distribución nueva al reaparecer. Semillas distintas pueden coincidir en objetivos o incluso en trazado.
+
+## Qué se propone al jugador
+Hablar con Vera en el origen. Elegir entre guiar a la flota o señalar la clínica. Localizar la estación correspondiente y volver a informar. Cada ruta tiene un destino y un texto final propios. El marcador obtenido es interno a la sesión, sin BadgeService ni moneda. «Ahora no» cierra la oferta sin comprometer elección. Una vez aceptada no hay abandono en esta muestra.
+
+## Contrato de las piezas
+
+- [World](World.luau) crea un árbol de conexiones cardinales mediante recorrido en profundidad. Cada paso nuevo incorpora una celda vecina al componente existente. Una búsqueda en anchura calcula distancia en enlaces. Flota usa la mayor desde origen, con desempate por primer ID. Clínica maximiza el mínimo de distancia al origen y a Flota entre los demás muelles. No garantiza trayectos sin tramos compartidos.
+- [Story](Story.luau) contiene claves y frases en español. El ejemplo no necesita bibliotecas externas de narrativa. [Quest](Quest.luau) acepta solo las transiciones de su estado y compara la revisión, la versión de historia y la identidad del mundo.
+- [Servidor](Harbor.server.luau) crea piezas ancladas y conecta los prompts. El cliente elige una rama. El servidor identifica el muelle al recibir Triggered, comprueba personaje, distancia y rayo contra el mapa y actualiza la sesión privada. La elección se permite cerca de Vera y no requiere un token de conversación previo. No hay secreto en las ramas. En un juego competitivo valorar también la plausibilidad del movimiento.
+- [Cliente](Harbor.client.luau) presenta opciones y el último estado. No persiste ni crea objetivos en servidor. El botón de una ruta solo aparece en la oferta. La limitación de frecuencia puede descartar una solicitud muy próxima a otra. Volver a interactuar permite consultar el estado. En producción añadir correlación de lecturas, foco, traducción y un aviso de reintento.
+- [Manifiesto](default.project.json) propone un lugar separado. La demostración usa volúmenes de color, puentes planos y vacío fuera de los muelles. No incluye mar físico, navmesh comprobada, rigs, arte final, clima ni edición en caliente. No sincronizar sobre otro proyecto por defecto.
+
+## Qué falta si se convierte en un juego
+El nombre «insignia de sesión» solo representa un contador. El código no guarda entre servidores, no concede compras y no reparte crédito cooperativo. Introducir persistencia requiere versión de esquema, sesión exclusiva, transacción de progreso y premio, conciliación y recuperación. La muestra supone acceso a todos los puentes. Saltar entre muelles no está prohibido por una regla de recorrido. Si importan llaves u orden de visita se necesitan validaciones adicionales. Alcanzabilidad del grafo no certifica anchura, colisión, cámara ni dificultad real.
+
+## Pruebas reservadas al usuario
+Solo tras petición expresa, las entradas previstas de Lune desde esta carpeta son `lune run quest.spec.luau` y `lune run world.spec.luau`. Se mantienen fuera de Rojo y CI. Crear una copia de lugar con Rojo, abrir Studio o conectar MCP son acciones independientes. Consultar [los casos pendientes](Escenarios.md). No se ha generado un binario.
+</pre></details><details><summary>Mision.md</summary><pre tabindex="0"># Encargo · ficha editable
+Proyecto ___ / ID ___ / revisión ___ / propietario ___ / alcance ___
+
+## 1 · Investigación
+Contrastar el verbo con una misión real y citar qué se observa y qué se infiere.
+
+Decisión ___ · fundamento ___ · pendiente ___
+
+## 2 · Creatividad
+Proponer dos decisiones con consecuencias reconocibles y estimar sus líneas únicas.
+
+Decisión ___ · fundamento ___ · pendiente ___
+
+## 3 · Criterio
+Elegir por claridad, coste de autoría, acceso y promesa de recompensa.
+
+Decisión ___ · fundamento ___ · pendiente ___
+
+## 4 · Autocrítica
+Detectar el peor bloqueo de la ruta y la opción de recuperación.
+
+Decisión ___ · fundamento ___ · pendiente ___
+
+## 5 · Memoria
+Registrar ID, revisión, capítulo, condiciones, rama, estado y alcance temporal.
+
+Decisión ___ · fundamento ___ · pendiente ___
+
+## 6 · Coherencia
+Alinear texto, gesto, botón, efecto, crédito, inventario y estado de servidor por transición.
+
+Decisión ___ · fundamento ___ · pendiente ___
+
+## 7 · Aprendizaje de errores
+Convertir cada incidente en precondición, evento, respuesta esperada y evidencia pendiente.
+
+Decisión ___ · fundamento ___ · pendiente ___
+
+## 8 · Dirección autónoma
+Asignar responsable, siguiente cambio reversible y decisiones que requieren autorización.
+
+Decisión ___ · fundamento ___ · pendiente ___
+
+## Contrato por transición
+Fase | Intención | Requisito y autoridad | Destino | Cambio | Línea y feedback | Reintento
+---|---|---|---|---|---|---
+___|___|___|___|___|___|___
+
+Pruebas pendientes. Solo el usuario decide cuándo ejecutarlas.
+</pre></details><details><summary>Mundo.md</summary><pre tabindex="0"># Región · ficha editable
+Proyecto ___ / ID ___ / revisión ___ / propietario ___ / alcance ___
+
+## 1 · Investigación
+Citar referente espacial, algoritmo y límite de aplicación.
+
+Decisión ___ · fundamento ___ · pendiente ___
+
+## 2 · Creatividad
+Dibujar dos topologías con la misma fantasía y distinto ritmo.
+
+Decisión ___ · fundamento ___ · pendiente ___
+
+## 3 · Criterio
+Comparar tiempo de ida y vuelta, diversidad, accesibilidad y coste de materialización.
+
+Decisión ___ · fundamento ___ · pendiente ___
+
+## 4 · Autocrítica
+Identificar una semilla problemática hipotética y cómo evitar bloquear el acceso.
+
+Decisión ___ · fundamento ___ · pendiente ___
+
+## 5 · Memoria
+Guardar versión, catálogo, orden de vecinos, semilla, regiones y deltas.
+
+Decisión ___ · fundamento ___ · pendiente ___
+
+## 6 · Coherencia
+Vincular cada ancla de misión con coordenadas, colisión, carga, cámara y navegación.
+
+Decisión ___ · fundamento ___ · pendiente ___
+
+## 7 · Aprendizaje de errores
+Anotar causa, regla correctora, región afectada y regresión pendiente.
+
+Decisión ___ · fundamento ___ · pendiente ___
+
+## 8 · Dirección autónoma
+Decidir responsable del plano de reserva, migración y retirada.
+
+Decisión ___ · fundamento ___ · pendiente ___
+
+## Contrato por zona
+Región | Entrada | Reglas y presupuesto | Anclas | Dependencias | Salida | Reserva
+---|---|---|---|---|---|---
+___|___|___|___|___|___|___
+
+Pruebas pendientes. Solo el usuario decide cuándo ejecutarlas.
+</pre></details><details><summary>Escenarios.md</summary><pre tabindex="0"># Matriz de aceptación propuesta · sin ejecución
+Para cada caso autorizado registrar versión, semilla, rama, dispositivo, revisión, estado anterior y posterior y evidencia. Una expectativa no equivale a un resultado.
+
+| Caso | Estímulo futuro | Resultado esperado |
+|---|---|---|
+| N1 · Puro | Ofrecer en un muelle incorrecto | La revisión no cambia. |
+| N2 · Puro | Seleccionar Flota y después intentar Clínica con revisión antigua | Se conserva Flota. |
+| N3 · Puro | Intentar la estación de la otra rama | Sin crédito ni cambio de objetivo. |
+| N4 · Puro | Resolver y volver a solicitar la entrega | Una sola marca en esa sesión. |
+| N5 · Puro | Cambiar versión de historia o mundo | Rechazo sin avanzar. |
+| N6 · Puro | Modificar la copia de lectura | Estado original intacto. |
+| G1 · Puro | Repetir las mismas entradas | Misma lista de vecinos y objetivos. |
+| G2 · Puro | Recorrer el grafo desde origen | Cada celda es accesible y los enlaces tienen vuelta. |
+| G3 · Puro | Examinar grado y adyacencia | Árbol con n²−1 enlaces sin diagonales ni aristas repetidas. |
+| G4 · Puro | Configuración no admitida | Rechazo explícito de dimensiones o semilla. |
+| M1 · Motor | Alejarse de Vera antes de elegir | Se vuelve a exigir presencia en origen. |
+| M2 · Motor | Elegir rutas opuestas desde dos clientes | Cada persona recibe su propio desenlace. |
+| M3 · Motor | Caer después de encender la señal | Tras reaparecer en el mismo servidor se conserva report. |
+| M4 · Motor | Atravesar la ruta con tamaño de avatar extremo | Identificar obstáculos y margen real de cámara. No inferirlo del grafo. |
+| M5 · Motor | Llegar cuando una estación aún no está replicada | Distinguir carga de falta de objetivo. Registrar si se necesita guía complementaria. |
+| M6 · Motor | Desconectar y entrar de nuevo | Se pierde el progreso temporal según el alcance anunciado. |
+| A1 · Ampliación | Quitar una baliza con misiones existentes | Migrar el destino o conservar versión previa sin borrar hitos. |
+| A2 · Ampliación | Repetir evento meteorológico entre servidores | Una sola transición por época y sin multiplicar recompensas. |
+| A3 · Ampliación | Desconectar a un miembro cooperativo | Aplicar la política de participación y recuperación acordada. |
+| A4 · Ampliación | Texto ampliado, mando y lector de otra lengua | Conservar salida, opciones y sentido de la decisión. |
+</pre></details><details><summary>Harbor.client.luau</summary><pre tabindex="0">local player=game.Players.LocalPlayer
+local RS=game:GetService(&quot;ReplicatedStorage&quot;)
+local Story=require(RS:WaitForChild(&quot;Story&quot;))
+local remote=RS:WaitForChild(&quot;Harbor&quot;)
+local ui=Instance.new(&quot;ScreenGui&quot;)
+ui.Name=&quot;Deriva&quot;
+ui.ResetOnSpawn=false
+ui.Parent=player:WaitForChild(&quot;PlayerGui&quot;)
+local function row(i,caption,button)
+    local v=Instance.new(if button then &quot;TextButton&quot; else &quot;TextLabel&quot;)
+    v.Text=caption
+    v.TextSize=16
+    v.TextWrapped=true
+    v.Font=Enum.Font.GothamMedium
+    v.BackgroundColor3=Color3.fromHex(if button then &quot;235967&quot; else &quot;122837&quot;)
+    v.TextColor3=Color3.fromHex(&quot;FFF2D5&quot;)
+    v.Size=UDim2.new(.8,0,0,if i==0 then 76 else 42)
+    v.Position=UDim2.new(.1,0,0,if i==0 then 8 else 42+i*46)
+    v.Visible=i==0
+    v.Parent=ui
+    return v
+end
+local text=row(0,&quot;Busca a Vera junto al punto de aparición.&quot;,false)
+local buttons={}
+local rev=-1
+local function close()
+    for _,v in buttons do v.Visible=false end
+end
+for i,key in {&quot;fleet&quot;,&quot;clinic&quot;,&quot;cancel&quot;} do
+    local b=row(i,Story.speak[key] or &quot;Ahora no&quot;,true)
+    buttons[key]=b
+    b.Activated:Connect(function()
+        if not b.Visible then return end
+        close()
+        text.Text=&quot;Vuelve a interactuar con Vera para consultar el encargo.&quot;
+        if key~=&quot;cancel&quot; then remote:FireServer(key,rev,player.Character) end
+    end)
+end
+local function show(q,status)
+    if q.rev&lt;rev then return end
+    rev=q.rev
+    close()
+    if q.stage==&quot;offer&quot; then
+        if status==&quot;choose&quot; then
+            text.Text=Story.speak.offer
+            for _,b in buttons do b.Visible=true end
+        else
+            text.Text=&quot;Busca a Vera junto al punto de aparición.&quot;
+        end
+    elseif q.stage==&quot;active&quot; then
+        text.Text=(if status==&quot;denied&quot; then Story.speak.denied else Story.speak.active)..&quot; · &quot;..Story.labels[q.branch]
+    elseif q.stage==&quot;report&quot; then text.Text=Story.speak.report
+    else text.Text=Story.speak[q.branch..&quot;End&quot;]..&quot; · Insignias de sesión: &quot;..q.marks end
+end
+remote.OnClientEvent:Connect(show)
+player.CharacterRemoving:Connect(close)
+player.CharacterAdded:Connect(function() task.delay(.25,function() remote:FireServer(&quot;read&quot;) end) end)
+remote:FireServer(&quot;read&quot;)
+</pre></details><details><summary>Harbor.server.luau</summary><pre tabindex="0">-- Example server. All players share geometry, each owns a separate quest.
+local Players=game:GetService(&quot;Players&quot;)
+local RS=game:GetService(&quot;ReplicatedStorage&quot;)
+local World=require(script.Parent.World)
+local Story=require(RS:WaitForChild(&quot;Story&quot;))
+local Quest=require(script.Parent.Quest)
+local remote=RS:WaitForChild(&quot;Harbor&quot;)
+local layout=World.make(script:GetAttribute(&quot;Seed&quot;) or 147,5)
+local gap=26
+local function point(id)
+    local x,z=World.coords(id,layout.size)
+    return Vector3.new(x*gap,0,z*gap)
+end
+local map=Instance.new(&quot;Folder&quot;)
+map.Name=&quot;Archipelago&quot;
+local function part(name,pos,size,color)
+    local p=Instance.new(&quot;Part&quot;)
+    p.Name=name
+    p.Anchored=true
+    p.Size=size
+    p.CFrame=CFrame.new(pos)
+    p.Color=Color3.fromHex(color)
+    p.Parent=map
+    return p
+end
+for id,neighbors in layout.edges do
+    local at=point(id)
+    part(&quot;Dock_&quot;..id,at-Vector3.yAxis,Vector3.new(15,2,15),&quot;386678&quot;)
+    for _,j in neighbors do
+        if j&gt;id then
+            local delta=point(j)-at
+            local size=if delta.X~=0 then Vector3.new(12,1,6) else Vector3.new(6,1,12)
+            part(&quot;Link_&quot;..id..&quot;_&quot;..j,at+delta/2-Vector3.yAxis*.5,size,&quot;AC7656&quot;)
+        end
+    end
+end
+local posts={}
+local function station(id,name,color)
+    local p=part(name,point(id)+Vector3.new(5,2,4),Vector3.new(2,4,2),color)
+    p.Material=Enum.Material.Neon
+    local prompt=Instance.new(&quot;ProximityPrompt&quot;)
+    prompt.ActionText=&quot;Interactuar&quot;
+    prompt.ObjectText=name
+    prompt.MaxActivationDistance=10
+    prompt.RequiresLineOfSight=true
+    prompt.Parent=p
+    posts[id]=p
+end
+station(1,&quot;Vera&quot;,&quot;F4DE88&quot;)
+station(layout.targets.fleet,&quot;Flota&quot;,&quot;79F1D3&quot;)
+station(layout.targets.clinic,&quot;Clínica&quot;,&quot;FF8C86&quot;)
+local sessions={}
+local function register(player)
+    if not sessions[player] then
+        sessions[player]={state=Quest.new(layout.key,Story.revision),last=-math.huge}
+    end
+end
+Players.PlayerAdded:Connect(register)
+Players.PlayerRemoving:Connect(function(p) sessions[p]=nil end)
+for _,p in Players:GetPlayers() do register(p) end
+local function admit(player)
+    local session=sessions[player]
+    local now=os.clock()
+    if not session or now-session.last&lt;.15 then return nil end
+    session.last=now
+    return session.state
+end
+local function send(player,q,status)
+    remote:FireClient(player,Quest.snapshot(q),status)
+end
+local ray=RaycastParams.new()
+ray.FilterType=Enum.RaycastFilterType.Include
+ray.FilterDescendantsInstances={map}
+local function near(player,post)
+    local character=player.Character
+    local hum=character and character:FindFirstChildOfClass(&quot;Humanoid&quot;)
+    local root=character and character:FindFirstChild(&quot;HumanoidRootPart&quot;)
+    if not root or not hum or hum.Health&lt;=0 or not post:IsDescendantOf(workspace)
+        or not post.ProximityPrompt.Enabled then return false end
+    local delta=post.Position-root.Position
+    if not (delta.Magnitude&lt;=10) then return false end
+    local hit=workspace:Raycast(root.Position,delta,ray)
+    return not hit or hit.Instance==post
+end
+for id,post in posts do
+    post.ProximityPrompt.Triggered:Connect(function(player)
+        local q=admit(player)
+        if not q or not near(player,post) then return end
+        if id==1 and q.stage==&quot;offer&quot; then send(player,q,&quot;choose&quot;) return end
+        if q.stage==&quot;done&quot; then send(player,q,&quot;done&quot;) return end
+        local _,status=Quest.advance(q,layout.key,Story.revision,layout.targets,q.rev,id,
+            if id==1 then &quot;report&quot; else &quot;light&quot;)
+        send(player,q,status)
+    end)
+end
+remote.OnServerEvent:Connect(function(player,verb,rev,life)
+    local q=admit(player)
+    if not q then return end
+    if verb==&quot;read&quot; then send(player,q,&quot;read&quot;) return end
+    if life~=player.Character or (verb~=&quot;fleet&quot; and verb~=&quot;clinic&quot;) then return end
+    if not near(player,posts[1]) then send(player,q,&quot;far&quot;) return end
+    local _,status=Quest.advance(q,layout.key,Story.revision,layout.targets,rev,1,verb)
+    send(player,q,status)
+end)
+map.Parent=workspace
+</pre></details><details><summary>Quest.luau</summary><pre tabindex="0">--!strict
+-- One non-repeatable quest per in-memory player session. No engine calls.
+local Quest={}
+export type State={world:string,story:number,stage:string,branch:string,target:number,
+    rev:number,paid:boolean,marks:number}
+function Quest.new(key:string,version:number):State
+    return {world=key,story=version,stage=&quot;offer&quot;,branch=&quot;&quot;,target=0,rev=0,paid=false,marks=0}
+end
+function Quest.snapshot(q:State):State
+    return table.clone(q)
+end
+function Quest.advance(q:State,worldKey:string,version:number,targets:{[string]:number},
+    expected:number,room:number,verb:string): (boolean,string)
+    if q.world~=worldKey or q.story~=version then return false,&quot;version&quot; end
+    if expected~=q.rev then return false,&quot;stale&quot; end
+    if q.stage==&quot;offer&quot; and room==1 and (verb==&quot;clinic&quot; or verb==&quot;fleet&quot;) then
+        local id=targets[verb]
+        if not id or id&lt;=1 then return false,&quot;unavailable&quot; end
+        q.branch=verb
+        q.target=id
+        q.stage=&quot;active&quot;
+    elseif q.stage==&quot;active&quot; and room==q.target and verb==&quot;light&quot; then
+        q.stage=&quot;report&quot;
+    elseif q.stage==&quot;report&quot; and room==1 and verb==&quot;report&quot; and not q.paid then
+        -- Single synchronous state change. Durable projects need their own transaction.
+        q.marks+=1
+        q.paid=true
+        q.stage=&quot;done&quot;
+    else
+        return false,&quot;denied&quot;
+    end
+    q.rev+=1
+    return true,q.stage
+end
+return Quest
+</pre></details><details><summary>quest.spec.luau</summary><pre tabindex="0">-- Pending. Lune only. Not mapped in the Rojo hierarchy.
+local Q=require(&quot;./Quest&quot;)
+local W=require(&quot;./World&quot;)
+local story=require(&quot;./Story&quot;)
+local world=W.make(147,5)
+for _,route in {&quot;fleet&quot;,&quot;clinic&quot;} do
+    local q=Q.new(world.key,story.revision)
+    local function send(rev,id,action)
+        return Q.advance(q,world.key,story.revision,world.targets,rev,id,action)
+    end
+    assert(not send(0,1,&quot;report&quot;))
+    assert(not send(0,2,route))
+    assert(send(0,1,route))
+    assert(q.rev==1 and q.target==world.targets[route] and q.stage==&quot;active&quot;)
+    assert(not send(0,1,route))
+    local other=if route==&quot;fleet&quot; then &quot;clinic&quot; else &quot;fleet&quot;
+    assert(not send(1,world.targets[other],&quot;light&quot;))
+    assert(not Q.advance(q,&quot;wrong&quot;,story.revision,world.targets,1,q.target,&quot;light&quot;))
+    assert(not Q.advance(q,world.key,story.revision+1,world.targets,1,q.target,&quot;light&quot;))
+    assert(send(1,q.target,&quot;light&quot;))
+    assert(q.marks==0 and q.stage==&quot;report&quot;)
+    assert(send(2,1,&quot;report&quot;))
+    assert(not send(2,1,&quot;report&quot;) and not send(3,1,&quot;report&quot;))
+    assert(q.marks==1 and q.paid and q.rev==3 and story.speak[route..&quot;End&quot;])
+    local copy=Q.snapshot(q)
+    copy.marks=999
+    assert(q.marks==1)
+end
+local a,b=Q.new(&quot;x&quot;,1),Q.new(&quot;x&quot;,1)
+assert(not Q.advance(a,&quot;x&quot;,1,{},0,1,&quot;fleet&quot;))
+assert(Q.advance(a,&quot;x&quot;,1,world.targets,0,1,&quot;fleet&quot;))
+assert(b.stage==&quot;offer&quot; and b.rev==0)
+</pre></details><details><summary>Story.luau</summary><pre tabindex="0">--!strict
+-- Spanish authored text. Keys can be mapped to a LocalizationTable.
+return {
+    revision=1,
+    speak={
+        offer=&quot;Vera · La tormenta dejó dos balizas sin corriente. Solo nos queda una batería.&quot;,
+        fleet=&quot;Guía a los barcos&quot;,
+        clinic=&quot;Señala la clínica&quot;,
+        active=&quot;Lleva la batería a la baliza de tu ruta.&quot;,
+        report=&quot;La señal está activa. Vuelve al muelle y habla con Vera.&quot;,
+        fleetEnd=&quot;Vera · Han visto la señal. El primer barco ya enfila el puerto.&quot;,
+        clinicEnd=&quot;Vera · Los equipos ven el tejado iluminado. Ya saben dónde aterrizar.&quot;,
+        denied=&quot;La estación no coincide con tu objetivo actual.&quot;,
+    },
+    labels={fleet=&quot;Flota&quot;,clinic=&quot;Clínica&quot;}
+}
+</pre></details><details><summary>World.luau</summary><pre tabindex="0">--!strict
+-- Logical grid only. A room number is stable within one generator version and seed.
+local World = {}
+export type Layout = {
+    seed:number, version:number, size:number, key:string,
+    edges:{{number}}, distance:{number}, targets:{[string]:number}
+}
+function World.coords(id:number,size:number):(number,number)
+    return (id-1)%size,math.floor((id-1)/size)
+end
+function World.distances(edges:{{number}},start:number): {number}
+    local d:{number}={}
+    local queue={start}
+    d[start]=0
+    local head=1
+    while head&lt;=#queue do
+        local id=queue[head]
+        head+=1
+        for _,other in edges[id] do
+            if d[other]==nil then
+                d[other]=d[id]+1
+                table.insert(queue,other)
+            end
+        end
+    end
+    return d
+end
+function World.make(seed:number,size:number): Layout
+    assert(seed%1==0 and seed&gt;=1 and seed&lt;=2147483646,&quot;seed&quot;)
+    assert(size%1==0 and size&gt;=4 and size&lt;=16,&quot;size&quot;)
+    -- Small reproducible sampler for map layout, never for paid rewards.
+    local state=seed
+    local function choose(n:number):number
+        state=(state*48271)%2147483647
+        return 1+state%n
+    end
+    local edges:{{number}}={}
+    for i=1,size*size do edges[i]={} end
+    local stack={1}
+    local visited:{[number]:boolean}={[1]=true}
+    while #stack&gt;0 do
+        local id=stack[#stack]
+        local x,z=World.coords(id,size)
+        local options:{number}={}
+        local function add(other:number)
+            if not visited[other] then table.insert(options,other) end
+        end
+        if x&gt;0 then add(id-1) end
+        if x&lt;size-1 then add(id+1) end
+        if z&gt;0 then add(id-size) end
+        if z&lt;size-1 then add(id+size) end
+        if #options==0 then
+            table.remove(stack)
+        else
+            local nextId=options[choose(#options)]
+            visited[nextId]=true
+            table.insert(edges[id],nextId)
+            table.insert(edges[nextId],id)
+            table.insert(stack,nextId)
+        end
+    end
+    local d=World.distances(edges,1)
+    local far=1
+    for i=2,size*size do
+        if d[i]&gt;d[far] then far=i end
+    end
+    local fromFar=World.distances(edges,far)
+    local second,best=0,-1
+    for i=2,size*size do
+        local score=math.min(d[i],fromFar[i])
+        if i~=far and score&gt;best then second,best=i,score end
+    end
+    return {seed=seed,size=size,version=1,key=&quot;v1/&quot;..size..&quot;/&quot;..seed,
+        edges=edges,distance=d,targets={fleet=far,clinic=second}}
+end
+return World
+</pre></details><details><summary>world.spec.luau</summary><pre tabindex="0">-- Pending. Logical invariants only. No Studio, no external services.
+local W=require(&quot;./World&quot;)
+for _,n in {4,5,8,16} do
+    for seed=1,64 do
+        local a=W.make(seed,n)
+        local b=W.make(seed,n)
+        local degree=0
+        local reachable={[1]=true}
+        local frontier={1}
+        while #frontier&gt;0 do
+            local v=table.remove(frontier)
+            local x,z=W.coords(v,n)
+            local seen={}
+            for _,to in a.edges[v] do
+                local u,w=W.coords(to,n)
+                assert(math.abs(x-u)+math.abs(z-w)==1)
+                assert(not seen[to] and table.find(a.edges[to],v))
+                seen[to]=true
+                degree+=1
+                if not reachable[to] then
+                    reachable[to]=true
+                    table.insert(frontier,to)
+                end
+            end
+        end
+        assert(degree==2*(n*n-1))
+        assert(a.targets.fleet~=a.targets.clinic)
+        for _,role in {&quot;clinic&quot;,&quot;fleet&quot;} do
+            assert(a.targets[role]&gt;1 and reachable[a.targets[role]])
+            assert(a.targets[role]==b.targets[role])
+        end
+        for v=1,n*n do
+            assert(reachable[v] and a.distance[v]&lt;=a.distance[a.targets.fleet])
+            assert(table.concat(a.edges[v],&quot;,&quot;)==table.concat(b.edges[v],&quot;,&quot;))
+        end
+    end
+end
+for _,seed in {0,-1,1.5,2147483647,math.huge} do assert(not pcall(W.make,seed,5)) end
+assert(not pcall(W.make,1,3) and not pcall(W.make,1,17))
+</pre></details><details><summary>default.project.json</summary><pre tabindex="0">{
+  &quot;name&quot;: &quot;Deriva&quot;,
+  &quot;tree&quot;: {
+    &quot;$className&quot;: &quot;DataModel&quot;,
+    &quot;ReplicatedStorage&quot;: {
+      &quot;Harbor&quot;: {
+        &quot;$className&quot;: &quot;RemoteEvent&quot;
+      },
+      &quot;Story&quot;: {
+        &quot;$path&quot;: &quot;Story.luau&quot;
+      }
+    },
+    &quot;ServerScriptService&quot;: {
+      &quot;World&quot;: {
+        &quot;$path&quot;: &quot;World.luau&quot;
+      },
+      &quot;Quest&quot;: {
+        &quot;$path&quot;: &quot;Quest.luau&quot;
+      },
+      &quot;HarborServer&quot;: {
+        &quot;$path&quot;: &quot;Harbor.server.luau&quot;,
+        &quot;$attributes&quot;: {
+          &quot;Seed&quot;: 147
+        }
+      }
+    },
+    &quot;StarterPlayer&quot;: {
+      &quot;StarterPlayerScripts&quot;: {
+        &quot;HarborClient&quot;: {
+          &quot;$path&quot;: &quot;Harbor.client.luau&quot;
+        }
+      }
+    },
+    &quot;Workspace&quot;: {
+      &quot;Start&quot;: {
+        &quot;$className&quot;: &quot;SpawnLocation&quot;,
+        &quot;$properties&quot;: {
+          &quot;Neutral&quot;: true,
+          &quot;Anchored&quot;: true,
+          &quot;CFrame&quot;: [
+            0,
+            0.5,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          &quot;Size&quot;: [
+            7,
+            1,
+            7
+          ]
+        }
+      }
+    }
+  }
+}
+</pre></details></section></main><script>
+const q=document.getElementById('q'),area=document.getElementById('area')
+function norm(t){return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function filter(){
+ let n=0
+ for(const group of document.querySelectorAll('.chapters')){
+ let visible=0
+ for(const item of group.querySelectorAll('details')){
+ item.hidden=(area.value&&group.id!==area.value)||!norm(item.textContent).includes(norm(q.value.trim()))
+ if(!item.hidden)visible++
+ }
+ group.hidden=!visible;n+=visible
+ }
+ document.getElementById('count').textContent=n+' capítulos'
+}
+function reveal(){let el=document.getElementById(location.hash.slice(1));if(el&&el.closest('.chapters')){q.value='';area.value='';filter();if(el.tagName==='DETAILS')el.open=true;el.scrollIntoView()}}
+q.oninput=area.onchange=filter;window.addEventListener('hashchange',reveal);filter();reveal()
+</script></html>

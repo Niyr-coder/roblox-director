@@ -1,0 +1,11 @@
+# Progreso, historial y recomendación
+
+Consulta el bloque Plan de mejoras en Recorrido.html o AuditoriaJuego.html. Para materializar las vistas después de un cambio, actualizar /audit-game --write en la raíz del juego. El resumen de seis áreas muestra tareas aceptadas del diario y mejoras verificadas de la revisión. Solo contabiliza tareas asignadas a esas áreas o a sus especialidades relacionadas. Las tareas audit.ID quedan en el recuento de mejoras para evitar duplicarlas. Los hitos generales conservan su indicador independiente. Una categoría vacía aparece como sin datos.
+
+En audit-game.review.json cada mejora puede declarar dependsOn como lista de IDs estables. Por ejemplo, ui-equipar puede depender de derecho-pet si su confirmación necesita el contrato de titularidad verificado. Los prerrequisitos del diario audit.ID también se respetan hasta su cierre documental. Un ID desconocido continúa pendiente y un ciclo no habilita instrucciones de reparación. Corregir las relaciones en origen. Para una tarea con otros bloqueos de diario, el cierre de una mejora aislada no basta.
+
+La recomendación considera correcciones y verificaciones pendientes que pueden avanzar. Primero ordena por prioridad P0–P3, después por número de mejoras directas cuyo único prerrequisito pendiente es esta intervención, y finalmente por ID estable. Muestra los títulos que podrían avanzar al confirmar el resultado. Una tarea dependiente con dos prerrequisitos pendientes todavía no cuenta como desbloqueo inmediato. La recomendación es consultiva. El usuario conserva la selección de «continúa».
+
+Cada hallazgo conserva su origen y un desplegable con correcciones anteriores, decisiones manuales, reaperturas registradas como discrepancia, corrección vigente, verificación y último relevo disponible. Las entradas con fecha se ordenan por su marca temporal registrada. Los datos legados sin fecha se presentan aparte. Los archivos cuyos registros antiguos ya se eliminaron conservan solo la historia recuperable.
+
+Casos de aceptación pendientes: área sin tareas; área con corrección pendiente de verificación; empate de prioridad con distinto número de desbloqueos; dependencia compartida aún bloqueada; referencia desconocida; ciclo; comprobación antigua sin fecha; selección manual diferente de la recomendación.

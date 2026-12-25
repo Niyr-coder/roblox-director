@@ -1,0 +1,766 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Umbral · Comercio y vivienda · Roblox Director</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f6f3e9;color:#162d39;font:17px/1.56 system-ui;width:min(1110px,92vw)}header,nav,.line{display:flex;gap:15px;flex-wrap:wrap;align-items:center}header{padding:24px 0;justify-content:space-between;font-size:15px}a{color:#005d5a;text-underline-offset:4px}h1,h2,h3,p{margin:0 0 15px}h1,h2{line-height:1.07;letter-spacing:-.045em}h1{font-size:clamp(56px,8vw,96px)}h2{font-size:clamp(30px,4vw,46px);max-width:28ch}section{margin:46px 0}.hero{background:#132f3c;color:#fff5db;border-radius:22px;padding:clamp(24px,5vw,58px);display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}.tag{color:#ffa985;letter-spacing:.09em;font:bold 14px monospace}.flow div{border-left:3px solid #78e0c4;padding:9px 18px;margin-bottom:8px;background:#1e414c}.flow b{color:#a1e9d9}.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{padding:22px;background:white;border-radius:15px}.card h3{margin-top:0}.card a{display:block;margin:8px 0}b{color:#005d5a}p{max-width:79ch}details{border-top:1px solid #b9c5c6;padding:16px 0;overflow-wrap:anywhere}summary{cursor:pointer;font-size:19px;font-weight:650}h3{margin-top:24px}aside{background:#e0ece5;padding:14px 18px;margin:12px 0;border-radius:10px;max-width:85ch}input,select{font:inherit;border-radius:10px;padding:10px 14px;background:white;color:inherit;max-width:100%;border:1px solid #7e939b}pre{background:#102935;color:#e0f5f3;white-space:pre;overflow:auto;padding:18px;border-radius:12px;font:14px/1.6 monospace;max-height:70vh}details a{font-size:15px}footer{padding:24px 0 48px}:focus-visible{outline:3px solid #c6522c;outline-offset:3px}
+@media(max-width:750px){.hero,.cards{grid-template-columns:1fr}nav{gap:11px}.line{align-items:stretch}section{margin:32px 0}}
+</style>
+<style>.hero h1{font-size:clamp(2.6rem,7.5vw,6rem);overflow-wrap:anywhere}summary{overflow-wrap:anywhere}pre{max-width:100%;overflow:auto}</style><header><strong>ROBLOX DIRECTOR　/　0.32</strong><nav><a href="#trade">43 · Comercio</a><a href="#build">44 · Vivienda</a><a href="#source">Código y fichas</a></nav></header>
+<main><div class="hero"><div><p class="tag">CUADERNO DE PRODUCCIÓN　/　43 + 44</p><h1>Umbral</h1><p>Una lámpara está colocada en casa. Su dueño la intercambia por una mesa. ¿Qué debe pasar si luego pulsa «Deshacer»?</p><p class="tag">31 CAPÍTULOS　/　124 CASOS PROPUESTOS</p></div>
+<div class="flow"><div>01　Guardar sin duplicar</div><div>02　Reservar y confirmar la oferta</div><div>03　Registrar el cambio de titular</div><div>04　Revisar la autoridad antes de deshacer</div></div></div>
+<section><h2>Decisiones de diseño</h2><p><a href="#I04">Prevenir confusiones</a> · <a href="#I07">Coordinar dos perfiles</a> · <a href="#I12">Resolver una disputa</a> · <a href="#H04">Girar una mesa</a> · <a href="#H09">Proteger la salida</a> · <a href="#H12">Deshacer una edición</a> · <a href="#H16">Caso Umbral</a></p><p>Investiga la fuente y sus límites. Propón alternativas. Elige con un criterio explícito. Expón la objeción más fuerte. Recupera la memoria vigente. Resuelve incompatibilidades entre áreas. Convierte los errores en casos de regresión pendientes. Avanza solo dentro del alcance autorizado.</p></section>
+<section><h2>Biblioteca · 77 fuentes</h2><p>Las experiencias públicas se citan como referentes. Las reglas del ejemplo son decisiones de diseño. Todos los casos quedan pendientes de ejecución.</p><div class="line"><input id="q" type="search" placeholder="Buscar oferta, plano, pivote o recibo…" aria-label="Buscar"><select id="area" aria-label="Especialidad"><option value="">Ambas especializaciones</option><option value="trade">43 · Comercio</option><option value="build">44 · Vivienda</option></select><output id="count" aria-live="polite"></output></div></section>
+<section class="chapters" id="trade"><h2>43 · Trading, Ownership Integrity, Transactions &amp; Player Support</h2><details id="I01"><summary>I01 · Alcance del comercio y contrato de propiedad</summary><h3>Tres sistemas</h3><p>Distingue intercambio de coleccionables gestionado por Roblox, compra de un derecho de plataforma y transferencia de bienes internos de una experiencia. Cada uno tiene autoridad y soporte diferentes. Umbral se limita a bienes internos ganados jugando. Su recibo no mueve Robux ni altera inventario de avatar.</p><aside><b>Caso propuesto · </b>Una solicitud para regalar un pase se deriva al flujo oficial aplicable en vez de modificar una bandera de inventario.</aside><h3>Titularidad</h3><p>Distingue titular, custodio, ubicación y derecho de uso. El dueño de una parcela puede recibir permiso para mover una lámpara prestada sin adquirirla. Define qué persiste cuando termina la visita y quién puede devolverla.</p><aside><b>Caso propuesto · </b>Retirar permiso de edición no cambia el dueño de la lámpara.</aside><h3>Transferibilidad</h3><p>Clasifica objetos ganados, comprados, ligados a cuenta, prestados, alquilados, en disputa y decoraciones temporales. Por clase fija si admite intercambio, regalo, colocación, venta o destrucción. Ante procedencia desconocida conserva el objeto sin habilitar su transferencia.</p><aside><b>Caso propuesto · </b>Un objeto migrado sin origen se mantiene consultable y queda pendiente de clasificación.</aside><h3>Decisión de producto</h3><p>Compara trueque directo, regalo sin contraprestación y mercado asíncrono por necesidad real, soporte y exposición al abuso. Si solo se necesita decorar una casa compartida, un permiso de uso puede resolverlo con menos riesgo que transferir bienes.</p><aside><b>Caso propuesto · </b>Un juego cooperativo conserva una vía para colaborar aunque el comercio esté desactivado.</aside><p><a href="https://create.roblox.com/docs/reference/engine/classes/PolicyService">PolicyService</a> · <a href="https://create.roblox.com/docs/production/monetization/passes">Passes</a> · <a href="https://create.roblox.com/docs/production/monetization/paid-random-items">Paid random items policy guidelines</a> · <a href="https://en.help.roblox.com/hc/en-us/articles/203312390-How-to-avoid-trading-scams">How to avoid trading scams</a> · <a href="https://en.help.roblox.com/hc/en-us/articles/203313310-Trading-on-Roblox">Trading on Roblox</a></p></details><details id="I02"><summary>I02 · Identidad, procedencia y conservación</summary><h3>Instancias</h3><p>Distingue definición de catálogo y copia individual. Una lámpara de la misma colección puede tener distinta procedencia, acabado, historial y dueño. Asigna ID exclusivo en servidor al emitir, registra la operación emisora y conserva el ID al colocar o intercambiar.</p><aside><b>Caso propuesto · </b>Sustituir una lámpara por otra con la misma miniatura cambia el resumen y la revisión.</aside><h3>Pilas</h3><p>Para consumibles homogéneos usa cantidades enteras y unidad mínima. Mezcla únicamente lotes con las mismas restricciones y caducidad. Una división crea relación con el lote de origen y conserva suma. No combines materiales de orígenes incompatibles si se pierde la política del resultado.</p><aside><b>Caso propuesto · </b>Dividir diez unidades en cuatro y seis permite reconstruir procedencia y cantidad.</aside><h3>Conservación</h3><p>Define para cada copia un único titular y una ubicación lógica. Una reserva limita operaciones y no suma existencias. El modelo en Workspace representa el mismo bien. En una auditoría compara emisiones menos bajas explícitas con existencias en todos los estados.</p><aside><b>Caso propuesto · </b>Una lámpara colocada con icono de inventario sigue contando como una sola copia.</aside><h3>Versiones</h3><p>Versiona definición, registro y operación por separado. Conserva datos relevantes al intercambio aunque cambie el catálogo. Las correcciones cosméticas se documentan. Cambios de rareza, utilidad o transferibilidad obligan a revisar ofertas abiertas.</p><aside><b>Caso propuesto · </b>Una pieza convertida en objeto ligado durante una temporada deja de ser intercambiable antes de confirmar.</aside><p><a href="https://create.roblox.com/docs/cloud-services/data-stores/player-data-purchasing">Implement player data and purchasing systems</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/GlobalDataStore">GlobalDataStore</a> · <a href="https://create.roblox.com/docs/cloud-services/data-stores">Data stores</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/HttpService">HttpService</a> · <a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing">Event Sourcing Pattern - Azure Architecture Center</a></p></details><details id="I03"><summary>I03 · Elegibilidad, pagos y restricciones por jugador</summary><h3>Consulta</h3><p>Cuando la mecánica admite bienes adquiridos consulta PolicyService:GetPolicyInfoForPlayerAsync en servidor para los participantes pertinentes. IsPaidItemTradingAllowed se refiere al comercio de objetos comprados. Define una política conservadora para la operación completa si no puedes separar sus componentes. No infieras permiso a partir del país o del cliente.</p><aside><b>Caso propuesto · </b>Si la consulta falla, aplaza el intercambio afectado y deja disponibles funciones que no dependan de ella.</aside><h3>Origen indirecto</h3><p>Registra si una adquisición empleó Robux, moneda comprada, moneda obtenida jugando o una mezcla. Una receta puede heredar restricciones de insumos. Si la clasificación es dudosa, no conviertas un bien restringido en libre por una transformación cosmética.</p><aside><b>Caso propuesto · </b>Un acabado comprado no desaparece del análisis de elegibilidad al renombrar el mueble.</aside><h3>Azar</h3><p>ArePaidRandomItemsRestricted y la autorización de comercio responden a preguntas distintas. Aplica las restricciones de participación y divulgación de probabilidades al mecanismo correspondiente. Documenta cambios si existen bonificaciones, resultados ya obtenidos o vías indirectas de compra.</p><aside><b>Caso propuesto · </b>Un usuario con permiso de comercio no queda autorizado por ese hecho para participar en un generador aleatorio pagado.</aside><h3>Frescura</h3><p>Separa consulta externa y escritura. Obtén una decisión contextual antes del compromiso y vincúlala a revisión, actores y contenido. Si cambia la oferta, caduca la evaluación o falta un dato, reinicia la revisión. Nunca invoques servicios que cedan ejecución dentro de una transformación de DataStore.</p><aside><b>Caso propuesto · </b>Una aprobación obtenida para una oferta de dos objetos no cubre una tercera pieza añadida después.</aside><p><a href="https://create.roblox.com/docs/reference/engine/classes/PolicyService">PolicyService</a> · <a href="https://create.roblox.com/docs/production/monetization/developer-products">Developer Products</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/MarketplaceService">MarketplaceService</a> · <a href="https://create.roblox.com/docs/production/monetization/passes">Passes</a> · <a href="https://create.roblox.com/docs/production/monetization/paid-random-items">Paid random items policy guidelines</a></p></details><details id="I04"><summary>I04 · Diseño de la negociación y prevención de engaños</summary><h3>Recepción</h3><p>Ofrece preferencias de solicitudes, silenciar, rechazar y salir. Muestra identidad reconocible de la otra parte sin pedir datos personales. Limita solicitudes por destinatario y por remitente. La negativa no tiene coste jugable.</p><aside><b>Caso propuesto · </b>Cerrar una solicitud bloquea su reaparición inmediata y devuelve foco al juego.</aside><h3>Comparación</h3><p>Separa entregas y recibes con texto, cantidad, atributos, miniatura, efecto funcional e identificador corto de desambiguación. Muestra las dos monedas por separado. Conserva el resumen accesible con mando y texto grande. Evita esconder elementos valiosos fuera de pantalla.</p><aside><b>Caso propuesto · </b>Si dos acabados comparten icono, sus nombres y rasgos distinguen con claridad qué se entrega.</aside><h3>Dos fases</h3><p>La actualización histórica de Adopt Me! documenta aceptación y revisión posterior. En Umbral la primera fase fija el contenido, después cada persona confirma la misma revisión. Una modificación anula ambas decisiones. No hagas que el mismo clic atraviese las dos pantallas.</p><aside><b>Caso propuesto · </b>Una doble pulsación sobre aceptar no confirma accidentalmente la transferencia.</aside><h3>Advertencia</h3><p>Señala hechos verificables como oferta unilateral, objeto favorito o pérdida de la última copia. Si estimas valor, expón fuente, fecha, dispersión y limitación. Evita afirmar equivalencia garantizada. Un regalo debe tener un flujo explícito distinto.</p><aside><b>Caso propuesto · </b>Una colección con pocas operaciones muestra «valor insuficientemente conocido» y permite cancelar.</aside><p><a href="https://create.roblox.com/docs/production/publishing/accessibility">Accessibility guidelines</a> · <a href="https://create.roblox.com/docs/ui/position-and-size">Position and size UI objects</a> · <a href="https://www.playadopt.me/news/trade-changes-and-scam-prevention-update">⚖️ Trade Changes &amp; Scam Prevention update! ⚖️ - Adopt Me!</a> · <a href="https://www.playadopt.me/discover/toys/trade-license">Adopt Me! · Trade License</a> · <a href="https://en.help.roblox.com/hc/en-us/articles/203312390-How-to-avoid-trading-scams">How to avoid trading scams</a></p></details><details id="I05"><summary>I05 · Máquina de estados y reservas de inventario</summary><h3>Estados</h3><p>Modela borrador, reserva, revisión, confirmación, compromiso y cierre. Antes de comprometer, una cancelación devuelve disponibilidad. Después, cualquier reparación es una operación nueva. Mantén terminales excluyentes y razón visible por participante.</p><aside><b>Caso propuesto · </b>Cancelar después del compromiso conserva el recibo original y ofrece abrir un caso.</aside><h3>Reserva</h3><p>Comprueba en una decisión de servidor propiedad, ubicación, bloqueo, capacidad de recepción y participación. Si ambas partes entregan una pieza y reciben otra, calcula el saldo de espacios tras el intercambio. Asegura que una cancelación también pueda devolver los bienes.</p><aside><b>Caso propuesto · </b>Una mochila llena admite un reemplazo de una plaza solo cuando el modelo lo permite sin perder la devolución.</aside><h3>Revisión</h3><p>Usa una revisión de oferta para el contenido y una secuencia de cambios para mensajes y reintentos. No reutilices la revisión tras quitar y volver a poner el mismo objeto. Conserva el contenido aceptado como datos del servidor, sin depender del orden visual.</p><aside><b>Caso propuesto · </b>Una aceptación antigua de la oferta A no sirve para otra oferta visualmente idéntica creada después.</aside><h3>Vencimiento</h3><p>El servidor calcula el límite. Al vencer invalida futuras confirmaciones y libera reservas en una transición durable. El reloj de pantalla es orientativo. Una caída del proceso requiere retomar barrido de reservas mediante un registro consultable.</p><aside><b>Caso propuesto · </b>Una solicitud en el instante exacto del límite sigue la misma regla en todos los consumidores.</aside><p><a href="https://create.roblox.com/docs/reference/engine/classes/GlobalDataStore">GlobalDataStore</a> · <a href="https://create.roblox.com/docs/scripting/security/client-server-boundary">Securing the client-server boundary</a> · <a href="https://create.roblox.com/docs/cloud-services/data-stores">Data stores</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/RemoteEvent">RemoteEvent</a> · <a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/saga">Saga Design Pattern - Azure Architecture Center</a></p></details><details id="I06"><summary>I06 · Concurrencia, recibos e idempotencia</summary><h3>Intención</h3><p>Identifica cada operación por ID generado o asignado de forma controlada y alcance del actor. Vincula forma del comando, objetos, cantidades y versión esperada. Un reenvío compatible obtiene su recibo. Reutilizar un ID con otro contenido debe fallar.</p><aside><b>Caso propuesto · </b>Un reintento que cambia el destinatario no puede recuperar la aprobación anterior.</aside><h3>Una clave</h3><p>Cuando todos los datos pertenecen realmente a un agregado pequeño, UpdateAsync permite evaluar estado y aplicar cambio y recibo en la misma clave. La transformación puede repetirse. Conserva metadatos y usuarios asociados. Mantén lectura de políticas, telemetría y red fuera de la función.</p><aside><b>Caso propuesto · </b>Si el callback se vuelve a evaluar, ninguna de las evaluaciones crea un premio externo.</aside><h3>Orden</h3><p>Compara primero recibos compatibles y después revisión. Si se hizo al revés, un reintento tras confirmación parecería un conflicto. Limita retención según alcance y conserva revisiones monotónicas o identificadores terminales después de compactar.</p><aside><b>Caso propuesto · </b>Un cliente repite una orden confirmada sobre revisión vieja. Obtiene el recibo sin repetir transferencia.</aside><h3>Incertidumbre</h3><p>Una respuesta perdida no prueba ausencia de escritura. Bloquea la repetición con nueva identidad. Consulta el registro autoritativo o reintenta la misma intención bajo política controlada. Una lectura en caché puede ser insuficiente para conciliación.</p><aside><b>Caso propuesto · </b>El usuario ve «Comprobando operación» en vez de volver a ofrecer un objeto de estado incierto.</aside><p><a href="https://create.roblox.com/docs/cloud-services/data-stores/player-data-purchasing">Implement player data and purchasing systems</a> · <a href="https://create.roblox.com/docs/cloud-services/data-stores/best-practices">Best practices for data stores</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/GlobalDataStore">GlobalDataStore</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/DataStoreKeyInfo">DataStoreKeyInfo</a> · <a href="https://create.roblox.com/docs/cloud-services/data-stores">Data stores</a> · <a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing">Event Sourcing Pattern - Azure Architecture Center</a> · <a href="https://luau.org/library/">Standard Library</a></p></details><details id="I07"><summary>I07 · Intercambios entre perfiles y coordinación distribuida</summary><h3>Decisión durable</h3><p>Con perfiles separados define un coordinador por tradeId. Persiste intención, participantes, referencias de versiones, contenido y decisión. Una cola temporal solo acelera el trabajo. Roblox no proporciona una transacción general de varias claves mediante dos UpdateAsync consecutivos.</p><aside><b>Caso propuesto · </b>Un servidor que pierde el aviso de confirmación consulta el coordinador antes de desbloquear.</aside><h3>Preparación</h3><p>Reserva cada bien bajo su perfil y tradeId, con generación del escritor y revisión de contenido. Ordena participantes de forma estable. Registra cada acuse de preparación. El dominio debe impedir que un bien reservado salga por otro flujo. Mantén el espacio de recepción hasta terminar.</p><aside><b>Caso propuesto · </b>A se reserva y B falla. Solo se libera A después de establecer la decisión de abortar.</aside><h3>Punto de compromiso</h3><p>Con todos los acuses válidos el coordinador decide una sola vez comprometer o abortar. Si hay partición, un participante preparado no puede cancelar unilateralmente por reloj. El vencimiento permite intentar decidir aborto en el coordinador pendiente. Una decisión final no se invierte por timeout.</p><aside><b>Caso propuesto · </b>Dos trabajadores proponen decisiones opuestas y el perdedor adopta la decisión guardada.</aside><h3>Aplicación</h3><p>Aplica efectos por participante una vez con referencia a la decisión. Representa recepciones pendientes como no utilizables hasta satisfacer la política de finalización. Si el compromiso ya existe, completa hacia delante. Una reparación posterior debe estar enlazada y conservar la historia.</p><aside><b>Caso propuesto · </b>A registra salida y B se desconecta. La recuperación reconoce la salida y completa la recepción sin segunda deducción.</aside><p><a href="https://create.roblox.com/docs/cloud-services/data-stores/player-data-purchasing">Implement player data and purchasing systems</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/GlobalDataStore">GlobalDataStore</a> · <a href="https://create.roblox.com/docs/cloud-services/data-stores">Data stores</a> · <a href="https://create.roblox.com/docs/cloud-services/memory-stores">Memory stores</a> · <a href="https://create.roblox.com/docs/cloud-services/cross-server-messaging">Cross-server messaging</a> · <a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction">Compensating Transaction Pattern - Azure Architecture Center</a> · <a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/saga">Saga Design Pattern - Azure Architecture Center</a> · <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html">Saga orchestration pattern - AWS Prescriptive Guidance</a></p></details><details id="I08"><summary>I08 · Libro de movimientos, proyecciones y conciliación</summary><h3>Movimientos</h3><p>Cada transferencia conserva operación, copia, origen, destino, revisión, motivo y momento de servidor. Para saldos registra débito y crédito en la misma unidad y declara comisiones aparte. Los cambios de propietario no cuentan como nueva emisión.</p><aside><b>Caso propuesto · </b>El resumen de una moneda enviada de A a B muestra saldo neto global cero si no hay comisión.</aside><h3>Proyecciones</h3><p>Inventario, catálogo de casa, historial y feed pueden ser vistas distintas. La vista lleva última revisión aplicada y un mecanismo para reconstruirla. Nunca concedas capacidad de uso a partir de una fila visual desactualizada.</p><aside><b>Caso propuesto · </b>Un saldo de cliente antiguo puede mostrar carga pero no habilita gastar dos veces.</aside><h3>Bandeja de salida</h3><p>Registra el evento que debe publicarse junto a la transición durable cuando compartan clave. Un trabajador procesa pendientes y marca progreso. El receptor deduplica porque el envío puede completarse y perderse el acuse. La analítica no es el libro de propiedad.</p><aside><b>Caso propuesto · </b>Una caída entre enviar el aviso y marcarlo no crea un segundo objeto.</aside><h3>Discrepancias</h3><p>Compara titular registrado, reservas, referencias de parcelas, recibos y proyecciones. Distingue retraso normal de contradicción persistente. Aísla el ID afectado y limita operaciones relacionadas. Nunca corrijas duplicación borrando la primera copia encontrada.</p><aside><b>Caso propuesto · </b>Dos referencias de casa a una misma lámpara provocan investigación específica y mantienen otros muebles operativos.</aside><p><a href="https://create.roblox.com/docs/cloud-services/cross-server-messaging">Cross-server messaging</a> · <a href="https://create.roblox.com/docs/production/analytics/economy-events">Economy events</a> · <a href="https://create.roblox.com/docs/production/analytics/custom-events">Custom events</a> · <a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing">Event Sourcing Pattern - Azure Architecture Center</a> · <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html">Transactional outbox pattern - AWS Prescriptive Guidance</a></p></details><details id="I09"><summary>I09 · Developer products, pases y recuperación de compras</summary><h3>Derechos</h3><p>Distingue producto repetible de pase de acceso. Para el primero procesa cada compra identificada. Para el segundo consulta el derecho correspondiente en la plataforma. Define titular y alcance antes de construir el catálogo comercial.</p><aside><b>Caso propuesto · </b>Un pase que desbloquea una planta adicional no emite un piso consumible cada vez que se conecta el jugador.</aside><h3>Rutas de recibo</h3><p>La guía de productos documenta ProcessReceipt. La referencia de MarketplaceService también documenta BindReceiptHandler para DeveloperProduct. Elige el mecanismo compatible con la versión y arquitectura del juego. No mezcles rutas para el mismo producto ni sus enumeraciones de resultado.</p><aside><b>Caso propuesto · </b>Una integración basada en ProcessReceipt devuelve ProductPurchaseDecision. El manejador vinculado utiliza ReceiptDecision.</aside><h3>Entrega</h3><p>Para el flujo elegido, relaciona PurchaseId, PlayerId y ProductId con el catálogo de servidor. Registra el beneficio y el identificador de compra juntos antes de reconocer éxito. Cerrar el prompt o recibir PromptProductPurchaseFinished no demuestra concesión durable.</p><aside><b>Caso propuesto · </b>Dos servidores que reciben la misma compra consultan el registro antes de conceder.</aside><h3>Fallo</h3><p>Si falta el perfil, se desconoce el producto o la escritura es incierta, deja el recibo sin resolver según la API elegida y crea una incidencia acotada. En ProcessReceipt no presupongas un reintento periódico. Conserva definiciones de artículos retirados para ventas ya iniciadas.</p><aside><b>Caso propuesto · </b>Un producto desactivado ayer aún puede necesitar resolver una compra anterior sin inventar otra recompensa.</aside><p><a href="https://create.roblox.com/docs/production/monetization/developer-products">Developer Products</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/MarketplaceService">MarketplaceService</a> · <a href="https://create.roblox.com/docs/production/monetization/passes">Passes</a> · <a href="https://create.roblox.com/docs/cloud-services/data-stores/player-data-purchasing">Implement player data and purchasing systems</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/GlobalDataStore">GlobalDataStore</a></p></details><details id="I10"><summary>I10 · Mercados, regalos, comisiones y comercio ausente</summary><h3>Listado</h3><p>Una oferta de mercado necesita ID, versión, propietario, lote, precio, unidad, vigencia y estado. La reserva debe impedir colocar, equipar o vender la misma copia. El índice de búsqueda es una vista que puede ir retrasada.</p><aside><b>Caso propuesto · </b>Dos compradores ven el mismo anuncio y solo una operación adquiere la reserva de venta.</aside><h3>Precio</h3><p>Trabaja en unidades enteras. Define si la comisión se deduce del vendedor o se añade al comprador y en qué momento se redondea. Con precio 101 y comisión del cinco por ciento redondeada hacia arriba se deducen seis. El vendedor recibe 95 bajo esa política.</p><aside><b>Caso propuesto · </b>El resumen previo y el recibo final usan la misma versión y el mismo criterio de redondeo.</aside><h3>Regalo</h3><p>Usa intención inequívoca, destinatario confirmado y advertencia de irreversibilidad cuando corresponda. No mezcles regalos y trueques como dos mitades prometidas de una operación. Si el receptor no puede aceptar, define una bandeja de retorno y vencimiento.</p><aside><b>Caso propuesto · </b>Una persona que rechaza un regalo no deja al emisor sin el objeto ni recibe una copia utilizable.</aside><h3>Ausencia</h3><p>Para una venta asíncrona exige reservas durables y vía para decidir elegibilidad conforme a política vigente. Si necesitas consultar a un jugador presente y no hay información autorizada suficiente, aplaza o limita a participantes conectados. Conserva una bandeja de recepción con límites.</p><aside><b>Caso propuesto · </b>Un artículo con restricciones pendientes no se liquida automáticamente durante una ausencia.</aside><p><a href="https://create.roblox.com/docs/reference/engine/classes/PolicyService">PolicyService</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/GlobalDataStore">GlobalDataStore</a> · <a href="https://create.roblox.com/docs/cloud-services/data-stores">Data stores</a> · <a href="https://create.roblox.com/docs/production/analytics/economy-events">Economy events</a> · <a href="https://create.roblox.com/docs/production/monetization/paid-random-items">Paid random items policy guidelines</a> · <a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/saga">Saga Design Pattern - Azure Architecture Center</a></p></details><details id="I11"><summary>I11 · Soporte, evidencia y protección de las personas</summary><h3>Historial útil</h3><p>Muestra al participante su resultado, momento, objetos, estado y referencia de soporte. La actualización histórica de Adopt Me! ilustra el acceso al historial y reporte. Comprueba la política actual del juego concreto antes de inferir plazos o prometer restituciones.</p><aside><b>Caso propuesto · </b>El usuario abre un caso desde el intercambio correcto sin enviar contraseñas ni capturas de cuenta.</aside><h3>Clasificación</h3><p>Separa cobro de plataforma, beneficio de juego ausente, desacuerdo de valor, fraude, error técnico y pérdida de acceso. Indica el canal oficial correspondiente. El equipo de experiencia puede investigar su propio inventario, sin atribuirse capacidad para devolver Robux.</p><aside><b>Caso propuesto · </b>Una disputa de facturación se deriva al soporte pertinente conservando el identificador interno de concesión.</aside><h3>Acceso</h3><p>Solo participantes y personal autorizado ven los campos necesarios. No devuelvas el libro completo al cliente para filtrarlo localmente. Conserva evidencia operativa separada de analítica. Anota finalidad, caducidad y ruta de eliminación por almacén.</p><aside><b>Caso propuesto · </b>Una consulta de tercero no revela que dos personas comerciaron ni qué poseían.</aside><h3>Respuesta</h3><p>Distingue recepción, revisión, decisión y reparación aplicada. Comunica siguiente paso sin culpar ni prometer un plazo imposible. Ante acoso o fraude explica cómo reportar el contenido específico mediante Roblox sin obligar a reiniciar el contacto.</p><aside><b>Caso propuesto · </b>El mensaje de seguimiento no revela denunciante, notas internas ni sanciones privadas.</aside><p><a href="https://create.roblox.com/docs/production/publishing/RTBF-and-creators">RTBF and creators</a> · <a href="https://www.playadopt.me/news/trade-changes-and-scam-prevention-update">⚖️ Trade Changes &amp; Scam Prevention update! ⚖️ - Adopt Me!</a> · <a href="https://www.playadopt.me/discover/toys/trade-license">Adopt Me! · Trade License</a> · <a href="https://www.playadopt.me/support">Support - Adopt Me!</a> · <a href="https://en.help.roblox.com/hc/en-us/articles/203312390-How-to-avoid-trading-scams">How to avoid trading scams</a> · <a href="https://en.help.roblox.com/hc/en-us/articles/6566665691924-Contacting-an-Experience-s-Creators-for-Help">Contacting an Experience’s Creators for Help</a> · <a href="https://en.help.roblox.com/hc/en-us/articles/203312410-How-to-Report-Rule-Violations">How to Report Rule Violations</a></p></details><details id="I12"><summary>I12 · Restitución, disputas y correcciones administrativas</summary><h3>Investigación</h3><p>Parte del último recibo confirmado y traza movimientos posteriores, cambios de versión, ubicaciones y reservas. Registra qué observaciones proceden del servidor y cuáles son declaraciones. Aísla el bien afectado si hay riesgo de propagación.</p><aside><b>Caso propuesto · </b>Una aparente pérdida causada por un filtro visual se resuelve reconstruyendo la vista, sin reemitir el objeto.</aside><h3>Decisión</h3><p>Distingue reconstruir una vista, terminar una entrega pendiente, devolver un bien existente o emitir una compensación distinta. Define autoridad y política. Si el bien ya pasó a un tercero, no restaures una copia antigua del perfil del denunciante.</p><aside><b>Caso propuesto · </b>Un tercero de buena fe conserva su estado hasta que una revisión específica determine qué hacer.</aside><h3>Corrección</h3><p>Una reparación referencia caso, decisión original, revisión actual, motivo, aprobador y operación única. Revalida quién tiene el bien y dónde está. Si está colocado consulta dependencias de la parcela. Para cambios de alto impacto separa aprobación y aplicación.</p><aside><b>Caso propuesto · </b>Repetir la corrección del mismo caso devuelve la constancia existente sin otra compensación.</aside><h3>Cierre</h3><p>Explica alcance y vías para aportar nueva evidencia. Conserva resultado de la operación y registra aprendizaje sin datos privados. Un error de sistema exige también corregir la regla que originó la pérdida y preparar regresión.</p><aside><b>Caso propuesto · </b>Al reabrir un caso no se reinicia automáticamente su derecho a compensación.</aside><p><a href="https://create.roblox.com/docs/cloud-services/data-stores/player-data-purchasing">Implement player data and purchasing systems</a> · <a href="https://create.roblox.com/docs/production/publishing/RTBF-and-creators">RTBF and creators</a> · <a href="https://en.help.roblox.com/hc/en-us/articles/203312390-How-to-avoid-trading-scams">How to avoid trading scams</a> · <a href="https://en.help.roblox.com/hc/en-us/articles/6566665691924-Contacting-an-Experience-s-Creators-for-Help">Contacting an Experience’s Creators for Help</a> · <a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction">Compensating Transaction Pattern - Azure Architecture Center</a> · <a href="https://sre.google/sre-book/postmortem-culture/">Google SRE - Blameless Postmortem for System Resilience</a></p></details><details id="I13"><summary>I13 · Escala, degradación y migración de propiedad</summary><h3>Particionado</h3><p>Evita un registro global de todos los jugadores. Separa perfiles, coordinadores y vistas. Elige partición que preserve las invariantes locales y estima tamaño de recibos y tasa de acceso. El ejemplo compartido de Umbral es deliberadamente acotado.</p><aside><b>Caso propuesto · </b>Al crecer la concurrencia se revisa la clave caliente antes de aumentar reintentos.</aside><h3>Presupuesto</h3><p>Limita frecuencia de propuestas en memoria y guarda los compromisos necesarios. Observa peticiones, conflictos, tamaño serializado y edad de operaciones inconclusas. Fija tiempo de espera y variación entre reintentos. Ante saturación pausa nuevas reservas antes que impedir recuperaciones.</p><aside><b>Caso propuesto · </b>Una cola de operaciones inciertas conserva capacidad para reconciliar sin aceptar más cambios.</aside><h3>Traslado</h3><p>Una persona que cambia de servidor no puede conservar dos escritores de inventario. Antes del viaje decide si la oferta se cancela o continúa con la misma operación. En destino consulta el estado vigente y conserva los límites del perfil.</p><aside><b>Caso propuesto · </b>Un autosave retrasado del lugar anterior no repone la lámpara ya entregada.</aside><h3>Migración</h3><p>Añade identificadores estables a copias antiguas mediante un proceso idempotente. Conserva equivalencias de referencias de casa e inventario. Si dos piezas indistinguibles carecen de identidad fiable, registra la ambigüedad antes de transferir.</p><aside><b>Caso propuesto · </b>Una migración interrumpida no vuelve a acuñar IDs para los bienes ya convertidos.</aside><p><a href="https://create.roblox.com/docs/cloud-services/data-stores/best-practices">Best practices for data stores</a> · <a href="https://create.roblox.com/docs/cloud-services/data-stores/error-codes-and-limits">Data store error codes and limits</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/GlobalDataStore">GlobalDataStore</a> · <a href="https://create.roblox.com/docs/cloud-services/data-stores">Data stores</a> · <a href="https://create.roblox.com/docs/cloud-services/memory-stores">Memory stores</a> · <a href="https://create.roblox.com/docs/cloud-services/cross-server-messaging">Cross-server messaging</a> · <a href="https://create.roblox.com/docs/projects/teleport">Teleport between places</a></p></details><details id="I14"><summary>I14 · Calidad, indicadores y respuesta operativa</summary><h3>Embudo</h3><p>Define solicitud, elegibilidad, reserva, revisión, compromiso, aplicación y conciliación por operación única. Distingue rechazo voluntario de bloqueo técnico. Mide abandonos antes de segunda confirmación junto con disputas posteriores.</p><aside><b>Caso propuesto · </b>Menos intercambios y menos errores tras introducir revisión pueden indicar mejor comprensión, pendiente de evidencia.</aside><h3>Salud</h3><p>Registra edad del pendiente más antiguo, proporción de compromisos sin aplicar, reservas vencidas, discrepancias y casos resueltos. Mantén dimensiones acotadas por versión y tipo de operación. Ninguna categoría comercial necesita la identidad del denunciante.</p><aside><b>Caso propuesto · </b>Un aumento de recepciones pendientes dispara una revisión del consumidor de eventos.</aside><h3>Incidente</h3><p>Designa responsable y mecanismo para frenar nuevas transferencias sin ocultar el historial. Prioriza cerrar compromisos existentes y proteger perfiles. Anota momento, alcance, observaciones y criterio de reapertura. Evita revertir todo el juego por un fallo aislado.</p><aside><b>Caso propuesto · </b>El modo de mantenimiento permite consultar propiedad y contactar soporte sin iniciar otro trueque.</aside><h3>Aprendizaje</h3><p>Convierte el incidente en una invariante específica. Si un fallo permitió deshacer una acción después de vender la pieza, exige comparar titular y versión antes de ejecutar la inversa. Registra hipótesis, mecanismo corregido y prueba propuesta.</p><aside><b>Caso propuesto · </b>La corrección queda marcada como pendiente de evidencia hasta que el usuario autorice pruebas.</aside><p><a href="https://create.roblox.com/docs/cloud-services/data-stores/best-practices">Best practices for data stores</a> · <a href="https://create.roblox.com/docs/cloud-services/data-stores/error-codes-and-limits">Data store error codes and limits</a> · <a href="https://create.roblox.com/docs/production/analytics/economy-events">Economy events</a> · <a href="https://create.roblox.com/docs/production/analytics/custom-events">Custom events</a> · <a href="https://sre.google/sre-book/postmortem-culture/">Google SRE - Blameless Postmortem for System Resilience</a></p></details><details id="I15"><summary>I15 · Caso Umbral y decisiones de arquitectura</summary><h3>Situación</h3><p>A posee una lámpara colocada en su casa y B una mesa libre. A quiere intercambiar. La política de Umbral exige guardar primero. Evita que una aprobación retire silenciosamente el único objeto de iluminación y facilita explicar por qué se detuvo la operación.</p><aside><b>Caso propuesto · </b>Ofrecer la lámpara colocada devuelve un motivo concreto y conserva la escena.</aside><h3>Alternativa</h3><p>Se podría ofrecer retirar y reservar en una sola decisión si la parcela y el bien comparten autoridad y se muestran sus consecuencias. En una casa compartida con objetos dependientes el coste de coordinación aumenta. Documenta por qué mantienes el paso de guardar.</p><aside><b>Caso propuesto · </b>Un creador que quiera agilizar el flujo recibe una alternativa con precondiciones y recuperación.</aside><h3>Frontera</h3><p>La muestra usa un agregado pequeño con dos participantes, dos parcelas y bienes ganados. Sirve para representar el compromiso en una sola clave. Para perfiles separados se incluye un modelo de decisiones de coordinación. Ninguno resuelve por sí mismo persistencia distribuida completa.</p><aside><b>Caso propuesto · </b>La integración distingue el agregado de demostración del diseño para producción con varios perfiles.</aside><h3>Relevo</h3><p>Comparte entre comercio y vivienda el ID de pieza, versión, ubicación y dueño. Al recibir la mesa, B debe dejar de verla como propia aunque mantenga abierto un editor. El antiguo historial de construcción no tiene autoridad sobre el nuevo dueño.</p><aside><b>Caso propuesto · </b>Una orden tardía de la persona anterior se rechaza y solicita refrescar el estado.</aside><p><a href="https://create.roblox.com/docs/reference/engine/classes/GlobalDataStore">GlobalDataStore</a> · <a href="https://create.roblox.com/docs/scripting/security/client-server-boundary">Securing the client-server boundary</a> · <a href="https://create.roblox.com/docs/cloud-services/data-stores">Data stores</a> · <a href="https://www.playadopt.me/news/trade-changes-and-scam-prevention-update">⚖️ Trade Changes &amp; Scam Prevention update! ⚖️ - Adopt Me!</a> · <a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction">Compensating Transaction Pattern - Azure Architecture Center</a> · <a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/saga">Saga Design Pattern - Azure Architecture Center</a></p></details></section><section class="chapters" id="build"><h2>44 · Advanced Building, Housing &amp; Persistent Construction Systems</h2><details id="H01"><summary>H01 · Fantasía de construcción y modos de edición</summary><h3>Intención</h3><p>Define si el jugador decora, resuelve un problema de ingeniería o administra un negocio. La decoración prioriza composición. Un vehículo necesita uniones y masa. Un restaurante requiere recorridos. Deriva de esa intención qué debe impedir el editor y qué basta con advertir.</p><aside><b>Caso propuesto · </b>Una mesa que bloquea una cocina recibe una advertencia de servicio distinta de una pieza fuera de la parcela.</aside><h3>Referentes</h3><p>Usa Welcome to Bloxburg para estudiar el proceso de construir una vivienda, Build A Boat For Treasure para razonar sobre montaje, Theme Park Tycoon 2 para recorridos y Restaurant Tycoon 2 para operación. Identifica la pregunta de diseño y evita inferir su almacenamiento interno.</p><aside><b>Caso propuesto · </b>Cada referencia se convierte en una hipótesis propia y una diferencia funcional.</aside><h3>Modos</h3><p>Separa visita, selección, colocación, traslado, pintura, demolición y plano. Cada modo declara acción primaria, cancelar, foco, cámara y estado al salir. Un plano puede mostrar alternativas sin reservar bienes hasta confirmar. Identifica claramente los objetos virtuales.</p><aside><b>Caso propuesto · </b>Una orden de cancelar pintura no borra una pieza seleccionada en el modo anterior.</aside><h3>Primera victoria</h3><p>Entrega una habitación útil con un hueco claro y una pieza recuperable. Enseña colocar, girar y guardar con riesgos bajos. Mantén disponible una posición válida si el jugador no domina la cámara. Mide el primer resultado funcional y la recuperación de un error.</p><aside><b>Caso propuesto · </b>La primera sesión permite colocar una lámpara y retirarla sin perderla ni comprar otra.</aside><p><a href="https://create.roblox.com/docs/production/publishing/accessibility">Accessibility guidelines</a> · <a href="https://create.roblox.com/docs/tutorials/use-case-tutorials/modeling/assemble-modular-environments">Assemble modular environments</a> · <a href="https://www.roblox.com/games/185655149/Welcome-to-Bloxburg">Welcome to Bloxburg</a> · <a href="https://www.roblox.com/games/537413528/Build-A-Boat-For-Treasure">Build A Boat For Treasure</a> · <a href="https://www.roblox.com/games/69184822/Theme-Park-Tycoon-2">Theme Park Tycoon 2</a> · <a href="https://www.roblox.com/games/3398014311/Restaurant-Tycoon-2">Restaurant Tycoon 2</a></p></details><details id="H02"><summary>H02 · Parcelas, identidad espacial y permisos</summary><h3>Parcela lógica</h3><p>Distingue houseId persistente de parcela física disponible en este servidor. Reserva una parcela por arrendamiento y generación. Los objetos se guardan en coordenadas locales de casa. Al volver se puede instanciar en otro solar compatible sin reescribir cada pieza.</p><aside><b>Caso propuesto · </b>Una casa que cambia de solar conserva la relación entre la mesa y la puerta.</aside><h3>Límites</h3><p>Define suelo válido como conjunto de celdas, polígonos o volúmenes. Excluye vías públicas, zonas de aparición y accesos. Comprueba huella completa tras rotación, incluyendo voladizos según la regla de producto. La ubicación del pivote no basta.</p><aside><b>Caso propuesto · </b>Una mesa cuyo centro está dentro pero invade el camino exterior se rechaza.</aside><h3>Roles</h3><p>Separa visitar, mover, guardar, construir, pintar, destruir, publicar plano y transferir propiedad. El dueño de casa no obtiene automáticamente permiso para vender lo aportado por otra persona. Aplica condiciones en servidor a cada orden.</p><aside><b>Caso propuesto · </b>Un decorador con permiso de movimiento no puede guardar en su mochila el bien del dueño.</aside><h3>Revocación</h3><p>Vincula invitación a casa, actor, acciones, plazo y revisión. Al revocar, libera vista previa y cancela acciones sin confirmar. Una operación ya aplicada exige una inversa autorizada. El cliente debe perder herramientas y mantener salida segura.</p><aside><b>Caso propuesto · </b>Un invitado que confirma después de perder acceso conserva una explicación y no modifica la casa.</aside><p><a href="https://create.roblox.com/docs/scripting/security/client-server-boundary">Securing the client-server boundary</a> · <a href="https://create.roblox.com/docs/workspace/streaming">Instance streaming</a> · <a href="https://create.roblox.com/docs/reference/engine/datatypes/CFrame">CFrame</a> · <a href="https://create.roblox.com/docs/cloud-services/data-stores">Data stores</a> · <a href="https://www.redblobgames.com/grids/parts/">Grid parts and relationships</a></p></details><details id="H03"><summary>H03 · Coordenadas, pivotes y orientación</summary><h3>Marco local</h3><p>Usa un CFrame de ancla por planta o casa. Para convertir un punto mundial a local aplica PointToObjectSpace. Para transformaciones completas usa ToObjectSpace. Reconstruye con ancla por transformación local. Guarda semántica de ejes y escala de cuadrícula junto al catálogo.</p><aside><b>Caso propuesto · </b>Una casa girada noventa grados conserva exactamente la posición relativa de un estante.</aside><h3>Pivote</h3><p>Selecciona un origen repetible. Una lámpara de suelo usa centro inferior. Un cuadro usa centro posterior. La bisagra de una puerta usa su eje de giro. Alinea el modelo con PivotTo y conserva desplazamiento entre el punto de montaje y el pivote artístico.</p><aside><b>Caso propuesto · </b>Un sofá con pivote en el centro geométrico no se hunde medio asiento al situarlo sobre el suelo.</aside><h3>Anclajes</h3><p>Si el conector A está en coordenadas locales del modelo y el objetivo mundial es B, la transformación del modelo es B por la inversa de A, con la corrección de orientación necesaria para caras opuestas. Etiqueta género de unión, tipo y espacio libre.</p><aside><b>Caso propuesto · </b>El extremo de una tubería sigue enfrentado al puerto al girar toda la parcela.</aside><h3>Normalización</h3><p>Guarda índices enteros de posición y de giro cuando el modo sea modular. Para orientación libre cuantiza según precisión de diseño y reconstruye siempre desde estado canónico. Evita encadenar rotaciones incrementales sobre el último modelo visual.</p><aside><b>Caso propuesto · </b>Cuatro giros de un cuarto de vuelta recuperan la huella y orientación originales.</aside><p><a href="https://create.roblox.com/docs/reference/engine/classes/Model">Model</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/PVInstance">PVInstance</a> · <a href="https://create.roblox.com/docs/reference/engine/datatypes/CFrame">CFrame</a> · <a href="https://create.roblox.com/docs/reference/engine/datatypes/Vector3">Vector3</a> · <a href="https://create.roblox.com/docs/studio/pivot-tools">Pivot tools</a> · <a href="https://create.roblox.com/docs/studio/align-tool">Align tool</a></p></details><details id="H04"><summary>H04 · Rejillas, tamaños pares y ajuste libre</summary><h3>Convención</h3><p>Umbral define el ancla en la esquina mínima del suelo, celdas desde cero y rectángulos semiabiertos. Una pieza de ancho w y fondo d con esquina x,z ocupa desde x hasta x+w excluido. Su centro en studs es (x+w/2, z+d/2) por tamaño de celda.</p><aside><b>Caso propuesto · </b>Una mesa de dos por uno con origen cero se centra en una celda de distancia horizontal y media de profundidad.</aside><h3>Giro</h3><p>Para los cuartos de vuelta impares intercambia ancho y fondo. Define si se conserva esquina, centro o punto tomado. El ejemplo conserva esquina. Para conservar centro con tamaños pares e impares calcula la nueva esquina y resuelve medios pasos con una regla de desempate compartida.</p><aside><b>Caso propuesto · </b>Al girar junto al borde se marca inválido si la nueva huella sale del terreno, sin desplazar la pieza a escondidas.</aside><h3>Ajuste</h3><p>Para colocar por centro calcula la esquina continua como punto local dividido por paso menos media huella. Aplica redondeo al más cercano con regla explícita para empates. Para puntos fuera del terreno evita convertir una intersección inválida en colocación silenciosa.</p><aside><b>Caso propuesto · </b>Una vista previa sobre el borde negativo indica fuera de parcela en vez de saltar a la esquina contraria.</aside><h3>Modo libre</h3><p>Separa traslación libre de ajuste magnético. Prioriza anclajes compatibles, luego planos de pared, después cuadrícula. Usa radio de entrada menor que el de salida para que no oscile entre candidatos. Conserva una forma de desactivar el imán.</p><aside><b>Caso propuesto · </b>Al deslizar un cuadro entre dos paneles, una variación minúscula no alterna continuamente la pared elegida.</aside><p><a href="https://create.roblox.com/docs/reference/engine/datatypes/CFrame">CFrame</a> · <a href="https://create.roblox.com/docs/reference/engine/datatypes/Vector3">Vector3</a> · <a href="https://create.roblox.com/docs/tutorials/use-case-tutorials/modeling/assemble-modular-environments">Assemble modular environments</a> · <a href="https://create.roblox.com/docs/studio/align-tool">Align tool</a> · <a href="https://www.redblobgames.com/grids/parts/">Grid parts and relationships</a></p></details><details id="H05"><summary>H05 · Cámara, rayos y previsualización</summary><h3>Origen de entrada</h3><p>Elige ScreenPointToRay o ViewportPointToRay según el sistema de coordenadas del puntero y los insets de interfaz. Documenta dónde se convierte el punto y evita corregir dos veces el margen. Para mando utiliza cursor virtual o centro de mira.</p><aside><b>Caso propuesto · </b>La posición bajo la barra superior coincide con la celda prevista por la interfaz.</aside><h3>Intersección</h3><p>Lanza el rayo desde la cámara con longitud limitada. Excluye la vista previa y objetos irrelevantes mediante RaycastParams. Comprueba instancia, normal, zona y distancia. Si no hay impacto no reutilices el último punto válido para confirmar.</p><aside><b>Caso propuesto · </b>Apuntar al cielo desactiva confirmación aunque antes hubiera un suelo válido.</aside><h3>Plano de edición</h3><p>Para un piso definido puede usarse intersección con plano. Calcula distancia paramétrica como producto escalar de la normal con origen de plano menos origen de rayo, dividido por el producto de normal y dirección. Rechaza denominador casi nulo, distancia negativa y rangos excesivos.</p><aside><b>Caso propuesto · </b>Una vista casi horizontal no manda la pieza a cientos de studs de distancia.</aside><h3>Fantasma</h3><p>El cliente proyecta un sustituto sin colisión, interacción o autoridad sobre inventario. Indica válido, inválido y pendiente mediante contorno, texto y forma. El servidor recibe intención mínima y recompone con su catálogo. Nunca confíes en la posición del fantasma.</p><aside><b>Caso propuesto · </b>Mientras llega confirmación no aparecen dos copias sólidas ni se gasta la pieza dos veces.</aside><p><a href="https://create.roblox.com/docs/workspace/raycasting">Raycasting</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/Camera">Camera</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/DragDetector">DragDetector</a> · <a href="https://create.roblox.com/docs/reference/engine/datatypes/RaycastParams">RaycastParams</a> · <a href="https://create.roblox.com/docs/input/input-action-system">Input Action System</a> · <a href="https://create.roblox.com/docs/input/gamepad">Gamepad input</a></p></details><details id="H06"><summary>H06 · Colisión, ocupación y precisión geométrica</summary><h3>Filtro amplio</h3><p>Usa índice de celdas para piezas de rejilla y una consulta de caja orientada para candidatos físicos. GetPartBoundsInBox compara límites de partes y puede devolver falsos positivos en mallas huecas. Filtra componentes ajenos al criterio, como decoración plana.</p><aside><b>Caso propuesto · </b>Una caja que alcanza el hueco de un arco no demuestra por sí sola que la pieza choque con la geometría.</aside><h3>Detalle</h3><p>GetPartsInPart permite contrastar volumen ocupado según la representación de colisión. Para rectángulos libres en un plano también puedes proyectar sobre los ejes de ambas piezas. Si un eje separa los intervalos, no se solapan. Para volumen 3D usa reglas de altura adicionales o un método completo.</p><aside><b>Caso propuesto · </b>Dos mesas rotadas cuyos límites alineados se tocan pueden dejar espacio real entre sus huellas.</aside><h3>Contacto</h3><p>Define si compartir una cara es legal. Con celdas semiabiertas hay solapamiento solo si ambos intervalos se cruzan con longitud positiva. Para decimales establece tolerancia en studs coherente con el tamaño de pieza. Diferencia penetración de holgura para uso.</p><aside><b>Caso propuesto · </b>Dos armarios pegados pueden coexistir, pero la puerta abierta conserva el volumen que requiere.</aside><h3>Filtros</h3><p>Configura reglas para grupos de colisión, CanQuery, CanCollide, exclusiones y límites de resultados. Una consulta limitada sirve para encontrar un bloqueo cierto. No concluyas que está libre si se truncaron candidatos y el filtro final se aplica después.</p><aside><b>Caso propuesto · </b>Un adorno no bloqueante devuelto primero no oculta el obstáculo sólido siguiente.</aside><p><a href="https://create.roblox.com/docs/workspace/collisions">Collisions</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/WorldRoot">WorldRoot</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/BasePart">BasePart</a> · <a href="https://create.roblox.com/docs/reference/engine/datatypes/OverlapParams">OverlapParams</a> · <a href="https://www.geometrictools.com/Documentation/MethodOfSeparatingAxes.pdf">Intersection of Convex Objects: The Method of Separating Axes</a> · <a href="https://developer.mozilla.org/en-US/docs/Games/Techniques/3D_collision_detection">3D collision detection - Game development</a></p></details><details id="H07"><summary>H07 · Arquitectura modular, muros y plantas</summary><h3>Elementos</h3><p>Modela suelo como celdas, postes como vértices y paredes como aristas. Canoniza la arista por extremos ordenados y nivel para que dos habitaciones compartan una pared. Conserva revestimientos interiores por cara cuando proceda.</p><aside><b>Caso propuesto · </b>Al pintar una habitación solo cambia el acabado interior y la habitación contigua mantiene el suyo.</aside><h3>Aberturas</h3><p>Una puerta o ventana ocupa un intervalo del muro con altura, márgenes y orientación. Reserva barrido de hoja y paso. Genera tramos de muro alrededor de huecos o usa módulos preparados. Limita geometría dinámica y conserva reconstrucción por datos.</p><aside><b>Caso propuesto · </b>Eliminar una ventana restituye el tramo correcto sin dejar una pared doble.</aside><h3>Pisos</h3><p>Mantén nivel lógico, elevación, altura útil, huecos de escalera y acceso vertical. Una escalera ocupa un volumen que cruza plantas y conecta nodos de navegación. Verifica desembarco superior y espacio de cámara.</p><aside><b>Caso propuesto · </b>Un techo nuevo no interrumpe la cabeza del avatar ni tapa la llegada de una escalera.</aside><h3>Cubiertas</h3><p>Obtén contorno de habitaciones y detecta bucles abiertos antes de proponer techo automático. Separa superficie habitable y alero decorativo. Para modo interior permite ocultar temporalmente cubiertas sin retirar su colisión del mundo compartido.</p><aside><b>Caso propuesto · </b>Una habitación con pared incompleta muestra el borde abierto en vez de crear un techo imposible.</aside><p><a href="https://create.roblox.com/docs/reference/engine/datatypes/CFrame">CFrame</a> · <a href="https://create.roblox.com/docs/studio/pivot-tools">Pivot tools</a> · <a href="https://create.roblox.com/docs/tutorials/use-case-tutorials/modeling/assemble-modular-environments">Assemble modular environments</a> · <a href="https://create.roblox.com/docs/parts/models">Models</a> · <a href="https://www.redblobgames.com/grids/parts/">Grid parts and relationships</a> · <a href="https://create.roblox.com/docs/parts/solid-modeling">Solid modeling</a></p></details><details id="H08"><summary>H08 · Apoyo, dependencias y ensamblajes</summary><h3>Soporte</h3><p>Distingue apoyo de suelo, pared, techo, superficie de mueble y ensamble físico. Una lámpara de mesa exige superficie útil y altura libre. Define área mínima de apoyo y qué salientes son decorativos. Un rayo bajo el centro no detecta todas las patas.</p><aside><b>Caso propuesto · </b>Una mesa con dos patas sobre el vacío queda fuera de una regla que exige cuatro apoyos.</aside><h3>Dependencias</h3><p>Guarda parentId y transformación local del hijo cuando deba seguir al soporte. Impide referencias circulares. Para mover el padre comprueba el conjunto final contra el exterior y conserva relaciones internas válidas. Limita profundidad y cantidad de hijos.</p><aside><b>Caso propuesto · </b>Mover una mesa con florero bajo una repisa bloquea la acción si el florero atraviesa la repisa.</aside><h3>Demolición</h3><p>Ofrece recoger hijos, mover a depósito o cancelar según propiedad. Presenta coste y alcance antes de confirmar. Si faltan permisos o capacidad, no dejes hijos huérfanos. Una eliminación parcial requiere una operación recuperable.</p><aside><b>Caso propuesto · </b>Eliminar una estantería prestada no destruye las piezas depositadas por otro jugador.</aside><h3>Física</h3><p>Una casa estática suele admitir modelos anclados. Una construcción funcional necesita ensamblajes, uniones y autoridad de red decididos por diseño. No uses la simulación física de un cliente como justificación de una transferencia persistente.</p><aside><b>Caso propuesto · </b>Una pieza arrastrada visualmente no cambia titularidad ni posición durable hasta la decisión válida.</aside><p><a href="https://create.roblox.com/docs/reference/engine/classes/Model">Model</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/PVInstance">PVInstance</a> · <a href="https://create.roblox.com/docs/studio/pivot-tools">Pivot tools</a> · <a href="https://create.roblox.com/docs/physics/assemblies">Assemblies</a> · <a href="https://create.roblox.com/docs/physics/network-ownership">Network ownership</a> · <a href="https://create.roblox.com/docs/reference/engine/datatypes/Vector3">Vector3</a></p></details><details id="H09"><summary>H09 · Circulación, habitabilidad y agentes</summary><h3>Espacio funcional</h3><p>Distingue huella sólida, envolvente de animación, área de interacción y corredor de cámara. Una silla requiere acceso y espacio para levantarse. Para un cofre verifica la postura desde la que se activa y la apertura de su tapa.</p><aside><b>Caso propuesto · </b>Un armario físicamente válido puede ser inutilizable si la cama bloquea el frente.</aside><h3>Conectividad</h3><p>En una rejilla parte de la entrada y recorre vecinos transitables. Exige llegar a salida, puntos de recuperación y servicios imprescindibles. Dilata obstáculos según radio del agente si las celdas son menores que su ancho. Un recorrido de centros no demuestra paso real.</p><aside><b>Caso propuesto · </b>Una fila completa de muebles que separa puerta y salida se rechaza antes de confirmar.</aside><h3>Navegación</h3><p>Para NPC considera altura, radio, salto, escaleras y caminos dinámicos. Diferencia zona no cargada, ruta bloqueada y destino retirado. Recalcula solo rutas afectadas y limita reintentos. Mantén acción de recuperación si una actualización invalida una casa previa.</p><aside><b>Caso propuesto · </b>Un trabajador sin camino devuelve la tarea a una cola en vez de retener un pedido para siempre.</aside><h3>Emergencia</h3><p>Reserva un punto seguro fuera del área editable. Evita que una edición encierre a un visitante. Ofrece salida accesible aunque falle una animación o el propietario abandone. No permitas que el editor bloquee controles esenciales.</p><aside><b>Caso propuesto · </b>Un visitante puede volver a la entrada cuando el constructor cierra una pared a su alrededor.</aside><p><a href="https://create.roblox.com/docs/workspace/raycasting">Raycasting</a> · <a href="https://create.roblox.com/docs/characters/pathfinding">Pathfinding</a> · <a href="https://www.redblobgames.com/grids/parts/">Grid parts and relationships</a> · <a href="https://www.redblobgames.com/pathfinding/a-star/introduction.html">Introduction to the A* Algorithm</a> · <a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction">Compensating Transaction Pattern - Azure Architecture Center</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/ProximityPrompt">ProximityPrompt</a></p></details><details id="H10"><summary>H10 · Experiencia de editor multiplataforma</summary><h3>Escritorio</h3><p>Separa seleccionar, desplazar cámara, girar, confirmar y cancelar. Ignora gestos consumidos por menús y campos de texto. Una captura de arrastre pertenece a una sola operación hasta cancelación o liberación. Mantén atajos visibles y reasignables cuando proceda.</p><aside><b>Caso propuesto · </b>Teclear el nombre de una casa no activa giro ni demolición.</aside><h3>Táctil</h3><p>Separa el punto de contacto de la pieza para no tapar la huella. Usa confirmación explícita y permite mover cámara con una segunda acción distinguible. Reserva márgenes para controles del sistema y adapta orientación y alcance de pulgar.</p><aside><b>Caso propuesto · </b>Soltar un gesto de cámara no compra ni coloca un objeto bajo un botón.</aside><h3>Mando</h3><p>Separa navegación de catálogo y control del mundo mediante contextos. Marca objeto activo, dirección y paso. Al cerrar un modal devuelve foco a una opción vigente. Si se desconecta el mando conserva la selección sin confirmar.</p><aside><b>Caso propuesto · </b>El usuario puede corregir y cancelar una pieza sin cursor de ratón.</aside><h3>Feedback</h3><p>Prioriza una razón accionable como «Gira la mesa» o «Guarda primero la lámpara». Acompaña sonidos con texto e icono. En movimiento reducido reemplaza rebote por transición directa. Reserva estado de espera y recuperación ante respuesta perdida.</p><aside><b>Caso propuesto · </b>Un rechazo de servidor corrige la vista previa y deja una acción útil sin abrir varias ventanas.</aside><p><a href="https://create.roblox.com/docs/reference/engine/classes/Camera">Camera</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/DragDetector">DragDetector</a> · <a href="https://create.roblox.com/docs/input/input-action-system">Input Action System</a> · <a href="https://create.roblox.com/docs/input/gamepad">Gamepad input</a> · <a href="https://create.roblox.com/docs/production/publishing/accessibility">Accessibility guidelines</a> · <a href="https://create.roblox.com/docs/ui/position-and-size">Position and size UI objects</a></p></details><details id="H11"><summary>H11 · Arte, materiales y personalización coherente</summary><h3>Investigación visual</h3><p>Cuando se solicite diseño busca referencias originales de interiorismo, carpintería y vistas de juego. Pinterest puede ayudar a descubrir composiciones. Rastrea autor, uso permitido, escala y principio transferible. Para una lámpara estudia base, apoyo, difusor, cable y patrón de luz.</p><aside><b>Caso propuesto · </b>Una imagen bonita con base imposible se utiliza para paleta y se descarta su apoyo físico.</aside><h3>Kit modular</h3><p>Define medidas nominales, grosor de pared, altura de zócalo, puntos de unión, escala de textura y variantes de esquina. Diseña piezas de transición. Evita que la solución dependa de ocultar grietas con decoración superpuesta.</p><aside><b>Caso propuesto · </b>Las juntas continúan en una habitación de dos módulos y en otra de cinco.</aside><h3>Color y coste</h3><p>Separa acabado de estructura. Ofrece canales de personalización con contraste suficiente y límites de materiales y luces por zona. Una vista previa de pintura no compromete divisa. Declara si el precio corresponde a cara, pieza o vivienda.</p><aside><b>Caso propuesto · </b>Pintar cuatro caras y cancelar no registra cuatro compras ni deja materiales locales persistentes.</aside><h3>Lectura</h3><p>Establece una vista a altura de avatar y otra de edición. Conserva contraste de accesos, silueta de muebles y sombras de contacto. Deja zonas de descanso visual y comprueba como criterio futuro las uniones bajo distintos perfiles de calidad.</p><aside><b>Caso propuesto · </b>Al reducir luces decorativas se mantiene reconocible la puerta y el punto de interacción.</aside><p><a href="https://create.roblox.com/docs/production/publishing/accessibility">Accessibility guidelines</a> · <a href="https://create.roblox.com/docs/projects/assets/packages">Packages</a> · <a href="https://create.roblox.com/docs/studio/pivot-tools">Pivot tools</a> · <a href="https://create.roblox.com/docs/tutorials/use-case-tutorials/modeling/assemble-modular-environments">Assemble modular environments</a> · <a href="https://create.roblox.com/docs/studio/align-tool">Align tool</a> · <a href="https://create.roblox.com/docs/parts/meshes">Meshes</a></p></details><details id="H12"><summary>H12 · Comandos, lotes y deshacer seguro</summary><h3>Intención</h3><p>Cada orden describe actor autenticado, casa, objeto, posición lógica, giro, revisión esperada y operación. Recompón el coste y geometría en servidor. Guarda antes y después mínimos para una posible inversa, sin confiar en una copia entregada por el cliente.</p><aside><b>Caso propuesto · </b>Repetir el envío de colocar tras un timeout obtiene el recibo anterior.</aside><h3>Deshacer</h3><p>Una inversa es una nueva orden. Exige que la pieza actual corresponda a la revisión resultante original, conserve titular y permiso y tenga libre el antiguo espacio. Revalida dependencias, recursos y circulación. Nunca restaures un perfil completo para deshacer un mueble.</p><aside><b>Caso propuesto · </b>Deshacer tras vender la pieza se rechaza sin recuperarla del nuevo titular.</aside><h3>Rehacer</h3><p>Mantén una rama de acciones reversibles. Tras un cambio incompatible descarta o invalida la rama futura. Explica al usuario si el espacio volvió a ocuparse. Evita que deshacer una compra irreversible prometa automáticamente un reembolso.</p><aside><b>Caso propuesto · </b>Una mesa retirada y reemplazada por un sofá no se superpone al rehacer su posición.</aside><h3>Lotes</h3><p>Una brocha o plano masivo genera una lista ordenada de operaciones. Proyecta el resultado sobre copia, calcula coste y solicita confirmación. Si se permite aplicación parcial declara el subconjunto aceptado y el coste real. Para modo íntegro rechaza todo al primer conflicto.</p><aside><b>Caso propuesto · </b>Un plano de diez piezas con una salida bloqueada no cobra las diez ni deja nueve por sorpresa.</aside><p><a href="https://create.roblox.com/docs/reference/engine/classes/GlobalDataStore">GlobalDataStore</a> · <a href="https://create.roblox.com/docs/scripting/security/client-server-boundary">Securing the client-server boundary</a> · <a href="https://refactoring.guru/design-patterns/command">Command</a> · <a href="https://refactoring.guru/design-patterns/memento">Memento</a></p></details><details id="H13"><summary>H13 · Coedición, planos y contenido de usuarios</summary><h3>Concurrencia</h3><p>Muestra presencia y selección tentativa mediante mensajes ligeros. Mantén revisión autoritativa por casa o región. Un bloqueo con vencimiento mejora la experiencia sin garantizar persistencia. El servidor debe decidir conflictos sobre el estado actual.</p><aside><b>Caso propuesto · </b>Dos editores apuntan a la misma celda. El segundo recibe el ocupante vigente y una ruta de recolocación.</aside><h3>Permisos finos</h3><p>Usa presupuesto separado de permisos. Un colaborador puede redistribuir modelos sin gastar divisa, retirar bienes o publicar planos. Conserva el propietario de cada aportación. Revalida al confirmar aunque la interfaz siga abierta.</p><aside><b>Caso propuesto · </b>Revocar un permiso durante el arrastre impide la orden final.</aside><h3>Planos</h3><p>Un plano describe definiciones permitidas, geometría y parámetros. No debe contener titularidad, recibos, scripts o IDs de bienes reutilizables como concesiones. Resuelve materiales disponibles y faltantes al aplicar. Valida tamaño y referencias antes de expandir.</p><aside><b>Caso propuesto · </b>Importar una casa con diez lámparas solo ofrece colocar las que el usuario posee o adquirir las faltantes por un flujo autorizado.</aside><h3>Seguridad social</h3><p>Los nombres y carteles visibles requieren filtrado y limitaciones aplicables de Roblox. Revisa también construcciones visuales denunciables. Ofrece ocultar o reportar la obra por versión y conserva ruta de retirada sin exponer al denunciante.</p><aside><b>Caso propuesto · </b>Un nombre no disponible por fallo de filtrado se sustituye por una etiqueta editorial segura.</aside><p><a href="https://create.roblox.com/docs/scripting/security/client-server-boundary">Securing the client-server boundary</a> · <a href="https://create.roblox.com/docs/cloud-services/memory-stores">Memory stores</a> · <a href="https://create.roblox.com/docs/cloud-services/cross-server-messaging">Cross-server messaging</a> · <a href="https://create.roblox.com/docs/production/publishing/RTBF-and-creators">RTBF and creators</a> · <a href="https://create.roblox.com/docs/ui/text-filtering">Text filtering</a> · <a href="https://create.roblox.com/docs/chat/guidelines">Chat system guidelines</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/RemoteEvent">RemoteEvent</a></p></details><details id="H14"><summary>H14 · Serialización, guardado y evolución de viviendas</summary><h3>Esquema</h3><p>Guarda esquema, houseId, revisión, versión de catálogo y lista de instancias lógicas. Cada entrada referencia una copia por ID y conserva posición local, giro, nivel, parentId y estilo autorizado. Evita guardar instancias Roblox o CFrame crudo en DataStore. Reconstruye índices al cargar.</p><aside><b>Caso propuesto · </b>Mover el solar mundial no altera las posiciones persistidas en la casa.</aside><h3>Guardado</h3><p>Para casas pequeñas agrupa estado relacionado en una clave cuando la propiedad lo permita. Para ediciones frecuentes conserva cambios pendientes con acuse diferenciado de guardado durable. Controla escritor de sesión y presupuesto. Una caída no equivale a una casa vacía.</p><aside><b>Caso propuesto · </b>Si falla la carga se presenta recuperación y no se persiste una parcela vacía sobre los datos anteriores.</aside><h3>Grandes construcciones</h3><p>Divide por regiones y escribe fragmentos inmutables con versión nueva. Publica el manifiesto raíz solo tras completar los fragmentos necesarios, usando comparación de revisión. Los lectores continúan en la versión anterior durante la escritura. Recoge huérfanos cuando ya no haya referencias vigentes.</p><aside><b>Caso propuesto · </b>Un fallo antes de actualizar el manifiesto deja visible la versión completa anterior.</aside><h3>Migración</h3><p>Cuando cambie tamaño o pivote conserva variante vieja, transforma por ancla lógica o mueve la pieza a depósito recuperable. Reconstruye dependencias y caminos. Registra ID de migración y resultado por entrada. No vuelvas a conceder el objeto guardado.</p><aside><b>Caso propuesto · </b>Un mueble ensanchado que ya no cabe conserva propiedad y aparece en una lista de recolocación.</aside><p><a href="https://create.roblox.com/docs/cloud-services/data-stores/player-data-purchasing">Implement player data and purchasing systems</a> · <a href="https://create.roblox.com/docs/cloud-services/data-stores/best-practices">Best practices for data stores</a> · <a href="https://create.roblox.com/docs/cloud-services/data-stores/error-codes-and-limits">Data store error codes and limits</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/GlobalDataStore">GlobalDataStore</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/DataStoreKeyInfo">DataStoreKeyInfo</a> · <a href="https://create.roblox.com/docs/projects/assets/packages">Packages</a> · <a href="https://create.roblox.com/docs/cloud-services/data-stores">Data stores</a> · <a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing">Event Sourcing Pattern - Azure Architecture Center</a></p></details><details id="H15"><summary>H15 · Escala, streaming y presupuestos</summary><h3>Presupuesto</h3><p>Estima piezas, triángulos visibles, materiales, luces, sombras, colisiones, consultas, tamaño guardado y tráfico por parcela. Multiplica por número de casas simultáneamente visibles. Fija presupuestos tras evidencia futura por dispositivo. Evita un tope universal de geometría.</p><aside><b>Caso propuesto · </b>Una casa con pocas piezas y muchas luces puede exceder coste antes que otra más poblada.</aside><h3>Índices</h3><p>Para rejilla usa mapa de ocupación y listas por región actualizadas por cambios. Para geometría libre usa cajas candidatas y refinamiento cercano. Desacopla selección por frame de validación de compromiso. Recalcula el sector afectado por el lote.</p><aside><b>Caso propuesto · </b>Una rotación de silla no reconstruye todas las casas del servidor en la arquitectura a escala.</aside><h3>Residencia</h3><p>El servidor conserva el diseño lógico aunque el cliente no tenga una región cargada. Al aparecer, vincula modelo y revisión. Al retirarse libera conexiones de selección y representación temporal. No uses ausencia local para decidir que un bien se perdió.</p><aside><b>Caso propuesto · </b>Una silla descargada por streaming conserva la ocupación y el inventario no gana una copia.</aside><h3>Medición</h3><p>Prepara secciones de MicroProfiler para lectura de plano, validación, creación visual y actualización de índices. Distingue picos de carga inicial y coste continuo en modo edición. Registra tamaño de lote, densidad y hardware cuando se permita medir.</p><aside><b>Caso propuesto · </b>Si un pico procede de materialización masiva, se propone trabajo por tramos antes de quitar funciones de edición.</aside><p><a href="https://create.roblox.com/docs/workspace/streaming">Instance streaming</a> · <a href="https://create.roblox.com/docs/performance-optimization/design">Design for performance</a> · <a href="https://create.roblox.com/docs/performance-optimization/microprofiler">MicroProfiler</a> · <a href="https://create.roblox.com/docs/projects/assets/packages">Packages</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/CollectionService">CollectionService</a> · <a href="https://create.roblox.com/docs/physics/assemblies">Assemblies</a> · <a href="https://create.roblox.com/docs/parts/meshes">Meshes</a></p></details><details id="H16"><summary>H16 · Caso integrado Umbral y límites de entrega</summary><h3>Escena</h3><p>Una sala rectangular tiene entrada y salida reservadas, una mesa de dos por uno y una lámpara de una celda. El servidor recibe coordenadas de esquina y cuarto de vuelta. La vista calcula el pivote en el centro inferior de la huella. Cada copia lleva versión y titular.</p><aside><b>Caso propuesto · </b>Una mesa girada en la última columna entra si respeta el fondo y no ocupa acceso.</aside><h3>Conflicto</h3><p>Si se quiere comerciar una pieza colocada se exige guardar. Guardar incrementa la versión, reservar excluye edición y comprometer cambia el dueño. La inversa de una orden anterior no puede eludir ninguna de esas restricciones.</p><aside><b>Caso propuesto · </b>Un deshacer recibido con la nueva revisión global y un recibo antiguo todavía falla al comparar propietario y versión de la copia.</aside><h3>Decisiones</h3><p>El ejemplo prioriza legibilidad mediante recalcular ocupación en una sala pequeña. Para miles de piezas sustituye ese recorrido por índices actualizados de forma coherente con la transacción. La conectividad es de celdas para un agente puntual. Cámara, altura, radio y NPC reales necesitan otra etapa.</p><aside><b>Caso propuesto · </b>La salida lógica se conserva sin declarar que un avatar físico pueda pasar por la escena.</aside><h3>Continuidad</h3><p>Entrega modelo de datos, procedimientos, referencias y casos pendientes. Discrimina fuentes escritas de funcionalidad conectada y evidencia observada. Para retomar fija revisión del catálogo y proyecto. No aplicar el ejemplo sobre inventarios reales sin adaptar al escritor existente.</p><aside><b>Caso propuesto · </b>Un segundo agente reconoce que aún debe integrar UI, catálogo, separación de perfiles y adaptación física.</aside><p><a href="https://create.roblox.com/docs/reference/engine/classes/GlobalDataStore">GlobalDataStore</a> · <a href="https://create.roblox.com/docs/reference/engine/classes/PVInstance">PVInstance</a> · <a href="https://create.roblox.com/docs/reference/engine/datatypes/CFrame">CFrame</a> · <a href="https://create.roblox.com/docs/cloud-services/data-stores">Data stores</a> · <a href="https://www.redblobgames.com/grids/parts/">Grid parts and relationships</a> · <a href="https://refactoring.guru/design-patterns/command">Command</a></p></details></section><section id="source"><h2>Umbral · Código y pruebas pendientes</h2><details><summary>README.md</summary><pre tabindex="0"># Umbral · El mueble, su ubicación y su titular
+Código Luau de referencia sin ejecutar. No es un servicio de comercio instalado. La pregunta central es qué debe ocurrir si dos sistemas quieren usar la misma copia. La respuesta del ejemplo es guardar, reservar, revisar, confirmar y solo después permitir que la nueva persona la coloque.
+
+## Archivos y alcance
+- Grid.luau representa una sala rectangular de 2 a 64 celdas por eje. Comprueba ocupación, límite, dos accesos y camino ortogonal de un agente puntual. La entrada es (0,0) y la salida es (ancho menos uno, profundidad menos uno). Los cuatro giros conservan la esquina mínima de la huella. Todos los objetos del ejemplo son sólidos.
+- Placement.luau convierte puntos locales y calcula CFrame para un modelo cuyo pivote esté centrado en la base. display mueve una representación solo cuando un integrador la invoca. No controla cámara ni recibe entradas. La convención de giro positivo es la de CFrame.Angles alrededor de Y.
+- Home.luau propone cambios en la copia de trabajo. Solo el propietario coloca desde la mochila y guarda. Un editor autorizado mueve objetos ya colocados. Cada inversa comprueba actor, permiso, versión de objeto, reserva, ocupación y circulación.
+- Trade.luau gestiona una oferta de una copia por cada parte, ambas de origen earned. El iniciador reserva su pieza. El invitado reserva la suya al aceptar. Los dos confirman la revisión. Cambiar la pieza solicitada suelta la antigua y exige nueva aceptación y dos confirmaciones. Para cambiar la aportación del iniciador se cancela y se abre otra oferta. El plazo de ejemplo es 120 segundos, sin extensión por edición.
+- Ledger.luau es el punto de entrada para las reglas anteriores. No invoques Home.apply o Trade.apply sobre el original. Ledger crea copias de trabajo y conserva el estado previo al rechazar. Los resultados se tratan como inmutables por convención. Devuelve estado, código y recibo interno si corresponde. Solo el estado devuelto puede convertirse en autoritativo.
+- Store.luau propone un adaptador de servidor para una única clave ya inicializada. No crea perfiles, no instala remotos, no sirve recibos comerciales Roblox y no escribe al importarlo. submit sí realizaría una operación real si se invocara con un DataStore real. El actor se toma del Player autenticado. La clave, límites de frecuencia, autorización de acceso al agregado, vinculación de IDs de solicitud a la sesión y control de proximidad si procede corresponden al integrador.
+- Saga.luau es un modelo puro independiente para decisiones entre perfiles separados. El ejemplo no implementa su coordinador persistente ni transfiere objetos entre dos claves reales.
+- Fixture.luau contiene datos inventados y queda fuera del proyecto Rojo junto con los cuatro spec. default.project.json solo describe los siete ModuleScripts en ServerScriptService/Umbral. No incluye scripts de arranque, interfaz ni datos reales. Para una futura vista previa local extrae una copia revisada de la geometría pública. Nunca repliques el agregado privado al cliente.
+
+## Contrato de comandos
+Para el reductor puro cada orden contiene id, actor, rev y op. Actor es un identificador textual. Store.submit recibe la orden sin actor y lo asigna en servidor. No aceptes del cliente el estado, un identificador de almacén, la política o el reloj. El servidor debe emitir o vincular un ID estable al intento y mantenerlo en los reintentos. El ejemplo usa IDs de hasta 64 caracteres alfanuméricos, guion o subrayado. Las revisiones son enteros no negativos. Todos los campos adicionales se rechazan.
+
+Operación | Otros campos requeridos | Decisión
+---|---|---
+place, move | house, item, x, z, q | q está entre cero y tres
+store | house, item | Libera ubicación manteniendo titular
+undo | ref | Referencia el recibo de una edición propia
+offer | give, want | El ID de solicitud identifica el trato
+replace | trade, version, want | Solo el iniciador puede cambiar la pieza solicitada
+accept | trade, version | El invitado acepta esta composición
+confirm | trade, version | Cada persona confirma por separado
+cancel | trade, version | Cierra una oferta todavía abierta
+expire | trade, version | Orden interna del reductor tras vencer, no admitida en submit
+
+Una petición aceptada devuelve applied o replayed. Comprueba también receipt.phase. Una confirmación tardía puede registrar expired y nunca debe mostrar éxito comercial. El adaptador devuelve una vista mínima. Un resultado incierto requiere reconciliar con exactamente el mismo ID y contenido, incluida la revisión original. Tras un rechazo stale muestra estado actualizado y pide revisar la intención. No incrementes a ciegas la revisión esperada. Si el reloj de otro servidor está retrasado, clock impide retroceder.
+
+## Secuencia didáctica
+Los tres actores del fixture son titulares 101 y 202 y editor 303. La lámpara a está en north y la mesa b está guardada por 202.
+
+1. En revisión cero, ofrecer a por b encuentra store_first. No se escribe nada.
+2. Guardar a deja revisión uno. La sala se proyecta desde el nuevo estado.
+3. Ofrecer a por b deja revisión dos y versión de oferta uno. 202 todavía puede rechazar.
+4. Tras la aceptación de 202, ambas copias quedan reservadas en revisión tres. Las confirmaciones independientes producen revisiones cuatro y cinco.
+5. Al comprometer se registran los dos movimientos en el mismo recibo. 202 puede colocar a en south. El historial antiguo de 101 no puede recuperarla.
+
+La secuencia anterior es la especificación esperada, sin resultados observados. Trade.spec añade una sustitución de la pieza solicitada, Home.spec cubre geometría y permisos y Saga.spec cubre la decisión distribuida. Estos tres archivos están pensados para un entorno Luau con require relativo como Lune. Store.spec propone un adaptador de almacenamiento ficticio en un árbol de ModuleScripts aislado para el caso de respuesta perdida. No ejecutar por defecto.
+
+## Qué debe resolverse antes de integrar
+El agregado es deliberadamente pequeño, con casas y bienes bajo la misma clave. La revisión global serializa las acciones y puede generar conflictos en ediciones independientes. El límite de 500 cambios detiene nuevas escrituras con archive_required. Es un freno didáctico y no una política de archivo. Planifica compactación y recuperación antes de alcanzar el límite, sin olvidar operaciones vigentes ni la ventana de reintentos. Este ejemplo no implementa barrido automático de reservas. Debe existir un servicio de vencimiento que recupere ofertas abiertas y escriba la transición interna con la misma autoridad.
+
+No uses este almacén junto con otro escritor de perfiles. Para producción con claves separadas sigue Distribuido.md. Hace falta un registro durable de decisiones, permisos vigentes por operación, límites de carga, recuperación al entrar, política de retención, control de versiones de catálogo y herramientas de soporte. El campo earned solo debe proceder de una clasificación de servidor verificable. La muestra no evalúa PolicyService, no concede compras y no contempla inventarios pagados, espacios limitados de mochila, dependencias entre muebles o un editor 3D completo.
+</pre></details><details><summary>Propiedad.md</summary><pre tabindex="0"># Propiedad y transacciones
+Proyecto ___ / revisión ___ / objetivo ___ / autorización ___
+
+## 1 · Investigación
+Origen del bien, política vigente y límite de la referencia ___
+
+Fuente ___ / decisión ___ / objeción ___ / siguiente paso ___
+
+## 2 · Creatividad
+Préstamo, permiso de uso o transferencia ___
+
+Fuente ___ / decisión ___ / objeción ___ / siguiente paso ___
+
+## 3 · Criterio
+Titular, custodio, elegibilidad, clase y lugar lógico ___
+
+Fuente ___ / decisión ___ / objeción ___ / siguiente paso ___
+
+## 4 · Autocrítica
+Pérdida de acuse y fallo entre dos perfiles ___
+
+Fuente ___ / decisión ___ / objeción ___ / siguiente paso ___
+
+## 5 · Memoria
+Operación, versión de oferta y decisión vigente sin datos personales ___
+
+Fuente ___ / decisión ___ / objeción ___ / siguiente paso ___
+
+## 6 · Coherencia
+Inventario, ubicación, recibo, historial y soporte ___
+
+Fuente ___ / decisión ___ / objeción ___ / siguiente paso ___
+
+## 7 · Aprendizaje de errores
+Invariante de conservación, error previsto y regresión pendiente ___
+
+Fuente ___ / decisión ___ / objeción ___ / siguiente paso ___
+
+## 8 · Dirección autónoma
+Quién decide, qué se puede revertir y cuándo escalar ___
+
+Fuente ___ / decisión ___ / objeción ___ / siguiente paso ___
+
+## Contrato compartido
+Estado | Autoridad | Reserva | Evento | Recibo | Recuperación
+---|---|---|---|---|---
+___|___|___|___|___|___
+
+Mantén datos de soporte fuera de la memoria de diseño. No ejecutar pruebas ni modificar inventarios, pagos o lugares al completar esta ficha.
+</pre></details><details><summary>Vivienda.md</summary><pre tabindex="0"># Vivienda y construcción
+Proyecto ___ / revisión ___ / objetivo ___ / autorización ___
+
+## 1 · Investigación
+Escala, referencia espacial, procedencia de recursos y cámara ___
+
+Fuente ___ / decisión ___ / objeción ___ / siguiente paso ___
+
+## 2 · Creatividad
+Dos soluciones de colocación o control ___
+
+Fuente ___ / decisión ___ / objeción ___ / siguiente paso ___
+
+## 3 · Criterio
+Pivote, ejes, huella, colisión, holgura y ruta ___
+
+Fuente ___ / decisión ___ / objeción ___ / siguiente paso ___
+
+## 4 · Autocrítica
+Cambios de propietario, soporte o permiso durante edición ___
+
+Fuente ___ / decisión ___ / objeción ___ / siguiente paso ___
+
+## 5 · Memoria
+Versión del catálogo, parcela, revisión y cambio pendiente ___
+
+Fuente ___ / decisión ___ / objeción ___ / siguiente paso ___
+
+## 6 · Coherencia
+Modelo físico, comando lógico, inventario e interfaz ___
+
+Fuente ___ / decisión ___ / objeción ___ / siguiente paso ___
+
+## 7 · Aprendizaje de errores
+Fallo de usuario, restitución, caso futuro y evidencia pendiente ___
+
+Fuente ___ / decisión ___ / objeción ___ / siguiente paso ___
+
+## 8 · Dirección autónoma
+Responsable del guardado y alcance autorizado ___
+
+Fuente ___ / decisión ___ / objeción ___ / siguiente paso ___
+
+## Contrato compartido
+Elemento | Huella | Anclaje | Permisos | Dependencias | Recuperación
+---|---|---|---|---|---
+___|___|___|___|___|___
+
+Mantén datos de soporte fuera de la memoria de diseño. No ejecutar pruebas ni modificar inventarios, pagos o lugares al completar esta ficha.
+</pre></details><details><summary>Escenarios.md</summary><pre tabindex="0"># Matriz pendiente de integración
+Solo casos propuestos. No utilizar cuentas, compras o perfiles reales. La autorización para probar debe precisar el entorno. Ninguna fila tiene resultado observado.
+
+Situación | Estímulo futuro | Resultado esperado
+---|---|---
+Elegibilidad | Consulta necesaria no disponible | Aplazar operación afectada
+Bien pagado | Intentar usar la muestra | Rechazo de origen
+Objeto colocado | Incluirlo en oferta | Guardar primero
+Dos ofertas | Reservar la misma copia | Solo una reserva
+Invitado | Intentar guardar un objeto prestado | Sin apropiación
+Sustitución | Cambiar por pieza visualmente idéntica | Invalidar confirmaciones
+Doble clic | Aceptar y salir del modal | No confirmar fase siguiente automáticamente
+Caducidad | Confirmar en el límite | Expirar sin intercambio
+Carrera | Cancelación y última confirmación | Una decisión terminal
+Respuesta perdida | Repetir mismo ID y contenido | Mismo recibo
+ID reutilizado | Cambiar cantidad, tipo o destinatario | Rechazar
+Fallo parcial | Segundo perfil no disponible | Conservar decisión y conciliar
+Expiración durante compromiso | Recibir segundo acuse tarde | Completar sin revertir
+Soporte | Repetir reparación aprobada | Una sola aplicación
+Historial | Consultar como tercero | No revelar datos
+Casa rotada | Reinstanciar sobre otro solar | Misma posición local
+Mueble rectangular | Giro en última columna | Huella completa dentro del suelo
+Entrada bloqueada | Ocupar vecinos de entrada | Rechazar sin consumir
+Movimiento | Reubicar sobre la huella propia | No colisionar consigo mismo
+Permiso revocado | Soltar pieza arrastrada | Restaurar vista vigente
+Objeto vendido | Deshacer acción anterior | No recuperar la copia
+Casa colaborativa | Dos altas en la misma celda | Solo una confirmación
+Móvil | Girar cámara sobre botón | Sin compra ni colocación accidental
+Mando | Cerrar error de colocación | Recuperar foco válido
+Streaming | Descargar habitación | Conservar inventario lógico
+Migración | Crece la huella de una silla | Variante antigua o depósito, sin duplicar
+Plano masivo | Falta una pieza | Presupuesto y faltantes antes de confirmar
+Guardado | Fallo al leer estado | No crear casa vacía sobre la existente
+Cierre | Servidor cae con oferta abierta | Recuperar reserva y determinar cierre
+Carga elevada | Alcanzar límite de historial | Archivar mediante proceso autorizado sin romper recibos
+
+Registrar después de una autorización futura versión, responsables, precondición, esperado, observado, evidencia mínima, limpieza y revisión de pendientes.
+</pre></details><details><summary>Fixture.luau</summary><pre tabindex="0">-- Datos sintéticos para especificaciones offline. No usar como perfil por defecto.
+return function()
+    return {
+        schema=1,rev=0,accounts={[&quot;101&quot;]=true,[&quot;202&quot;]=true,[&quot;303&quot;]=true},
+        rooms={
+            north={owner=&quot;101&quot;,width=5,depth=4,limit=12,editors={[&quot;303&quot;]=true}},
+            south={owner=&quot;202&quot;,width=5,depth=4,limit=12,editors={}},
+        },
+        items={
+            a={kind=&quot;lamp&quot;,owner=&quot;101&quot;,origin=&quot;earned&quot;,ver=0,pos={house=&quot;north&quot;,x=1,z=1,q=0}},
+            b={kind=&quot;desk&quot;,owner=&quot;202&quot;,origin=&quot;earned&quot;,ver=0},
+            c={kind=&quot;lamp&quot;,owner=&quot;101&quot;,origin=&quot;earned&quot;,ver=0},
+            d={kind=&quot;desk&quot;,owner=&quot;101&quot;,origin=&quot;earned&quot;,ver=0},
+            e={kind=&quot;lamp&quot;,owner=&quot;202&quot;,origin=&quot;bound&quot;,ver=0},
+            f={kind=&quot;desk&quot;,owner=&quot;202&quot;,origin=&quot;earned&quot;,ver=0},
+        },
+        receipts={},trades={}
+    }
+end
+</pre></details><details><summary>Grid.luau</summary><pre tabindex="0">-- Sala rectangular de una planta. x,z desde cero. q en cuartos de vuelta.
+local sizes = table.freeze({lamp={1,1}, desk={2,1}, sofa={3,1}, rugSolid={2,2}})
+local function integer(n,lo,hi)
+    return type(n)==&quot;number&quot; and n&gt;=lo and n&lt;=hi and n%1==0
+end
+local function size(kind,q)
+    local s=sizes[kind]
+    if not s or not integer(q,0,3) then return nil end
+    if q%2==1 then return s[2],s[1] end
+    return s[1],s[2]
+end
+local function center(kind,pos)
+    local w,d=size(kind,pos.q)
+    assert(w and integer(pos.x,0,63) and integer(pos.z,0,63))
+    return pos.x+w/2,pos.z+d/2
+end
+local function validate(state,house)
+    local room=state.rooms[house]
+    if not room or not integer(room.width,2,64) or not integer(room.depth,2,64) then
+        return false,&quot;room&quot;
+    end
+    local W,D=room.width,room.depth
+    local blocked={}
+    local count=0
+    for _,item in pairs(state.items) do
+        local a=item.pos
+        if a and a.house==house then
+            count+=1
+            if item.owner~=room.owner or item.lock then return false,&quot;ownership&quot; end
+            local w,d=size(item.kind,a.q)
+            if not w or not integer(a.x,0,W-w) or not integer(a.z,0,D-d) then
+                return false,&quot;bounds&quot;
+            end
+            for row=a.z,a.z+d-1 do
+                for col=a.x,a.x+w-1 do
+                    local index=row*W+col
+                    if blocked[index] then return false,&quot;overlap&quot; end
+                    blocked[index]=true
+                end
+            end
+        end
+    end
+    if count&gt;room.limit then return false,&quot;budget&quot; end
+    local goal=W*D-1
+    if blocked[0] or blocked[goal] then return false,&quot;door&quot; end
+    local queue,seen={0},{[0]=true}
+    local head=1
+    local function add(index)
+        if not blocked[index] and not seen[index] then
+            seen[index]=true
+            table.insert(queue,index)
+        end
+    end
+    while head&lt;=#queue do
+        local n=queue[head]
+        head+=1
+        if n==goal then return true,&quot;ok&quot; end
+        if n%W&gt;0 then add(n-1) end
+        if n%W&lt;W-1 then add(n+1) end
+        if n&gt;=W then add(n-W) end
+        if n&lt;goal-W+1 then add(n+W) end
+    end
+    return false,&quot;no_path&quot;
+end
+return table.freeze({size=size,center=center,validate=validate})
+</pre></details><details><summary>Home.luau</summary><pre tabindex="0">local Grid=if script then require(script.Parent.Grid) else require(&quot;./Grid&quot;)
+local function apply(s,c)
+    local undo=c.op==&quot;undo&quot;
+    local original=undo and s.receipts[c.ref]
+    if undo and (not original or not original.change or original.actor~=c.actor) then
+        return nil,&quot;history&quot;
+    end
+    local old=undo and original.change
+    local id=if undo then old.item else c.item
+    local house=if undo then old.house else c.house
+    local item=s.items[id]
+    local room=s.rooms[house]
+    if not item or not room or item.owner~=room.owner then return nil,&quot;owner&quot; end
+    if item.lock then return nil,&quot;reserved&quot; end
+    if item.pos and item.pos.house~=house then return nil,&quot;other_room&quot; end
+    local owner=c.actor==item.owner
+    if not owner and not (room.editors[c.actor] and item.pos) then return nil,&quot;permission&quot; end
+    local dest
+    if undo then
+        if old.afterVer~=item.ver or old.owner~=item.owner then return nil,&quot;changed&quot; end
+        dest=old.before
+        if not owner and not dest then return nil,&quot;permission&quot; end
+    elseif c.op==&quot;store&quot; then
+        if not owner or not item.pos then return nil,&quot;cannot_store&quot; end
+    elseif c.op==&quot;place&quot; or c.op==&quot;move&quot; then
+        if (c.op==&quot;move&quot;)~=(item.pos~=nil) then return nil,&quot;location&quot; end
+        dest={house=house,x=c.x,z=c.z,q=c.q}
+    else return nil,&quot;op&quot; end
+    local nextItem=table.clone(item)
+    nextItem.ver+=1
+    nextItem.pos=dest
+    s.items[id]=nextItem
+    local ok,why=Grid.validate(s,house)
+    if not ok then return nil,why end
+    return {change={item=id,house=house,owner=item.owner,afterVer=nextItem.ver,before=item.pos}},&quot;ok&quot;
+end
+return table.freeze({apply=apply})
+</pre></details><details><summary>Home.spec.luau</summary><pre tabindex="0">local L=require(&quot;./Ledger&quot;)
+local G=require(&quot;./Grid&quot;)
+local s=require(&quot;./Fixture&quot;)()
+local function move(op,id,actor,x,z,q)
+    return {id=id,op=op,actor=actor,item=&quot;d&quot;,house=&quot;north&quot;,x=x,z=z,q=q,rev=s.rev}
+end
+local function reason(cmd,expected)
+    local out,status=L.apply(s,cmd,10)
+    assert(status==expected,status)
+    if out then s=out end
+end
+reason(move(&quot;place&quot;,&quot;p0&quot;,&quot;101&quot;,0,0,0),&quot;door&quot;)
+reason(move(&quot;place&quot;,&quot;p1&quot;,&quot;101&quot;,4,1,0),&quot;bounds&quot;)
+reason(move(&quot;place&quot;,&quot;p2&quot;,&quot;101&quot;,0,1,0),&quot;overlap&quot;)
+reason(move(&quot;place&quot;,&quot;p3&quot;,&quot;101&quot;,0/0,1,0),&quot;invalid&quot;)
+reason(move(&quot;place&quot;,&quot;p4&quot;,&quot;101&quot;,1,2,4),&quot;bounds&quot;)
+reason(move(&quot;place&quot;,&quot;p5&quot;,&quot;303&quot;,4,1,1),&quot;permission&quot;)
+assert(not s.items.d.pos and s.rev==0)
+reason(move(&quot;place&quot;,&quot;p6&quot;,&quot;101&quot;,4,1,1),&quot;applied&quot;)
+local x,z=G.center(&quot;desk&quot;,s.items.d.pos)
+assert(x==4.5 and z==2)
+local stale=move(&quot;move&quot;,&quot;m0&quot;,&quot;101&quot;,1,2,0)
+reason(move(&quot;move&quot;,&quot;m1&quot;,&quot;303&quot;,2,2,0),&quot;applied&quot;)
+reason(stale,&quot;stale&quot;)
+reason({op=&quot;store&quot;,id=&quot;take&quot;,rev=s.rev,actor=&quot;303&quot;,item=&quot;d&quot;,house=&quot;north&quot;},&quot;cannot_store&quot;)
+reason({op=&quot;undo&quot;,id=&quot;u1&quot;,rev=s.rev,actor=&quot;101&quot;,ref=&quot;p6&quot;},&quot;changed&quot;)
+reason({op=&quot;undo&quot;,id=&quot;u2&quot;,rev=s.rev,actor=&quot;303&quot;,ref=&quot;m1&quot;},&quot;applied&quot;)
+assert(s.items.d.pos.x==4)
+s.rooms.north.editors[&quot;303&quot;]=nil
+reason(move(&quot;move&quot;,&quot;m2&quot;,&quot;303&quot;,2,2,0),&quot;permission&quot;)
+local isolated=require(&quot;./Fixture&quot;)()
+isolated.items.a.pos={x=1,z=0,q=0,house=&quot;north&quot;}
+isolated.items.c.pos={x=0,z=1,q=0,house=&quot;north&quot;}
+local legal,why=G.validate(isolated,&quot;north&quot;)
+assert(not legal and why==&quot;no_path&quot;)
+</pre></details><details><summary>Ledger.luau</summary><pre tabindex="0">-- Una clave compartida pequeña. Todas las órdenes pasan por este reductor.
+local Home=if script then require(script.Parent.Home) else require(&quot;./Home&quot;)
+local Trade=if script then require(script.Parent.Trade) else require(&quot;./Trade&quot;)
+local function id(v)
+    return type(v)==&quot;string&quot; and #v&lt;=64 and v:match(&quot;^[%w_%-]+$&quot;)~=nil
+end
+local function int(v)
+    return type(v)==&quot;number&quot; and v&gt;=0 and v&lt;1e12 and v%1==0
+end
+local geometry={house=id,item=id,x=int,z=int,q=int}
+local pair={trade=id,version=int}
+local shape={place=geometry,move=geometry,store={house=id,item=id},undo={ref=id},
+    offer={give=id,want=id},replace={trade=id,version=int,want=id},
+    accept=pair,confirm=pair,cancel=pair,expire=pair}
+local common={id=id,op=id,actor=id,rev=int}
+local function command(c)
+    if type(c)~=&quot;table&quot; or not id(c.op) or not shape[c.op] then return false end
+    local extra=shape[c.op]
+    for k,f in pairs(common) do if not f(c[k]) then return false end end
+    for k,f in pairs(extra) do if not f(c[k]) then return false end end
+    for k in pairs(c) do if not common[k] and not extra[k] then return false end end
+    return true
+end
+local function same(a,b)
+    for k,v in pairs(a) do if b[k]~=v then return false end end
+    for k,v in pairs(b) do if a[k]~=v then return false end end
+    return true
+end
+local function apply(old,c,now)
+    if not command(c) or not int(now) then return nil,&quot;invalid&quot; end
+    if type(old)~=&quot;table&quot; or old.schema~=1 or not int(old.rev) or not old.accounts[c.actor] then
+        return nil,&quot;scope&quot;
+    end
+    local prior=old.receipts[c.id]
+    if prior then
+        if not same(prior.command,c) then return nil,&quot;id_conflict&quot; end
+        return old,&quot;replayed&quot;,prior
+    end
+    if old.rev~=c.rev then return nil,&quot;stale&quot; end
+    if old.rev&gt;=500 then return nil,&quot;archive_required&quot; end
+    if old.clock and now&lt;old.clock then return nil,&quot;clock&quot; end
+    local s=table.clone(old)
+    s.items=table.clone(old.items)
+    s.trades=table.clone(old.trades)
+    s.receipts=table.clone(old.receipts)
+    local fn=if c.op==&quot;place&quot; or c.op==&quot;move&quot; or c.op==&quot;store&quot; or c.op==&quot;undo&quot;
+        then Home.apply else Trade.apply
+    if c.op==&quot;expire&quot; then
+        local t=old.trades[c.trade]
+        if not t or now&lt;t.expires then return nil,&quot;not_due&quot; end
+    end
+    local result,why=fn(s,c,now)
+    if not result then return nil,why end
+    s.rev+=1
+    s.clock=now
+    local receipt={id=c.id,actor=c.actor,rev=s.rev,at=now,command=table.clone(c),
+        phase=result.phase,trade=result.trade,version=result.version,change=result.change}
+    if result.phase==&quot;committed&quot; then
+        local t=s.trades[result.trade]
+        receipt.movements={{item=t.give,from=t.a,to=t.b},{item=t.want,from=t.b,to=t.a}}
+    end
+    s.receipts[c.id]=receipt
+    return s,&quot;applied&quot;,receipt
+end
+return table.freeze({apply=apply,validCommand=command})
+</pre></details><details><summary>Placement.luau</summary><pre tabindex="0">-- Proyección sobre un suelo local, sin remotos, pagos ni modificación del perfil.
+local Grid=require(script.Parent.Grid)
+local function candidate(anchor,unit,kind,q,worldPoint)
+    assert(unit&gt;0 and unit&lt;1000)
+    local w,d=Grid.size(kind,q)
+    if not w then return nil end
+    local localPoint=anchor:PointToObjectSpace(worldPoint)
+    if localPoint.X&lt;0 or localPoint.Z&lt;0 then return nil end
+    return {x=math.floor(localPoint.X/unit-w/2+0.5),
+        z=math.floor(localPoint.Z/unit-d/2+0.5),q=q}
+end
+local function target(anchor,unit,kind,pos)
+    assert(unit&gt;0 and unit&lt;1000)
+    local x,z=Grid.center(kind,pos)
+    return anchor*CFrame.new(x*unit,0,z*unit)*CFrame.Angles(0,pos.q*math.pi/2,0)
+end
+local function display(model,anchor,unit,kind,pos)
+    -- Requiere pivote del modelo centrado en su base y frente uniforme.
+    model:PivotTo(target(anchor,unit,kind,pos))
+end
+return table.freeze({candidate=candidate,target=target,display=display})
+</pre></details><details><summary>Saga.luau</summary><pre tabindex="0">-- Reglas de decisión puras. El coordinador durable y los dos perfiles son externos.
+local function new(id,a,b,expires)
+    assert(type(id)==&quot;string&quot; and #id&gt;0 and a~=b and type(a)==&quot;string&quot; and type(b)==&quot;string&quot;)
+    assert(type(expires)==&quot;number&quot; and expires&gt;0 and expires%1==0)
+    return {id=id,a=a,b=b,expires=expires,rev=0,phase=&quot;pending&quot;,prepared={},done={}}
+end
+local function step(s,event,now)
+    if event.id~=s.id or event.rev~=s.rev then return nil,&quot;stale&quot; end
+    if type(now)~=&quot;number&quot; or now&lt;0 or now%1~=0 then return nil,&quot;clock&quot; end
+    local actor=event.actor
+    local member=actor==s.a or actor==s.b
+    local nextState=table.clone(s)
+    if event.kind==&quot;prepare&quot; then
+        if not member or s.phase~=&quot;pending&quot; or now&gt;=s.expires then return nil,&quot;not_preparing&quot; end
+        if type(event.token)~=&quot;string&quot; or #event.token==0 then return nil,&quot;missing_token&quot; end
+        if s.prepared[actor] then
+            if s.prepared[actor]==event.token then return s,&quot;duplicate&quot; end
+            return nil,&quot;token_conflict&quot;
+        end
+        nextState.prepared=table.clone(s.prepared)
+        nextState.prepared[actor]=event.token
+    elseif event.kind==&quot;commit&quot; or event.kind==&quot;abort&quot; then
+        if s.phase~=&quot;pending&quot; then return nil,&quot;final&quot; end
+        if event.kind==&quot;commit&quot; and (now&gt;=s.expires or not s.prepared[s.a]
+            or not s.prepared[s.b]) then return nil,&quot;not_ready&quot; end
+        nextState.phase=event.kind
+    elseif event.kind==&quot;ack&quot; then
+        if not member or s.phase==&quot;pending&quot; or event.decision~=s.phase then return nil,&quot;decision&quot; end
+        if s.done[actor] then return s,&quot;duplicate&quot; end
+        nextState.done=table.clone(s.done)
+        nextState.done[actor]=true
+        nextState.complete=nextState.done[s.a]==true and nextState.done[s.b]==true
+    else return nil,&quot;kind&quot; end
+    nextState.rev+=1
+    return nextState,&quot;applied&quot;
+end
+return table.freeze({new=new,step=step})
+</pre></details><details><summary>Saga.spec.luau</summary><pre tabindex="0">local S=require(&quot;./Saga&quot;)
+local s=S.new(&quot;T&quot;,&quot;101&quot;,&quot;202&quot;,50)
+local function step(kind,actor,token,decision,now)
+    return S.step(s,{kind=kind,id=&quot;T&quot;,rev=s.rev,actor=actor,token=token,decision=decision},now or 20)
+end
+s=step(&quot;prepare&quot;,&quot;101&quot;,&quot;left&quot;)
+assert(not step(&quot;commit&quot;))
+assert(step(&quot;prepare&quot;,&quot;101&quot;,&quot;left&quot;)==s)
+assert(not step(&quot;prepare&quot;,&quot;101&quot;,&quot;other&quot;))
+s=step(&quot;prepare&quot;,&quot;202&quot;,&quot;right&quot;)
+assert(not step(&quot;commit&quot;,nil,nil,nil,50))
+local abort=step(&quot;abort&quot;)
+assert(abort.phase==&quot;abort&quot;)
+assert(not S.step(abort,{kind=&quot;commit&quot;,id=&quot;T&quot;,rev=abort.rev},21))
+s=step(&quot;commit&quot;)
+assert(not step(&quot;abort&quot;))
+assert(not step(&quot;ack&quot;,&quot;101&quot;,nil,&quot;abort&quot;))
+s=step(&quot;ack&quot;,&quot;101&quot;,nil,&quot;commit&quot;)
+assert(not s.complete)
+assert(step(&quot;ack&quot;,&quot;101&quot;,nil,&quot;commit&quot;)==s)
+s=step(&quot;ack&quot;,&quot;202&quot;,nil,&quot;commit&quot;,60)
+assert(s.phase==&quot;commit&quot; and s.complete)
+</pre></details><details><summary>Store.luau</summary><pre tabindex="0">-- Solo servidor. El llamador inyecta almacén y clave permitida, nunca el cliente.
+local Ledger=require(script.Parent.Ledger)
+local function submit(store,key,player,request)
+    if type(request)~=&quot;table&quot; or request.actor~=nil or request.op==&quot;expire&quot; then
+        return nil,&quot;invalid&quot;
+    end
+    local cmd=table.clone(request)
+    cmd.actor=tostring(player.UserId)
+    if not Ledger.validCommand(cmd) then return nil,&quot;invalid&quot; end
+    local receipt,status
+    local ok,value=pcall(function()
+        return store:UpdateAsync(key,function(old,info)
+            local updated,code,r=Ledger.apply(old,cmd,os.time())
+            receipt,status=r,code
+            if not updated or code==&quot;replayed&quot; then return nil end
+            if not info then receipt,status=nil,&quot;missing_key_info&quot; return nil end
+            return updated,info:GetUserIds(),info:GetMetadata()
+        end)
+    end)
+    if not ok or not status or (status==&quot;applied&quot; and not value) then return nil,&quot;uncertain&quot; end
+    if not receipt then return nil,status end
+    -- Resumen para el solicitante. No expone el perfil ni todo el historial.
+    return {id=receipt.id,rev=receipt.rev,trade=receipt.trade,
+        phase=receipt.phase,version=receipt.version},status
+end
+return table.freeze({submit=submit})
+</pre></details><details><summary>Store.spec.luau</summary><pre tabindex="0">-- Caso de integración sintético para un entorno con ModuleScripts de prueba.
+-- Se prepara en un árbol aislado que contenga Fixture, Store y sus dependencias.
+-- Sin acceso a DataStoreService ni Player real. No forma parte del mapa Rojo.
+return function(folder)
+    local Store=require(folder.Store)
+    local state=require(folder.Fixture)()
+    local info={}
+    function info:GetUserIds() return {101,202,303} end
+    function info:GetMetadata() return {catalog=1} end
+    local fake={loseReply=true}
+    function fake:UpdateAsync(key,transform)
+        assert(key==&quot;demo&quot;)
+        local out,users,meta=transform(state,info)
+        if out then
+            assert(users[1]==101 and meta.catalog==1)
+            state=out
+            if self.loseReply then
+                self.loseReply=false
+                error(&quot;simulated_lost_reply&quot;)
+            end
+        end
+        return out
+    end
+    local actor={UserId=101}
+    local cmd={id=&quot;one&quot;,op=&quot;store&quot;,rev=0,house=&quot;north&quot;,item=&quot;a&quot;}
+    local first,status=Store.submit(fake,&quot;demo&quot;,actor,cmd)
+    assert(not first and status==&quot;uncertain&quot;)
+    local again,why=Store.submit(fake,&quot;demo&quot;,actor,cmd)
+    assert(again.id==&quot;one&quot; and why==&quot;replayed&quot; and state.rev==1)
+    local bad=table.clone(cmd)
+    bad.actor=&quot;202&quot;
+    local _,reason=Store.submit(fake,&quot;demo&quot;,actor,bad)
+    assert(reason==&quot;invalid&quot;)
+end
+</pre></details><details><summary>Trade.luau</summary><pre tabindex="0">-- Cada borrador cerrado contiene exactamente dos bienes ganados. Solo el titular
+-- reserva su propio bien. El invitado decide si quiere reservar el suyo al aceptar.
+local function available(s,id,owner)
+    local i=s.items[id]
+    if not i or i.owner~=owner then return false,&quot;owner&quot; end
+    if i.pos then return false,&quot;store_first&quot; end
+    if i.lock then return false,&quot;reserved&quot; end
+    if i.origin~=&quot;earned&quot; then return false,&quot;restricted&quot; end
+    return true
+end
+local function set(s,id,lock,owner)
+    local item=table.clone(s.items[id])
+    item.lock=lock
+    if owner then item.owner=owner end
+    item.ver+=1
+    s.items[id]=item
+end
+local function valid(s,t)
+    local x,y=s.items[t.give],s.items[t.want]
+    return x and y and x.owner==t.a and y.owner==t.b and not x.pos and not y.pos
+        and x.origin==&quot;earned&quot; and y.origin==&quot;earned&quot; and x.lock==t.id and y.lock==t.id
+        and x.ver==t.vx and y.ver==t.vy
+end
+local function release(s,t)
+    for _,id in ipairs({t.give,t.want}) do
+        local item=s.items[id]
+        if item and item.lock==t.id then set(s,id,nil) end
+    end
+end
+local function apply(s,c,now)
+    if c.op==&quot;offer&quot; then
+        local y=s.items[c.want]
+        if not y or y.owner==c.actor or not s.accounts[y.owner] then return nil,&quot;partner&quot; end
+        local ok,why=available(s,c.give,c.actor)
+        if not ok then return nil,why end
+        ok,why=available(s,c.want,y.owner)
+        if not ok then return nil,why end
+        set(s,c.give,c.id)
+        s.trades[c.id]={id=c.id,a=c.actor,b=y.owner,give=c.give,want=c.want,
+            vx=s.items[c.give].ver,vy=y.ver,phase=&quot;offered&quot;,version=1,expires=now+120}
+        return {trade=c.id,phase=&quot;offered&quot;,version=1},&quot;ok&quot;
+    end
+    local prev=s.trades[c.trade]
+    if not prev or (c.actor~=prev.a and c.actor~=prev.b) then return nil,&quot;participant&quot; end
+    if prev.phase~=&quot;offered&quot; and prev.phase~=&quot;review&quot; then return nil,&quot;closed&quot; end
+    if c.version~=prev.version then return nil,&quot;offer_version&quot; end
+    local t=table.clone(prev)
+    if now&gt;=t.expires then
+        release(s,t)
+        t.phase=&quot;expired&quot;
+    elseif c.op==&quot;cancel&quot; then
+        release(s,t)
+        t.phase=&quot;cancelled&quot;
+    elseif c.op==&quot;replace&quot; then
+        if c.actor~=t.a then return nil,&quot;initiator&quot; end
+        -- Cambiar lo solicitado obliga a renovar el consentimiento del otro jugador.
+        if c.want==t.want then return nil,&quot;unchanged&quot; end
+        local ok,why=available(s,c.want,t.b)
+        if not ok then return nil,why end
+        local x=s.items[t.give]
+        if not x or x.owner~=t.a or x.lock~=t.id or x.ver~=t.vx or x.pos
+            or x.origin~=&quot;earned&quot; then return nil,&quot;conflict&quot; end
+        if s.items[t.want] and s.items[t.want].lock==t.id then set(s,t.want,nil) end
+        t.want=c.want
+        t.vy=s.items[t.want].ver
+        t.version+=1
+        t.okA=nil
+        t.okB=nil
+        t.phase=&quot;offered&quot;
+    elseif c.op==&quot;accept&quot; then
+        if c.actor~=t.b or t.phase~=&quot;offered&quot; then return nil,&quot;phase&quot; end
+        local ok,why=available(s,t.want,t.b)
+        if not ok then return nil,why end
+        if s.items[t.want].ver~=t.vy then return nil,&quot;changed&quot; end
+        set(s,t.want,t.id)
+        t.vy=s.items[t.want].ver
+        if not valid(s,t) then return nil,&quot;conflict&quot; end
+        t.phase=&quot;review&quot;
+    elseif c.op==&quot;confirm&quot; then
+        if t.phase~=&quot;review&quot; or not valid(s,t) then return nil,&quot;phase&quot; end
+        local key=if c.actor==t.a then &quot;okA&quot; else &quot;okB&quot;
+        if t[key] then return nil,&quot;already_confirmed&quot; end
+        t[key]=true
+        if t.okA and t.okB then
+            set(s,t.give,nil,t.b)
+            set(s,t.want,nil,t.a)
+            t.phase=&quot;committed&quot;
+        end
+    else return nil,&quot;op&quot; end
+    s.trades[t.id]=t
+    return {trade=t.id,phase=t.phase,version=t.version},&quot;ok&quot;
+end
+return table.freeze({apply=apply})
+</pre></details><details><summary>Trade.spec.luau</summary><pre tabindex="0">local Ledger=require(&quot;./Ledger&quot;)
+local fixture=require(&quot;./Fixture&quot;)
+local s=fixture()
+local function run(cmd,expected,now)
+    cmd.rev=cmd.rev or s.rev
+    local nextState,status,r=Ledger.apply(s,cmd,now or 10)
+    assert(status==expected,cmd.id..&quot; got &quot;..status)
+    if nextState then s=nextState end
+    return r
+end
+run({id=&quot;x&quot;,op=&quot;offer&quot;,actor=&quot;101&quot;,give=&quot;a&quot;,want=&quot;b&quot;},&quot;store_first&quot;)
+run({id=&quot;x2&quot;,op=&quot;offer&quot;,actor=&quot;101&quot;,give=&quot;c&quot;,want=&quot;e&quot;},&quot;restricted&quot;)
+run({id=&quot;s1&quot;,op=&quot;store&quot;,actor=&quot;101&quot;,item=&quot;a&quot;,house=&quot;north&quot;},&quot;applied&quot;)
+run({id=&quot;t&quot;,op=&quot;offer&quot;,actor=&quot;101&quot;,give=&quot;a&quot;,want=&quot;b&quot;},&quot;applied&quot;)
+assert(s.items.a.lock==&quot;t&quot; and not s.items.b.lock)
+run({id=&quot;t2&quot;,op=&quot;offer&quot;,actor=&quot;101&quot;,give=&quot;a&quot;,want=&quot;f&quot;},&quot;reserved&quot;)
+run({id=&quot;p&quot;,op=&quot;place&quot;,actor=&quot;101&quot;,item=&quot;a&quot;,house=&quot;north&quot;,x=1,z=1,q=0},&quot;reserved&quot;)
+run({id=&quot;err&quot;,op=&quot;accept&quot;,actor=&quot;303&quot;,trade=&quot;t&quot;,version=1},&quot;participant&quot;)
+run({id=&quot;acc&quot;,op=&quot;accept&quot;,actor=&quot;202&quot;,trade=&quot;t&quot;,version=1},&quot;applied&quot;)
+run({id=&quot;yes&quot;,op=&quot;confirm&quot;,actor=&quot;101&quot;,trade=&quot;t&quot;,version=1},&quot;applied&quot;)
+run({id=&quot;swap&quot;,op=&quot;replace&quot;,actor=&quot;101&quot;,trade=&quot;t&quot;,version=1,want=&quot;f&quot;},&quot;applied&quot;)
+assert(not s.trades.t.okA and not s.items.b.lock)
+run({id=&quot;late&quot;,op=&quot;confirm&quot;,actor=&quot;202&quot;,trade=&quot;t&quot;,version=1},&quot;offer_version&quot;)
+run({id=&quot;acc2&quot;,op=&quot;accept&quot;,actor=&quot;202&quot;,trade=&quot;t&quot;,version=2},&quot;applied&quot;)
+run({id=&quot;yesB&quot;,op=&quot;confirm&quot;,actor=&quot;202&quot;,trade=&quot;t&quot;,version=2},&quot;applied&quot;)
+assert(s.items.a.owner==&quot;101&quot;)
+local last={id=&quot;yesA&quot;,op=&quot;confirm&quot;,actor=&quot;101&quot;,trade=&quot;t&quot;,version=2}
+local receipt=run(last,&quot;applied&quot;)
+assert(receipt.phase==&quot;committed&quot; and #receipt.movements==2)
+assert(s.items.a.owner==&quot;202&quot; and s.items.f.owner==&quot;101&quot; and not s.items.a.lock)
+local rev=s.rev
+run(last,&quot;replayed&quot;)
+assert(s.rev==rev)
+run({id=&quot;yesA&quot;,op=&quot;cancel&quot;,actor=&quot;101&quot;,trade=&quot;t&quot;,version=2},&quot;id_conflict&quot;)
+run({id=&quot;undo&quot;,op=&quot;undo&quot;,actor=&quot;101&quot;,ref=&quot;s1&quot;},&quot;owner&quot;)
+run({id=&quot;new&quot;,op=&quot;place&quot;,actor=&quot;202&quot;,item=&quot;a&quot;,house=&quot;south&quot;,x=1,z=1,q=0},&quot;applied&quot;)
+assert(s.items.a.pos.house==&quot;south&quot;)
+run({id=&quot;tt&quot;,op=&quot;offer&quot;,actor=&quot;101&quot;,give=&quot;c&quot;,want=&quot;b&quot;},&quot;applied&quot;)
+run({id=&quot;exp&quot;,op=&quot;accept&quot;,actor=&quot;202&quot;,trade=&quot;tt&quot;,version=1},&quot;applied&quot;,130)
+assert(s.trades.tt.phase==&quot;expired&quot; and not s.items.c.lock and not s.items.b.lock)
+</pre></details><details><summary>Distribuido.md</summary><pre tabindex="0"># De un agregado pequeño a perfiles independientes
+
+## Mapa de autoridad
+Registro | Escritor | Condición de actualización | Datos mínimos
+---|---|---|---
+Coordinador de operación | Servicio de comercio | Revisión y fase esperadas | ID, actores, oferta inmutable, plazo, preparación, decisión y acuses
+Perfil de participante | Propietario de la sesión | Generación vigente, revisión, titular y token | Reserva, capacidad entrante, aplicación y referencia de decisión
+Casa | Editor autoritativo | Revisión, permiso y ubicación del bien | Referencia a copia y transformaciones
+Historial de soporte | Proyección restringida | ID de evento único | Resultado, hora y referencia de caso
+Cola temporal | Trabajador de coordinación | Renovación limitada | ID y revisión por reconciliar
+
+## Protocolo de integración
+1. Obtener confirmaciones sobre contenido estable. Asignar tradeId único a la oferta cerrada. Saga.new supone que el coordinador externo ya fijó participantes y contenido. Enlazar el registro durable a la oferta completa y versión, nunca solo al texto visible.
+2. Congelar cada copia y su ubicación mediante el escritor correspondiente. Negar colocar, guardar, regalar, equipar, consumir y vender mientras esté reservada. Releer versiones y mantener una reserva de capacidad. Conservar el token en el perfil antes de enviar prepare al coordinador.
+3. Procesar cada evento de Saga.step en una actualización condicional de la clave del coordinador. Los eventos internos se producen en servidor. El ID de actor de una orden interna no es evidencia de autorización. El token representa una reserva comprobada y ligada a la operación, no una credencial entregada al cliente.
+4. Con ambas preparaciones y autorización comercial vigente, proponer commit antes del límite. Ante rechazo o vencimiento proponer abort si sigue pendiente. Si alguien perdió el acuse, consultar el estado vigente. Una escritura fallida no es prueba de aborto.
+5. Al confirmar, el bien de origen queda inutilizable en ambas fases de transferencia. Cada escritor aplica el resultado y el recibo una sola vez en su perfil. Requiere la decisión durable y el token correcto. Un cliente no puede adelantar la entrega. No trates como disponibles a la vez la copia de salida y la representación entrante.
+6. Para abort, cancelar o neutralizar la preparación en ambos perfiles, incluso si el acuse nunca llegó. Guardar marca terminal para impedir una preparación tardía. Si ya hubo compromiso, completar hacia adelante. La compensación posterior requiere otra operación idempotente y autorizada.
+7. ack se registra solo después del efecto durable correspondiente. complete significa que el modelo recibió ambos acuses, no que aparecieron las dos interfaces. Un trabajador debe detectar operaciones sin cerrar al iniciar sesión y de forma periódica. Los mensajes son señales para leer, nunca decisiones de propiedad.
+
+## Ventanas de fallo
+- Antes del primer prepare se puede abortar si la decisión sigue pendiente. Una reserva local desconocida por el coordinador requiere barrido por operación.
+- Entre preparaciones queda retenido el primer bien hasta conocer la decisión. El propietario no usa un temporizador local para romperla.
+- Después del compromiso y antes del segundo acuse conserva autorización de completar, incluso si pasó la fecha límite.
+- Si se pierde el registro durable de decisión, aísla la operación y escala a soporte. No restaures perfiles antiguos ni deduzcas éxito desde una animación.
+- Si se revoca una copia ya colocada, prepara una operación de vivienda que resuelva hijos, dependencias, permisos y sustitución visual. No borres el modelo como única corrección.
+
+Este diseño requiere implementación adicional por proyecto. Saga.luau cubre transiciones del coordinador en memoria, sin escrituras, reservas reales, planificador ni procesamiento de recibos de Roblox.
+</pre></details><details><summary>default.project.json</summary><pre tabindex="0">{
+  &quot;name&quot;: &quot;Umbral&quot;,
+  &quot;tree&quot;: {
+    &quot;$className&quot;: &quot;DataModel&quot;,
+    &quot;$ignoreUnknownInstances&quot;: true,
+    &quot;ServerScriptService&quot;: {
+      &quot;$className&quot;: &quot;ServerScriptService&quot;,
+      &quot;$ignoreUnknownInstances&quot;: true,
+      &quot;Umbral&quot;: {
+        &quot;$className&quot;: &quot;Folder&quot;,
+        &quot;$ignoreUnknownInstances&quot;: true,
+        &quot;Grid&quot;: {
+          &quot;$path&quot;: &quot;Grid.luau&quot;
+        },
+        &quot;Home&quot;: {
+          &quot;$path&quot;: &quot;Home.luau&quot;
+        },
+        &quot;Ledger&quot;: {
+          &quot;$path&quot;: &quot;Ledger.luau&quot;
+        },
+        &quot;Trade&quot;: {
+          &quot;$path&quot;: &quot;Trade.luau&quot;
+        },
+        &quot;Saga&quot;: {
+          &quot;$path&quot;: &quot;Saga.luau&quot;
+        },
+        &quot;Store&quot;: {
+          &quot;$path&quot;: &quot;Store.luau&quot;
+        },
+        &quot;Placement&quot;: {
+          &quot;$path&quot;: &quot;Placement.luau&quot;
+        }
+      }
+    }
+  }
+}
+</pre></details></section></main><script>
+const q=document.getElementById('q'),area=document.getElementById('area')
+function norm(t){return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function filter(){
+ let n=0
+ for(const group of document.querySelectorAll('.chapters')){
+ let visible=0
+ for(const item of group.querySelectorAll('details')){
+ item.hidden=(area.value&&group.id!==area.value)||!norm(item.textContent).includes(norm(q.value.trim()))
+ if(!item.hidden)visible++
+ }
+ group.hidden=!visible;n+=visible
+ }
+ document.getElementById('count').textContent=n+' capítulos'
+}
+function reveal(){let el=document.getElementById(location.hash.slice(1));if(el&&el.closest('.chapters')){q.value='';area.value='';filter();if(el.tagName==='DETAILS')el.open=true;el.scrollIntoView()}}
+q.oninput=area.onchange=filter;window.addEventListener('hashchange',reveal);filter();reveal()
+</script></html>

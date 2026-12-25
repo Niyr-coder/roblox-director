@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "Roblox_Studio": {
+      "command": "/Applications/RobloxStudio.app/Contents/MacOS/StudioMCP",
+      "args": [],
+      "disabled": true,
+      "enabledTools": [
+        "list_roblox_studios",
+        "get_studio_state",
+        "search_game_tree",
+        "inspect_instance",
+        "script_read",
+        "script_search",
+        "script_grep"
+      ]
+    }
+  }
+}

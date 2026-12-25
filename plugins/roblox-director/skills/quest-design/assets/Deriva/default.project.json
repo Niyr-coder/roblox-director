@@ -1,0 +1,63 @@
+{
+  "name": "Deriva",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "Harbor": {
+        "$className": "RemoteEvent"
+      },
+      "Story": {
+        "$path": "Story.luau"
+      }
+    },
+    "ServerScriptService": {
+      "World": {
+        "$path": "World.luau"
+      },
+      "Quest": {
+        "$path": "Quest.luau"
+      },
+      "HarborServer": {
+        "$path": "Harbor.server.luau",
+        "$attributes": {
+          "Seed": 147
+        }
+      }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "HarborClient": {
+          "$path": "Harbor.client.luau"
+        }
+      }
+    },
+    "Workspace": {
+      "Start": {
+        "$className": "SpawnLocation",
+        "$properties": {
+          "Neutral": true,
+          "Anchored": true,
+          "CFrame": [
+            0,
+            0.5,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "Size": [
+            7,
+            1,
+            7
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "project": "Faro-ficticio",
+  "revision": 1,
+  "slots": 3,
+  "tasks": [
+    {
+      "id": "contract",
+      "role": "direction",
+      "hours": 2,
+      "after": [],
+      "writes": [
+        "contracts/cable"
+      ],
+      "kind": "author",
+      "state": "accepted",
+      "evidence": "Supuesto didáctico del caso, sin aprobación real"
+    },
+    {
+      "id": "server",
+      "role": "network",
+      "hours": 5,
+      "after": [
+        "contract"
+      ],
+      "writes": [
+        "src/server",
+        "state/tow"
+      ],
+      "kind": "author",
+      "state": "pending"
+    },
+    {
+      "id": "view",
+      "role": "art",
+      "hours": 3,
+      "after": [
+        "contract"
+      ],
+      "writes": [
+        "src/view",
+        "camera"
+      ],
+      "kind": "author",
+      "state": "pending"
+    },
+    {
+      "id": "cutscene",
+      "role": "motion",
+      "hours": 2,
+      "after": [
+        "contract"
+      ],
+      "writes": [
+        "camera/focus"
+      ],
+      "kind": "author",
+      "state": "pending"
+    },
+    {
+      "id": "handoff",
+      "role": "direction",
+      "hours": 2,
+      "after": [
+        "server",
+        "view",
+        "cutscene"
+      ],
+      "writes": [
+        "docs/integration"
+      ],
+      "kind": "author",
+      "state": "pending"
+    },
+    {
+      "id": "studio",
+      "role": "tools",
+      "hours": 1,
+      "after": [
+        "handoff"
+      ],
+      "writes": [
+        "studio/project"
+      ],
+      "kind": "studio",
+      "state": "pending"
+    },
+    {
+      "id": "play",
+      "role": "qa",
+      "hours": 2,
+      "after": [
+        "studio"
+      ],
+      "writes": [
+        "studio/project"
+      ],
+      "kind": "test",
+      "state": "pending"
+    },
+    {
+      "id": "publish",
+      "role": "release",
+      "hours": 1,
+      "after": [
+        "play"
+      ],
+      "writes": [
+        "studio/project"
+      ],
+      "kind": "release",
+      "state": "pending"
+    }
+  ]
+}

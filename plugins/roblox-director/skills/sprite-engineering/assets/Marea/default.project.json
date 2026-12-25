@@ -1,0 +1,837 @@
+{
+ "name": "Marea",
+ "tree": {
+  "$className": "DataModel",
+  "ReplicatedStorage": {
+   "Clock": {
+    "$path": "Clock.luau"
+   }
+  },
+  "StarterPlayer": {
+   "StarterPlayerScripts": {
+    "Marea": {
+     "$path": "Marea.client.luau",
+     "$attributes": {
+      "Atlas": ""
+     }
+    }
+   }
+  },
+  "Workspace": {
+   "Sea": {
+    "$className": "Part",
+    "$properties": {
+     "Anchored": true,
+     "Size": [
+      480,
+      2,
+      480
+     ],
+     "Position": [
+      0,
+      -2,
+      -30
+     ],
+     "Material": "SmoothPlastic",
+     "Color": [
+      0.19607843137254902,
+      0.396078431372549,
+      0.6078431372549019
+     ]
+    }
+   },
+   "Pier": {
+    "$className": "Part",
+    "$properties": {
+     "Anchored": true,
+     "Size": [
+      14,
+      1,
+      52
+     ],
+     "Position": [
+      0,
+      0,
+      0
+     ],
+     "Material": "SmoothPlastic",
+     "Color": [
+      0.5294117647058824,
+      0.27058823529411763,
+      0.34509803921568627
+     ]
+    }
+   },
+   "Spawn": {
+    "$className": "SpawnLocation",
+    "$properties": {
+     "Anchored": true,
+     "Size": [
+      6,
+      1,
+      6
+     ],
+     "Position": [
+      0,
+      1,
+      0
+     ],
+     "Material": "SmoothPlastic",
+     "Color": [
+      0.9294117647058824,
+      0.40784313725490196,
+      0.3058823529411765
+     ]
+    }
+   },
+   "Rock": {
+    "$className": "Part",
+    "$properties": {
+     "Anchored": true,
+     "Size": [
+      23,
+      4,
+      23
+     ],
+     "Position": [
+      0,
+      0,
+      -30
+     ],
+     "Material": "SmoothPlastic",
+     "Color": [
+      0.1450980392156863,
+      0.2549019607843137,
+      0.4196078431372549
+     ]
+    }
+   },
+   "Stripe0": {
+    "$className": "Part",
+    "$properties": {
+     "Anchored": true,
+     "Size": [
+      10,
+      3,
+      10
+     ],
+     "Position": [
+      0,
+      3.5,
+      -30
+     ],
+     "Material": "SmoothPlastic",
+     "Color": [
+      1,
+      0.9686274509803922,
+      0.8705882352941177
+     ]
+    }
+   },
+   "Stripe1": {
+    "$className": "Part",
+    "$properties": {
+     "Anchored": true,
+     "Size": [
+      9.15,
+      3,
+      9.15
+     ],
+     "Position": [
+      0,
+      6.5,
+      -30
+     ],
+     "Material": "SmoothPlastic",
+     "Color": [
+      0.9294117647058824,
+      0.40784313725490196,
+      0.3058823529411765
+     ]
+    }
+   },
+   "Stripe2": {
+    "$className": "Part",
+    "$properties": {
+     "Anchored": true,
+     "Size": [
+      8.3,
+      3,
+      8.3
+     ],
+     "Position": [
+      0,
+      9.5,
+      -30
+     ],
+     "Material": "SmoothPlastic",
+     "Color": [
+      1,
+      0.9686274509803922,
+      0.8705882352941177
+     ]
+    }
+   },
+   "Stripe3": {
+    "$className": "Part",
+    "$properties": {
+     "Anchored": true,
+     "Size": [
+      7.45,
+      3,
+      7.45
+     ],
+     "Position": [
+      0,
+      12.5,
+      -30
+     ],
+     "Material": "SmoothPlastic",
+     "Color": [
+      0.9294117647058824,
+      0.40784313725490196,
+      0.3058823529411765
+     ]
+    }
+   },
+   "Stripe4": {
+    "$className": "Part",
+    "$properties": {
+     "Anchored": true,
+     "Size": [
+      6.6,
+      3,
+      6.6
+     ],
+     "Position": [
+      0,
+      15.5,
+      -30
+     ],
+     "Material": "SmoothPlastic",
+     "Color": [
+      1,
+      0.9686274509803922,
+      0.8705882352941177
+     ]
+    }
+   },
+   "Stripe5": {
+    "$className": "Part",
+    "$properties": {
+     "Anchored": true,
+     "Size": [
+      5.75,
+      3,
+      5.75
+     ],
+     "Position": [
+      0,
+      18.5,
+      -30
+     ],
+     "Material": "SmoothPlastic",
+     "Color": [
+      0.9294117647058824,
+      0.40784313725490196,
+      0.3058823529411765
+     ]
+    }
+   },
+   "Rim": {
+    "$className": "Part",
+    "$properties": {
+     "Anchored": true,
+     "Size": [
+      9,
+      1,
+      9
+     ],
+     "Position": [
+      0,
+      20.5,
+      -30
+     ],
+     "Material": "SmoothPlastic",
+     "Color": [
+      0.09019607843137255,
+      0.13333333333333333,
+      0.24313725490196078
+     ]
+    }
+   },
+   "Lantern": {
+    "$className": "Part",
+    "$properties": {
+     "Anchored": true,
+     "Size": [
+      5,
+      3,
+      5
+     ],
+     "Position": [
+      0,
+      22.5,
+      -30
+     ],
+     "Material": "Neon",
+     "Color": [
+      1,
+      0.8549019607843137,
+      0.396078431372549
+     ]
+    }
+   },
+   "Cap": {
+    "$className": "Part",
+    "$properties": {
+     "Anchored": true,
+     "Size": [
+      8,
+      1,
+      8
+     ],
+     "Position": [
+      0,
+      24.5,
+      -30
+     ],
+     "Material": "SmoothPlastic",
+     "Color": [
+      0.09019607843137255,
+      0.13333333333333333,
+      0.24313725490196078
+     ]
+    }
+   },
+   "Roof": {
+    "$className": "Part",
+    "$properties": {
+     "Anchored": true,
+     "Size": [
+      6,
+      1,
+      6
+     ],
+     "Position": [
+      0,
+      25.5,
+      -30
+     ],
+     "Material": "SmoothPlastic",
+     "Color": [
+      0.9294117647058824,
+      0.40784313725490196,
+      0.3058823529411765
+     ]
+    }
+   },
+   "Point": {
+    "$className": "Part",
+    "$properties": {
+     "Anchored": true,
+     "Size": [
+      3,
+      1,
+      3
+     ],
+     "Position": [
+      0,
+      26.5,
+      -30
+     ],
+     "Material": "SmoothPlastic",
+     "Color": [
+      0.9294117647058824,
+      0.40784313725490196,
+      0.3058823529411765
+     ]
+    }
+   },
+   "Bar-3-33": {
+    "$className": "Part",
+    "$properties": {
+     "Anchored": true,
+     "Size": [
+      0.4,
+      3,
+      0.4
+     ],
+     "Position": [
+      -3,
+      22.5,
+      -33
+     ],
+     "Material": "SmoothPlastic",
+     "Color": [
+      0.09019607843137255,
+      0.13333333333333333,
+      0.24313725490196078
+     ]
+    }
+   },
+   "Bar-3-27": {
+    "$className": "Part",
+    "$properties": {
+     "Anchored": true,
+     "Size": [
+      0.4,
+      3,
+      0.4
+     ],
+     "Position": [
+      -3,
+      22.5,
+      -27
+     ],
+     "Material": "SmoothPlastic",
+     "Color": [
+      0.09019607843137255,
+      0.13333333333333333,
+      0.24313725490196078
+     ]
+    }
+   },
+   "Bar3-33": {
+    "$className": "Part",
+    "$properties": {
+     "Anchored": true,
+     "Size": [
+      0.4,
+      3,
+      0.4
+     ],
+     "Position": [
+      3,
+      22.5,
+      -33
+     ],
+     "Material": "SmoothPlastic",
+     "Color": [
+      0.09019607843137255,
+      0.13333333333333333,
+      0.24313725490196078
+     ]
+    }
+   },
+   "Bar3-27": {
+    "$className": "Part",
+    "$properties": {
+     "Anchored": true,
+     "Size": [
+      0.4,
+      3,
+      0.4
+     ],
+     "Position": [
+      3,
+      22.5,
+      -27
+     ],
+     "Material": "SmoothPlastic",
+     "Color": [
+      0.09019607843137255,
+      0.13333333333333333,
+      0.24313725490196078
+     ]
+    }
+   },
+   "Stone0": {
+    "$className": "Part",
+    "$properties": {
+     "Anchored": true,
+     "Size": [
+      4,
+      2,
+      4
+     ],
+     "Position": [
+      15,
+      0,
+      -30
+     ],
+     "Material": "SmoothPlastic",
+     "Color": [
+      0.1450980392156863,
+      0.2549019607843137,
+      0.4196078431372549
+     ]
+    }
+   },
+   "Stone1": {
+    "$className": "Part",
+    "$properties": {
+     "Anchored": true,
+     "Size": [
+      4,
+      3,
+      4
+     ],
+     "Position": [
+      -9.994140319197362,
+      0,
+      -19.560127029525916
+     ],
+     "Material": "SmoothPlastic",
+     "Color": [
+      0.1450980392156863,
+      0.2549019607843137,
+      0.4196078431372549
+     ]
+    }
+   },
+   "Stone2": {
+    "$className": "Part",
+    "$properties": {
+     "Anchored": true,
+     "Size": [
+      4,
+      4,
+      4
+     ],
+     "Position": [
+      -1.682287904025823,
+      0,
+      -43.9116740508685
+     ],
+     "Material": "SmoothPlastic",
+     "Color": [
+      0.1450980392156863,
+      0.2549019607843137,
+      0.4196078431372549
+     ]
+    }
+   },
+   "Stone3": {
+    "$className": "Part",
+    "$properties": {
+     "Anchored": true,
+     "Size": [
+      4,
+      5,
+      4
+     ],
+     "Position": [
+      12.23587650188036,
+      0,
+      -21.901843298565208
+     ],
+     "Material": "SmoothPlastic",
+     "Color": [
+      0.1450980392156863,
+      0.2549019607843137,
+      0.4196078431372549
+     ]
+    }
+   },
+   "Stone4": {
+    "$className": "Part",
+    "$properties": {
+     "Anchored": true,
+     "Size": [
+      4,
+      2,
+      4
+     ],
+     "Position": [
+      -14.622654321062454,
+      0,
+      -26.879541202596535
+     ],
+     "Material": "SmoothPlastic",
+     "Color": [
+      0.1450980392156863,
+      0.2549019607843137,
+      0.4196078431372549
+     ]
+    }
+   },
+   "Stone5": {
+    "$className": "Part",
+    "$properties": {
+     "Anchored": true,
+     "Size": [
+      4,
+      3,
+      4
+     ],
+     "Position": [
+      7.249571381295088,
+      0,
+      -42.256330445638
+     ],
+     "Material": "SmoothPlastic",
+     "Color": [
+      0.1450980392156863,
+      0.2549019607843137,
+      0.4196078431372549
+     ]
+    }
+   },
+   "Stone6": {
+    "$className": "Part",
+    "$properties": {
+     "Anchored": true,
+     "Size": [
+      4,
+      4,
+      4
+     ],
+     "Position": [
+      4.962223169235729,
+      0,
+      -16.78826062778254
+     ],
+     "Material": "SmoothPlastic",
+     "Color": [
+      0.1450980392156863,
+      0.2549019607843137,
+      0.4196078431372549
+     ]
+    }
+   },
+   "Stone7": {
+    "$className": "Part",
+    "$properties": {
+     "Anchored": true,
+     "Size": [
+      4,
+      5,
+      4
+     ],
+     "Position": [
+      -13.861992001096963,
+      0,
+      -35.348999840576084
+     ],
+     "Material": "SmoothPlastic",
+     "Color": [
+      0.1450980392156863,
+      0.2549019607843137,
+      0.4196078431372549
+     ]
+    }
+   },
+   "Stone8": {
+    "$className": "Part",
+    "$properties": {
+     "Anchored": true,
+     "Size": [
+      4,
+      2,
+      4
+     ],
+     "Position": [
+      13.509602585771527,
+      0,
+      -36.083918709006554
+     ],
+     "Material": "SmoothPlastic",
+     "Color": [
+      0.1450980392156863,
+      0.2549019607843137,
+      0.4196078431372549
+     ]
+    }
+   },
+   "Stone9": {
+    "$className": "Part",
+    "$properties": {
+     "Anchored": true,
+     "Size": [
+      4,
+      3,
+      4
+     ],
+     "Position": [
+      -4.140256518742006,
+      0,
+      -16.543861856970366
+     ],
+     "Material": "SmoothPlastic",
+     "Color": [
+      0.1450980392156863,
+      0.2549019607843137,
+      0.4196078431372549
+     ]
+    }
+   },
+   "Stone10": {
+    "$className": "Part",
+    "$properties": {
+     "Anchored": true,
+     "Size": [
+      4,
+      4,
+      4
+     ],
+     "Position": [
+      -7.992495305000963,
+      0,
+      -41.847085658452386
+     ],
+     "Material": "SmoothPlastic",
+     "Color": [
+      0.1450980392156863,
+      0.2549019607843137,
+      0.4196078431372549
+     ]
+    }
+   },
+   "Stone11": {
+    "$className": "Part",
+    "$properties": {
+     "Anchored": true,
+     "Size": [
+      4,
+      5,
+      4
+     ],
+     "Position": [
+      14.790672462569457,
+      0,
+      -27.66927995047982
+     ],
+     "Material": "SmoothPlastic",
+     "Color": [
+      0.1450980392156863,
+      0.2549019607843137,
+      0.4196078431372549
+     ]
+    }
+   },
+   "Stone12": {
+    "$className": "Part",
+    "$properties": {
+     "Anchored": true,
+     "Size": [
+      4,
+      2,
+      4
+     ],
+     "Position": [
+      -11.716845495826682,
+      0,
+      -21.258720104170482
+     ],
+     "Material": "SmoothPlastic",
+     "Color": [
+      0.1450980392156863,
+      0.2549019607843137,
+      0.4196078431372549
+     ]
+    }
+   },
+   "Stone13": {
+    "$className": "Part",
+    "$properties": {
+     "Anchored": true,
+     "Size": [
+      4,
+      3,
+      4
+     ],
+     "Position": [
+      0.8226339352502161,
+      0,
+      -43.978930429293406
+     ],
+     "Material": "SmoothPlastic",
+     "Color": [
+      0.1450980392156863,
+      0.2549019607843137,
+      0.4196078431372549
+     ]
+    }
+   },
+   "Stone14": {
+    "$className": "Part",
+    "$properties": {
+     "Anchored": true,
+     "Size": [
+      4,
+      4,
+      4
+     ],
+     "Position": [
+      10.62064296513016,
+      0,
+      -20.11362759947539
+     ],
+     "Material": "SmoothPlastic",
+     "Color": [
+      0.1450980392156863,
+      0.2549019607843137,
+      0.4196078431372549
+     ]
+    }
+   },
+   "Stone15": {
+    "$className": "Part",
+    "$properties": {
+     "Anchored": true,
+     "Size": [
+      4,
+      5,
+      4
+     ],
+     "Position": [
+      -14.975193411731134,
+      0,
+      -29.195175306531056
+     ],
+     "Material": "SmoothPlastic",
+     "Color": [
+      0.1450980392156863,
+      0.2549019607843137,
+      0.4196078431372549
+     ]
+    }
+   },
+   "Stone16": {
+    "$className": "Part",
+    "$properties": {
+     "Anchored": true,
+     "Size": [
+      4,
+      2,
+      4
+     ],
+     "Position": [
+      9.334581603397963,
+      0,
+      -40.958843189709164
+     ],
+     "Material": "SmoothPlastic",
+     "Color": [
+      0.1450980392156863,
+      0.2549019607843137,
+      0.4196078431372549
+     ]
+    }
+   },
+   "Stone17": {
+    "$className": "Part",
+    "$properties": {
+     "Anchored": true,
+     "Size": [
+      4,
+      3,
+      4
+     ],
+     "Position": [
+      2.536377629683501,
+      0,
+      -16.201595816931153
+     ],
+     "Material": "SmoothPlastic",
+     "Color": [
+      0.1450980392156863,
+      0.2549019607843137,
+      0.4196078431372549
+     ]
+    }
+   }
+  }
+ }
+}

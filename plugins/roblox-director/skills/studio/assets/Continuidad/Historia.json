@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "project": "ejemplo-bruma",
+  "history": [
+    {
+      "at": "2025-01-01T00:00:00Z",
+      "actor": "ejemplo",
+      "events": [
+        {
+          "op": "rule",
+          "id": "mount.choice",
+          "area": "inventory-equipment",
+          "value": "Automático",
+          "source": "Caso.md",
+          "reason": "Ejemplo de cambio de criterio"
+        },
+        {
+          "op": "note",
+          "id": "art.bruma",
+          "area": "character-design",
+          "text": "Síntoma comunicado de patas desconectadas",
+          "source": "Caso.md",
+          "build": "concepto-1",
+          "status": "observed"
+        },
+        {
+          "op": "task",
+          "id": "derecho",
+          "area": "inventory-equipment",
+          "goal": "Documentar derecho",
+          "acceptance": "Ficha de diseño preparada",
+          "priority": 2,
+          "mode": "local",
+          "deps": [],
+          "rules": [
+            "mount.choice"
+          ],
+          "issues": []
+        },
+        {
+          "op": "task",
+          "id": "vista",
+          "area": "interface-systems",
+          "goal": "Documentar vista",
+          "acceptance": "Ficha de diseño preparada",
+          "priority": 2,
+          "mode": "local",
+          "deps": [
+            "derecho"
+          ],
+          "rules": [],
+          "issues": []
+        }
+      ]
+    },
+    {
+      "at": "2025-01-02T00:00:00Z",
+      "actor": "ejemplo",
+      "events": [
+        {
+          "op": "done",
+          "id": "derecho",
+          "evidence": "Ficha ficticia de diseño inicial",
+          "build": "concepto-1"
+        },
+        {
+          "op": "done",
+          "id": "vista",
+          "evidence": "Ficha ficticia de diseño inicial",
+          "build": "concepto-1"
+        }
+      ]
+    },
+    {
+      "at": "2025-01-03T00:00:00Z",
+      "actor": "ejemplo",
+      "events": [
+        {
+          "op": "rule",
+          "id": "mount.choice",
+          "area": "inventory-equipment",
+          "value": "Elección explícita",
+          "source": "Caso.md",
+          "reason": "Ejemplo de cambio de criterio",
+          "replaces": "Automático"
+        }
+      ]
+    }
+  ]
+}

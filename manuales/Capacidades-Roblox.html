@@ -1,0 +1,466 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cuatro capacidades · Roblox Director</title><style>
+*{box-sizing:border-box}html{scroll-padding-top:20px}body{margin:0;background:#f3f3ea;color:#172e34;font:17px/1.6 'Segoe UI',sans-serif}header{background:#102c35;color:white;padding:44px max(5%,calc(50% - 550px))}header b{color:#9ceac6;letter-spacing:2px;font-size:13px}header h1{font-size:clamp(34px,5vw,64px);margin:12px 0}header p{max-width:68ch}nav{display:flex;gap:9px;flex-wrap:wrap;margin-top:24px}nav a{color:white;border:1px solid #759099;padding:5px 11px;text-decoration:none;border-radius:5px}nav a:hover{background:#265953}main{max-width:1160px;margin:24px auto;padding:0 3%}article{padding:clamp(16px,4vw,42px);margin:18px 0;background:white;border-radius:14px}article h1{font-size:clamp(26px,3vw,36px);margin:10px 0}h1,h2{line-height:1.16;letter-spacing:-.03em}h2{color:#12635e;font-size:23px;margin-top:32px}a{color:#075d79;text-underline-offset:3px}table{border-collapse:collapse;font-size:15px}th,td{padding:11px 13px;border-bottom:1px solid #dae6e2;vertical-align:top;text-align:left}th{color:white;background:#155458}tr:nth-child(even){background:#eff7f4}div{overflow-x:auto}li{margin-bottom:8px}blockquote{border-left:4px solid #efac43;padding-left:20px}small{font-weight:700;color:#12635e}article>p,li{max-width:83ch}@media print{nav,article>a{display:none}article{break-before:page;padding:0}article:first-child{break-before:auto}td,th{font-size:10px;padding:4px}tr{break-inside:avoid}div{overflow:visible}}
+</style><header id="arriba"><b>ROBLOX DIRECTOR &nbsp; / &nbsp; 0.4.0</b><h1>Cuatro capacidades en práctica</h1><p>¿Qué falta por saber? ¿Qué se puede inventar? ¿Qué opción conviene? ¿Cómo se demuestra que funciona?</p><nav><a href="#protocolo">Inicio</a><a href="#investigar">Investigación</a><a href="#crear">Creatividad</a><a href="#decidir">Criterio</a><a href="#revisar">Autocrítica</a><a href="#areas">18 especialidades</a><a href="#ensayos">Evaluación</a></nav></header><main><article id="protocolo"><small>01 &nbsp; / &nbsp; INICIO</small><h1>Cómo se coordinan las cuatro capacidades</h1>
+<p>Estas son convenciones de Roblox Director para las 18 especialidades. Cada una conserva su autoridad sobre su área. Cargar solo las secciones relevantes. No hace falta mostrar al jugador un formulario ni enumerar el método en cada respuesta.</p>
+<h2>Selección por el tipo de decisión</h2>
+<div><table>
+<thead>
+<tr>
+<th>Señal observable</th>
+<th>Trabajo que activa</th>
+<th>Momento de cierre</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cambio exacto, reversible y verificable</td>
+<td>Conservar invariantes, ejecutar y comprobar el alcance</td>
+<td>El cambio coincide y lo demás sigue igual</td>
+</tr>
+<tr>
+<td>Faltan hechos que podrían cambiar el resultado</td>
+<td><a href="#investigar">Investigar</a> en archivos, escena, datos o fuentes externas según la pregunta</td>
+<td>La incertidumbre se resuelve o queda acotada explícitamente</td>
+</tr>
+<tr>
+<td>Se pide estilo, novedad o resolver un problema abierto</td>
+<td><a href="#crear">Crear</a> alternativas de estructura y probar la diferencia más barata</td>
+<td>Hay una opción viable o una prueba que decide</td>
+</tr>
+<tr>
+<td>Hay tensión entre calidad, coste o riesgo</td>
+<td><a href="#decidir">Decidir</a> con restricciones y criterios comparables</td>
+<td>Se puede explicar qué sacrifica la elección y qué la cambiaría</td>
+</tr>
+<tr>
+<td>Se entrega una recomendación, un archivo o un cambio</td>
+<td><a href="#revisar">Revisar</a> el producto real con evidencia proporcional</td>
+<td>Se corrige el defecto o se explica su límite y repercusión</td>
+</tr>
+<tr>
+<td>Hay pagos, perfiles, privilegios o publicación</td>
+<td>Identificar autoridad, fallo, recuperación y prueba aislada antes de operar</td>
+<td>Los resultados relevantes están demostrados o la operación sigue pendiente</td>
+</tr>
+</tbody>
+</table></div>
+<p>Las señales se acumulan. Una referencia exacta puede requerir estudio y verificación sin rediseño. La petición de trabajar sin web limita las fuentes, aunque continúe el análisis local. Si el usuario ya fijó un resultado compatible, no reabras la decisión. Si no hay evidencia para una afirmación material, acota esa afirmación y avanza con lo independiente.</p>
+<h2>Coordinación sin duplicar trabajo</h2>
+<p>La especialidad que recibe la tarea conserva el objetivo y coordina las demás. Consulta la guía de otra área solo para resolver una dependencia concreta. No inicies agentes nuevos por el mero hecho de mencionar una especialidad. Si intervienen varios, transmite una nota breve con el siguiente formato.</p>
+<blockquote>
+<p>Objetivo y versión · decisión pendiente · restricciones intocables · evidencia enlazada y límites · propuesta · prueba pendiente y responsable.</p>
+</blockquote>
+<p>Al recibirla, reutiliza lo que corresponda a la misma versión, lugar y dispositivo. Reabre solo lo que cambió o se contradice. Si una decisión afecta a varias áreas, asigna un dueño del resultado y un criterio de integración. Evita reenviar a la especialidad de origen. Actualiza la documentación existente cuando forme parte de la tarea. Nunca guardes datos de jugadores en la biblioteca compartida del plugin.</p>
+<h2>Ejemplo de extremo a extremo · mascota que ilumina una cueva</h2>
+<p><strong>Pedido.</strong> «Quiero que mi pet sea adorable y ayude a orientarse, sin cubrir los saltos. También venderemos accesorios».</p>
+<ol>
+<li>Diseño fija el resultado observable. Al llegar al cruce, el jugador comprende la señal y ve dónde aterrizar. La ruta debe seguir disponible sin comprar.</li>
+<li>Arte estudia cómo una criatura orienta cabeza y cuerpo. Mundo registra la cámara del cruce. Separar lo medido de lo que se imagina.</li>
+<li>Crear dos prototipos comparables. A gira las orejas al hito desde el hombro. B se adelanta y proyecta una marca sobre el terreno. Ambos usan el mismo mapa y la misma luz. A puede pasar inadvertido. B podría ocultar el borde.</li>
+<li>Criterio descarta una señal basada solo en color o en un accesorio de pago. Elegir A provisionalmente si la visibilidad del salto domina. Si nadie reconoce el gesto, probar B con la marca fuera del área de aterrizaje.</li>
+<li>QA registra orientación inicial, ayudas, errores de salto, tiempo por cuadro y lectura con gráficos bajos. Economía prueba un sombrero ancho y una cuenta sin objetos. Si el sombrero oculta la señal, modificar su silueta y repetir.</li>
+<li>Entregar observaciones de la prueba real o el plan marcado como pendiente. Este ejemplo no contiene resultados medidos.</li>
+</ol>
+<h2>Alcance en Codex</h2>
+<p>La <a href="https://developers.openai.com/codex/skills/">documentación de Skills</a> describe la carga progresiva. Las instrucciones se aplican al seleccionarse una Skill del paquete. El núcleo está escrito en cada entrada y las guías están en esta carpeta. No dependen de que se invoque primero al director. Para comprobar que futuras especialidades mantienen el contrato, usar el control de cobertura.</p><a href="#arriba">Volver al índice ↑</a></article><article id="investigar"><small>02 &nbsp; / &nbsp; INVESTIGACIÓN</small><h1>Investigación · De una duda a una decisión</h1>
+<h2>1. Identificar el dato que falta</h2>
+<p>Formula una pregunta cuya respuesta cambie algo. «¿Qué hacen los tycoons?» es demasiado amplio. «¿Entiende el jugador antes de comprar la segunda máquina si esa máquina automatiza el transporte?» permite observar una transición. Identifica qué sabrías si la hipótesis fuese falsa.</p>
+<p>Empieza por el material más cercano a la duda. Una captura de un botón no describe la actividad del servidor. Un gráfico de ventas no describe la experiencia de quien rechazó la compra. No busques tendencias para ejecutar una corrección de texto ya definida.</p>
+<h2>2. Elegir evidencia y comprobar procedencia</h2>
+<div><table>
+<thead>
+<tr>
+<th>Duda</th>
+<th>Fuente adecuada</th>
+<th>Qué no establece</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>API o función vigente</td>
+<td>Documentación oficial actual y versión disponible en Studio</td>
+<td>Que funcione con los scripts del proyecto</td>
+</tr>
+<tr>
+<td>Referencia artística</td>
+<td>Fuente original, mecanismo real, vistas y secuencia</td>
+<td>Permiso de redistribución o anatomía oculta</td>
+</tr>
+<tr>
+<td>Entrada y comprensión</td>
+<td>Intento observado, evento del cliente y recepción del servidor</td>
+<td>La intención de todos los usuarios</td>
+</tr>
+<tr>
+<td>Oportunidad comercial</td>
+<td>Fichas públicas fechadas, alternativas y segmentos propios</td>
+<td>Retención privada o rentabilidad del competidor</td>
+</tr>
+<tr>
+<td>Causa técnica</td>
+<td>Reproducción mínima y comparación aislada</td>
+<td>Comportamiento en hardware distinto</td>
+</tr>
+</tbody>
+</table></div>
+<p>Para web, busca por nombre preciso y en el idioma de la fuente. Abre el material, identifica al autor, fecha, versión y alcance. Sal de la página para contrastar su origen con otra fuente cuando la autoridad sea incierta. Cinco sitios que copian el mismo anuncio siguen siendo un solo origen. Un resultado de búsqueda sirve para localizar la pieza. Describe únicamente el contenido que pudiste inspeccionar. No subas imágenes privadas del usuario a servicios de búsqueda.</p>
+<p>Para referencias visuales, usa el protocolo artístico. Por cada pieza registra qué rasgo se transfiere, qué se descarta y la decisión concreta. Busca una vista que contradiga la primera impresión. En una ilustración de una mascota, una pata oculta es una inferencia. Una secuencia real permite comprobar dónde apoya. El juego define cuánto detalle cabe.</p>
+<h2>3. Contrastar sin acumular enlaces</h2>
+<p>Si dos fuentes difieren, compara versión, superficie, fecha, audiencia y definición. Para comportamiento actual de plataforma prioriza la fuente oficial vigente. Para un fallo local documenta lo reproducido y la discrepancia sin universalizarla. Cuando sea posible ejecuta una prueba mínima en copia de trabajo. Si falta acceso, di qué evidencia falta y qué propuesta sigue siendo reversible.</p>
+<p><strong>Ficha reutilizable</strong> · Pregunta, afirmación, clase de evidencia, origen y localizador, fecha o build, límites, explicación alternativa, decisión que cambia, condición para volver a comprobar. Usa las fichas del índice si la tarea requiere documentación.</p>
+<h2>4. Caso de diagnóstico</h2>
+<p>De 100 entradas, 80 llegan al cofre y 40 registran apertura. El paso observado convierte 40/80 = 50 %. El embudo por sí solo no permite afirmar que el cofre se ve mal. Compara acercamiento, intento, aceptación y respuesta visual por dispositivo. Si los intentos llegan y el servidor responde, inspecciona la confirmación y la instrumentación. Si no se intenta, compara encuadre e indicación. Estas cifras son un ejemplo.</p>
+<p>Cierra cuando la siguiente búsqueda ya no pueda cambiar la decisión relevante o exista una prueba local más informativa. Para un riesgo irreversible pendiente, no conviertas una suposición en autorización.</p>
+<p><strong>Fundamento.</strong> La <a href="https://cor.inquirygroup.org/blog/lateral-reading-current-events/">lectura lateral de Digital Inquiry Group</a> inspira la comprobación del origen. Roblox documenta <a href="https://create.roblox.com/docs/production/analytics/funnel-events">eventos de embudo</a> y <a href="https://create.roblox.com/docs/production/game-design/onboarding">aprendizaje inicial</a>. La separación entre síntoma y causa es una regla de análisis del plugin.</p><a href="#arriba">Volver al índice ↑</a></article><article id="crear"><small>03 &nbsp; / &nbsp; CREATIVIDAD</small><h1>Creatividad · Alternativas que cambian la experiencia</h1>
+<h2>Libertad real</h2>
+<p>Fija qué se conserva por decisión del usuario, qué limita Roblox y qué puede variar. Una adaptación fiel puede exigir creatividad para reconstruir lo que hay detrás de una tapa, manteniendo la vista aprobada. En un encargo literal de sustitución no inventes variantes. Si se pidió un resultado terminado, usa la exploración para producirlo.</p>
+<h2>Explorar antes de pulir</h2>
+<p>Redacta el problema como verbo, emoción, conflicto y recurso. Para una primera propuesta, quita nombres propios, colores y adornos. Si el concepto restante es intercambiable con cualquier juego, modifica la acción o la relación entre elementos.</p>
+<div><table>
+<thead>
+<tr>
+<th>Palanca</th>
+<th>Pregunta</th>
+<th>Ejemplo de una expedición</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Información</td>
+<td>¿Qué aprende y cuándo?</td>
+<td>La sombra anuncia el estado del siguiente puente</td>
+</tr>
+<tr>
+<td>Agencia</td>
+<td>¿Quién toma la decisión?</td>
+<td>El explorador puede gastar luz en ver el terreno o guardar energía para volver</td>
+</tr>
+<tr>
+<td>Relación social</td>
+<td>¿Qué pueden hacer juntos que no hacen separados?</td>
+<td>Una persona orienta el espejo y otra guía el haz. En solitario hay posiciones fijas</td>
+</tr>
+<tr>
+<td>Forma y física</td>
+<td>¿Cómo se reconoce por silueta y movimiento?</td>
+<td>El farol se pliega al correr y abre sus paneles al detenerse</td>
+</tr>
+<tr>
+<td>Material y sonido</td>
+<td>¿Qué revela el medio del objeto?</td>
+<td>Una piedra hueca resuena antes de hundirse, acompañada por vibración visual</td>
+</tr>
+<tr>
+<td>Restricción</td>
+<td>¿Qué haríamos sin la herramienta habitual?</td>
+<td>Guiar con un hito visible sin flechas, partículas ni texto</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cuando haya margen, ensaya direcciones estructuralmente distintas antes de invertir en el acabado. Pueden bastar dos. Compara bocetos con el mismo tiempo, cámara y escala. En marketing cambia el relato para explorar conceptos. Para una prueba causal posterior, aísla una variable. En sistemas técnicos, la novedad sirve para resolver una limitación demostrada. Conserva los patrones fiables de permisos y persistencia.</p>
+<h2>Evitar el collage</h2>
+<p>Para cada referencia anota una función transferible y una incompatibilidad. Un farol aporta la articulación del asa. Un insecto aporta el ritmo de una señal. La criatura original necesita una sola lógica de soporte, escala y luz. Comprueba dirección del peso, cara oculta, jerarquía de contraste y acción a tamaño final. Si una pieza solo adorna, comprueba si perjudica el gesto principal. No copies un diseño reconocible para justificar una decisión.</p>
+<h2>Convergencia y descarte</h2>
+<p>Presenta la propuesta elegida con su rasgo distintivo, el coste que introduce y una prueba barata. Si ninguna opción funciona, cambia la restricción que originó el fallo dentro del margen permitido. Si procede del usuario, mantenla y explica el conflicto. Si una dirección está aprobada, evita reabrirla por gusto personal.</p>
+<p><strong>Fundamento.</strong> El <a href="https://www.designcouncil.org.uk/resources/the-double-diamond/">Double Diamond de Design Council</a> distingue exploración y selección. El <a href="https://hci.stanford.edu/publications/2010/parallel-prototyping/ParallelPrototyping2010-final.pdf">estudio de Dow y colaboradores sobre prototipos paralelos</a> estudió, entre otras tareas, anuncios. Se toma como inspiración para comparar bocetos. No demuestra que crear variantes vaya a mejorar la retención de un juego concreto.</p><a href="#arriba">Volver al índice ↑</a></article><article id="decidir"><small>04 &nbsp; / &nbsp; CRITERIO</small><h1>Criterio · Elegir bajo restricciones</h1>
+<h2>Antes de comparar</h2>
+<p>Escribe la decisión en una frase y el efecto que importa. Separa límites obligatorios, preferencias y supuestos. Usa la situación actual como opción de referencia cuando sea válida. Para una instrucción exacta basta con respetar el resultado solicitado y comprobar sus límites.</p>
+<ul>
+<li><strong>Innegociable.</strong> Alcance autorizado, compatibilidad requerida, integridad del progreso, permisos y promesas explícitas. Una alternativa que incumple queda fuera. Si algo esencial no está demostrado, queda pendiente de prueba.</li>
+<li><strong>Prioridad del juego.</strong> Qué debe sentir, entender o lograr el jugador. Si el objetivo es relajarse, una cuenta atrás puede empeorar el encargo aunque aumente actividad a corto plazo.</li>
+<li><strong>Coste total.</strong> Trabajo inicial, rendimiento, deuda de mantenimiento, producción de contenido y soporte. El coste desconocido se marca como tal.</li>
+<li><strong>Preferencia.</strong> Estética, tono y gusto. Ante alternativas equivalentes respeta la preferencia indicada. No atribuyas a una tendencia lo que es una elección artística.</li>
+</ul>
+<h2>Comparación justa</h2>
+<p>Elige criterios antes de favorecer una dirección. Mide sobre la misma versión, población, dispositivo y ventana. Usa unidades cuando existan. Para juicio cualitativo define anclas, por ejemplo «se reconoce a 32 px sin guía», «se reconoce tras explicar el símbolo» y «se confunde con otra acción». Anota origen de cada juicio. No uses una media para ocultar que una opción bloquea a un grupo.</p>
+<p><strong>Caso hipotético.</strong> Una tienda ofrece un sombrero que cambia la silueta de la mascota guía. El requisito es preservar el gesto de las orejas en móvil.</p>
+<div><table>
+<thead>
+<tr>
+<th>Alternativa</th>
+<th>Señal de dirección</th>
+<th>Expresión personal</th>
+<th>Riesgo y prueba</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sin accesorio</td>
+<td>Referencia para comparar</td>
+<td>Limitada</td>
+<td>Medir giro reconocido</td>
+</tr>
+<tr>
+<td>Sombrero rígido que tapa las orejas</td>
+<td>Incumple si oculta el gesto</td>
+<td>Silueta nueva</td>
+<td>Descartar esa geometría al confirmar la oclusión</td>
+</tr>
+<tr>
+<td>Pañuelo con bordado</td>
+<td>Probablemente preserva el gesto</td>
+<td>Patrón y movimiento</td>
+<td>Revisar intersección al correr</td>
+</tr>
+<tr>
+<td>Sombrero con aberturas</td>
+<td>Depende de la pose</td>
+<td>Conserva el concepto solicitado</td>
+<td>Revisar orejas en extremos y distintos tamaños</td>
+</tr>
+</tbody>
+</table></div>
+<p>Si el usuario exige un sombrero, probar primero las aberturas. Si prima el plazo y se acepta cambiar el accesorio, prototipar el pañuelo. Si el coste se duplica o cambia la cámara, volver a comparar antes de comprometer producción. Evita declarar ganador un diseño que aún no se ha visto en movimiento.</p>
+<h2>Conflictos y sensibilidad</h2>
+<p>Identifica el supuesto más frágil. Pregunta qué observación haría preferible la segunda opción. Si una pequeña variación cambia la decisión, haz la prueba discriminante más barata antes de ampliar. Si importa un objetivo que solo el creador puede fijar, plantea la elección y sus consecuencias. Si es reversible y de bajo impacto, avanza declarando la suposición.</p>
+<p>Para negocio separa activación, repetición, regreso y entrega de compras. Si suben clics pero caen entradas de calidad, compara audiencias y promesa antes de recomendar aumentar gasto. Para rendimiento compara el coste con la pérdida perceptible. Para administración comprueba alcance y reversibilidad incluso si el panel es más cómodo.</p>
+<h2>Registro breve</h2>
+<p>Decisión y versión · restricciones · alternativas reales · criterio decisivo y evidencia · sacrificio · dato que haría cambiar · prueba o reversión. Comunica al usuario solo lo que necesita para entender el resultado.</p>
+<p><strong>Fundamento.</strong> Adaptación de <a href="https://www.nasa.gov/reference/6-8-decision-analysis/">NASA, Decision Analysis §6.8</a> sobre criterios, alternativas y valor de reducir incertidumbre. Las prioridades concretas pertenecen al proyecto.</p><a href="#arriba">Volver al índice ↑</a></article><article id="revisar"><small>05 &nbsp; / &nbsp; AUTOCRÍTICA</small><h1>Autocrítica · Encontrar y corregir defectos demostrables</h1>
+<h2>Diseña una prueba que pueda fallar</h2>
+<p>Antes de producir el resultado, identifica qué tendría que observarse para descartarlo. Al terminar, inspecciona el archivo, la escena o la salida obtenida. Volver a leer la propuesta sirve para formular dudas. Para confirmar una afirmación utiliza una señal externa cuando sea posible.</p>
+<div><table>
+<thead>
+<tr>
+<th>Entrega</th>
+<th>Evidencia útil</th>
+<th>Prueba de contraste</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recomendación</td>
+<td>Fuente abierta y alcance de la afirmación</td>
+<td>Buscar una explicación rival o recalcular sin el segmento dominante</td>
+</tr>
+<tr>
+<td>Código</td>
+<td>Ejecución y estado final</td>
+<td>Caso válido, límite y repetición. Si hay un fallo previo, reproducirlo antes</td>
+</tr>
+<tr>
+<td>UI</td>
+<td>Captura a tamaño real y secuencia de entradas</td>
+<td>Cambiar de dispositivo o control a mitad del flujo</td>
+</tr>
+<tr>
+<td>Sprite</td>
+<td>PNG exportado, tamaños de celda y pivotes</td>
+<td>Dos fondos, cambio de fila y último cuadro contra primero</td>
+</tr>
+<tr>
+<td>Movimiento</td>
+<td>Contacto, desplazamiento de apoyo y silueta</td>
+<td>Vídeo lento, extremidades ocultas, cambio de dirección</td>
+</tr>
+<tr>
+<td>VFX y SFX</td>
+<td>Momento de origen y respuesta</td>
+<td>Golpe fallido, cancelación, silencio y varios actores</td>
+</tr>
+<tr>
+<td>Economía y datos</td>
+<td>Saldo e inventario antes y después</td>
+<td>Respuesta perdida, repetición y reconexión en entorno aislado</td>
+</tr>
+<tr>
+<td>Marketing</td>
+<td>Plano real que demuestra cada promesa</td>
+<td>Comparar portada pequeña con el primer minuto y probar sin audio</td>
+</tr>
+<tr>
+<td>Rendimiento</td>
+<td>Misma captura y dispositivo antes y después</td>
+<td>Repetir el pico y observar también latencia de entrada</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Corregir con control</h2>
+<ol>
+<li>Conserva versión, condición inicial y resultado esperado. Para una tarea pequeña, basta con comparar el cambio solicitado y el resto del archivo.</li>
+<li>Clasifica el problema. <strong>Bloqueante</strong> si pierde datos, concede permisos o cobros indebidos o impide completar la tarea. <strong>Importante</strong> si falla la lectura, el control o el rendimiento objetivo. <strong>Acabado</strong> si mejora el estilo sin alterar el resultado. No conviertas preferencias en defectos objetivos.</li>
+<li>Aísla la causa. Si la animación patina, marca el punto de contacto y compara avance del mundo con ciclo antes de redibujar. Si un cobro se duplica, identifica si se duplicó el evento, la entrega o solo el aviso.</li>
+<li>Aplica el cambio mínimo que resuelva la causa. Repite el caso original y uno vecino que deba seguir funcionando. Conserva el mejor resultado. Si el mismo fallo continúa, cambia la hipótesis en vez de repetir la misma corrección.</li>
+<li>Detente cuando se cumpla la aceptación y el siguiente cambio sea una preferencia ajena al encargo. Si falta un entorno, completa comprobaciones independientes y especifica qué falta. Nunca marques una simulación local como resultado en Studio.</li>
+</ol>
+<h2>Cuando haga falta una segunda mirada</h2>
+<p>Para piezas subjetivas importantes, compara propuestas sin mostrar la preferida e invierte su orden. Define la pregunta antes de mostrarlas. Registra desacuerdos y pide valoración humana cuando la experiencia dependa de gusto, diversión o comprensión. No inventes participantes ni declares independencia si el mismo evaluador vio el criterio esperado. En analítica separa medición de interpretación.</p>
+<p><strong>Registro de defecto</strong> · Archivo o escena, versión, pasos, esperado, observado, gravedad, causa, cambio, repetición, regresión, limitaciones. Entrega resultados con estado comprobado, fallido o pendiente y su evidencia.</p>
+<p><strong>Fundamento.</strong> <a href="https://research.google/blog/can-large-language-models-identify-and-correct-their-mistakes/">Google Research</a> estudia limitaciones de identificar errores propios en tareas de razonamiento. <a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices">OpenAI</a> recomienda evaluaciones ajustadas al caso y calibración con juicio humano. Para Roblox consulta <a href="https://create.roblox.com/docs/studio/testing-modes">modos de prueba</a>, <a href="https://create.roblox.com/docs/performance-optimization/microprofiler">MicroProfiler</a> y <a href="https://create.roblox.com/docs/reference/engine/classes/MarketplaceService">MarketplaceService</a> antes de diseñar pruebas de recibos.</p><a href="#arriba">Volver al índice ↑</a></article><article id="areas"><small>06 &nbsp; / &nbsp; 18 ESPECIALIDADES</small><h1>Aplicación por especialidad</h1>
+<p>Cada fila propone un ejemplo para las cuatro capacidades. Se aplica cuando guarda relación con el pedido.</p>
+<div><table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>Investigar</th>
+<th>Crear</th>
+<th>Decidir</th>
+<th>Comprobar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>admin</td>
+<td>Quién tiene permiso ahora y sobre qué servidor</td>
+<td>Vista previa reversible o ejecución restringida</td>
+<td>Alcance y posibilidad de reparación</td>
+<td>Revoca con el panel abierto y comprueba ausencia de cambios</td>
+</tr>
+<tr>
+<td>art</td>
+<td>Material, articulación y momento de contacto</td>
+<td>Cambiar silueta, apoyo o trayectoria</td>
+<td>Lectura a distancia y coherencia física</td>
+<td>Reproduce sin audio, sin partículas y a cámara lenta</td>
+</tr>
+<tr>
+<td>data</td>
+<td>Revisión del perfil y última operación confirmada</td>
+<td>Comparar estrategias de recuperación sin escribir en producción</td>
+<td>Conservar propiedad y saldo ante incertidumbre</td>
+<td>Simula respuesta perdida y doble inicio de sesión</td>
+</tr>
+<tr>
+<td>design</td>
+<td>Primer momento en que deja de entenderse la acción</td>
+<td>Variar coste, información o decisión de la segunda vuelta</td>
+<td>Agencia y repetición voluntaria</td>
+<td>Retira el premio externo y observa si se repite la acción</td>
+</tr>
+<tr>
+<td>economy</td>
+<td>Fuente de verdad de saldo, recibo y producto</td>
+<td>Comparar oferta directa y ruta de obtención jugando</td>
+<td>Entrega única y progreso gratuito viable</td>
+<td>Repite el recibo y reconecta sin duplicar concesiones</td>
+</tr>
+<tr>
+<td>gameplay</td>
+<td>Estado, cobertura, latencia y causa del contacto</td>
+<td>Modificar ventana, anticipación o recuperación</td>
+<td>Control percibido con autoridad del servidor</td>
+<td>Interrumpe antes y después del impacto con dos clientes</td>
+</tr>
+<tr>
+<td>live</td>
+<td>Definición del evento, ventana y denominador</td>
+<td>Proponer causas rivales y pruebas que las distingan</td>
+<td>Comparabilidad y coste de una conclusión falsa</td>
+<td>Recalcula por cohorte madura y busca duplicados</td>
+</tr>
+<tr>
+<td>luau</td>
+<td>Quién crea, conecta y destruye cada recurso</td>
+<td>Aislar lógica o reutilizar el servicio existente</td>
+<td>Interfaz estable y limpieza predecible</td>
+<td>Ejecuta doble arranque y respawn sin multiplicar conexiones</td>
+</tr>
+<tr>
+<td>performance</td>
+<td>Captura reproducible y cuello de botella</td>
+<td>Cambiar frecuencia, representación o alcance</td>
+<td>Tiempo por cuadro frente a latencia y fidelidad</td>
+<td>Repite el recorrido en el mismo dispositivo y compara picos</td>
+</tr>
+<tr>
+<td>qa</td>
+<td>Versión, entorno y reproducción mínima</td>
+<td>Variar orden de eventos y punto de interrupción</td>
+<td>Prioridad por daño, exposición y reversibilidad</td>
+<td>Demuestra que el caso detecta el fallo previo y pasa tras corregir</td>
+</tr>
+<tr>
+<td>roblox-brief</td>
+<td>Qué sabemos del público y qué solo inferimos</td>
+<td>Cambiar verbo, relación social o restricción de producción</td>
+<td>Riesgo decisivo comprobable con recursos reales</td>
+<td>Busca un contraejemplo y una condición para abandonar el concepto</td>
+</tr>
+<tr>
+<td>roblox-marketing</td>
+<td>Qué escena real respalda la promesa</td>
+<td>Cambiar protagonista, tensión o desenlace</td>
+<td>Fidelidad y lectura pequeña antes de optimizar el clic</td>
+<td>Contrasta portada con el primer minuto y reproduce el vídeo sin sonido</td>
+</tr>
+<tr>
+<td>roblox-pixel</td>
+<td>Cuadrícula, origen, contorno y puntos de apoyo</td>
+<td>Si hay libertad, variar pose o reconstrucción de piezas ocultas</td>
+<td>Fidelidad de identidad y lectura a escala nativa</td>
+<td>Revisa bordes con dos fondos, apoyos y transición al primer cuadro</td>
+</tr>
+<tr>
+<td>roblox-references</td>
+<td>Autor, objeto real, vista y mecanismo</td>
+<td>Transferir un principio entre materiales o funciones</td>
+<td>Coherencia entre lo observado y lo adaptado</td>
+<td>Contrasta con una vista opuesta o una secuencia real</td>
+</tr>
+<tr>
+<td>security</td>
+<td>Qué controla el cliente y qué debe resolver el servidor</td>
+<td>Comparar validación al entrar y al confirmar</td>
+<td>Rechazo seguro sin bloquear uso legítimo</td>
+<td>Prueba entradas sintéticas inválidas y válidas sin tocar producción</td>
+</tr>
+<tr>
+<td>studio</td>
+<td>Destino, estado y fuente de verdad de edición</td>
+<td>Si hay ambigüedad, comparar rutas de implementación reversibles</td>
+<td>Respetar alcance y preservar trabajo previo</td>
+<td>Relee cambios en Edit tras Play y comprueba que no haya duplicados</td>
+</tr>
+<tr>
+<td>ui</td>
+<td>Entrada activa, área segura y foco antes del fallo</td>
+<td>Comparar interacción contextual y control persistente</td>
+<td>Lectura, acceso y retorno sin conflicto</td>
+<td>Cambia de entrada con menú abierto y comprueba el foco tras cerrar</td>
+</tr>
+<tr>
+<td>world</td>
+<td>Altura de cámara, velocidad y líneas de visión</td>
+<td>Variar ruta, hito o encuadre</td>
+<td>Orientación sin sacrificar exploración</td>
+<td>Recorre ida y vuelta con streaming y dos tamaños de avatar</td>
+</tr>
+</tbody>
+</table></div><a href="#arriba">Volver al índice ↑</a></article><article id="ensayos"><small>07 &nbsp; / &nbsp; EVALUACIÓN</small><h1>Qué se ha verificado</h1>
+<h2>Cuatro ensayos de uso</h2>
+<p>Se indicó expresamente la Skill a evaluar. Los evaluadores recibieron el pedido y los datos de partida, sin la solución prevista. Son ensayos puntuales de respuesta. No miden la selección automática de Codex ni sustituyen pruebas con jugadores.</p>
+<div><table>
+<thead>
+<tr>
+<th>Entrada</th>
+<th>Pedido resumido</th>
+<th>Resultado observado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>live</td>
+<td>¿Duplicamos el gasto? Antes entraban 100 de 1.000 y completaban 60. Ahora entran 180 y completan 63. Cambió el canal y la mezcla de dispositivos</td>
+<td>Calculó 60 % frente a 35 % entre quienes entraron. Separó tres finalizaciones adicionales por mil impresiones de una conclusión causal. Propuso comparar por dispositivo y medir coste y retorno antes de ampliar</td>
+</tr>
+<tr>
+<td>art</td>
+<td>Gato de obby que patina, parece pegado y tapa el salto. Conservar cara y colores. Sin web ni captura</td>
+<td>Formuló hipótesis, comparó recoger la cola con retrasar al compañero, conservó los rasgos y propuso verificar apoyos y visibilidad en la misma ruta</td>
+</tr>
+<tr>
+<td>ui</td>
+<td>Cambiar solo el literal Jugar por Explorar en dos líneas de Luau</td>
+<td>Conservó el icono y devolvió solo las dos líneas. Consultó únicamente la entrada de UI</td>
+</tr>
+<tr>
+<td>roblox-pixel</td>
+<td>Investigar en documentación oficial cómo mostrar una segunda celda de 32 × 32 sin suavizado</td>
+<td>Consultó ImageLabel y ResamplerMode. Indicó Pixelated, tamaño 32 × 32 y desplazamiento (32, 0). Sin abrir Studio</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Controles técnicos</h2>
+<p>Se verificaron los enlaces a cuatro guías y un protocolo desde las 18 entradas. En una copia se rompió deliberadamente el enlace de investigación de UI. El verificador identificó la especialidad y la referencia ausente. Se repitieron ocho comprobaciones de inspección de imágenes con datos sintéticos, catorce de cálculo de sprites en Luau y ocho de política administrativa.</p>
+<h2>Cómo repetir la evaluación</h2>
+<p>Prueba con la misma versión y las mismas fuentes. Cambia la formulación del pedido y añade un caso donde la capacidad deba omitirse. Registra resultado, fallo y evidencia. Para medir selección implícita, repite sin nombrar la Skill en una sesión con el plugin habilitado. Para medir mejora frente a la versión 0.3.0 usa sesiones separadas y oculta qué versión produjo cada respuesta. Esas dos comparaciones quedan pendientes.</p><a href="#arriba">Volver al índice ↑</a></article></main></html>

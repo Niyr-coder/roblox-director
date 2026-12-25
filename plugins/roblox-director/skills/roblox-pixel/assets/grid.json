@@ -1,0 +1,13 @@
+{
+  "width": 32,
+  "height": 32,
+  "columns": 4,
+  "rows": 2,
+  "margin": 1,
+  "gap": 2,
+  "frames": 8,
+  "pivot": [
+    16,
+    29
+  ]
+}

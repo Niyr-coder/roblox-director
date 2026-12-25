@@ -1,0 +1,11 @@
+# Biblia visual del proyecto
+- Revisión, responsable, fecha, público y cámara objetivo
+- Promesa jugable y tres reglas de forma con un descarte
+- Fuente, autor, URL, derechos, observación, principio aplicable y transformación propia
+- Perfil dominante, hito de zona y señal interactiva
+- Escala respecto al avatar, grilla modular, ruta crítica y alternativa
+- Paleta por función, materiales, animación y alternativa accesible
+- Coste por dispositivo, copias simultáneas y sustituto
+- Capturas desde aparición, giro, destino y regreso
+- Prueba sin pistas, resultado, defecto, cambio y criterio para revertir
+- Decisión compartida y siguiente revisión

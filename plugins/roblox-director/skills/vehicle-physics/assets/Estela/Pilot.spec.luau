@@ -1,0 +1,22 @@
+local P=require("./Pilot")
+local s=P.start(101,8)
+local function expect(user,epoch,seq,gas,turn,brake,now,want)
+    local nextState,why=P.accept(s,user,epoch,seq,gas,turn,brake,now)
+    assert(why==want)
+    if why~="accepted" then assert(nextState==s) end
+    s=nextState
+end
+expect(202,8,1,1,0,0,1,"pilot")
+expect(101,7,1,1,0,0,1,"pilot")
+expect(101,8,1,1,0,0,1,"accepted")
+expect(101,8,1,0,0,0,1.1,"sequence")
+expect(101,8,2,0,0,0,1.01,"rate")
+expect(101,8,2,0/0,0,0,1.1,"input")
+expect(101,8,2,0,math.huge,0,1.1,"input")
+expect(101,8,2,0,0,-1,1.1,"input")
+assert(P.read(s,1.3)==1)
+local gas,turn,brake=P.read(s,1.4)
+assert(gas==0 and turn==0 and brake==1)
+s=P.start(202,9)
+expect(101,8,999,1,0,0,1.5,"pilot")
+expect(202,9,1,0.4,-0.2,0,1.5,"accepted")

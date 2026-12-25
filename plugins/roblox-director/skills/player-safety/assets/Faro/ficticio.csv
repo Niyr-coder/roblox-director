@@ -1,0 +1,4 @@
+id,source,revision,age_days,impressions,new_players,activated,d7,cost_unit,net_unit,spend,net30,variable30
+A,ejemplo,r1,35,10000,500,150,80,U,U,100,120,30
+B,ejemplo,r1,35,10000,400,200,72,U,U,100,110,35
+C,desconocida,r2,2,,80,32,,,,,,

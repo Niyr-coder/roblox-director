@@ -1,0 +1,89 @@
+{
+  "name": "Puente",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "Bridge": {
+        "$className": "RemoteEvent"
+      },
+      "Contexts": {
+        "$path": "Contexts.luau"
+      },
+      "Motion": {
+        "$path": "Motion.luau"
+      }
+    },
+    "ServerScriptService": {
+      "Equipment": {
+        "$path": "Equipment.luau"
+      },
+      "Services": {
+        "$path": "Services.luau"
+      },
+      "Bridge": {
+        "$path": "Bridge.server.luau"
+      }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "BridgeClient": {
+          "$path": "Bridge.client.luau"
+        }
+      }
+    },
+    "Workspace": {
+      "Spawn": {
+        "$className": "SpawnLocation",
+        "$properties": {
+          "Neutral": true,
+          "Anchored": true,
+          "Size": [
+            10,
+            1,
+            10
+          ],
+          "Duration": 0,
+          "CFrame": [
+            0,
+            0.5,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "Floor": {
+        "$className": "Part",
+        "$properties": {
+          "Anchored": true,
+          "Size": [
+            90,
+            2,
+            90
+          ],
+          "CFrame": [
+            0,
+            -1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    }
+  }
+}

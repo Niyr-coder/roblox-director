@@ -1,0 +1,54 @@
+{
+  "name": "Faro",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "Flow": {
+        "$path": "Flow.luau"
+      }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "Faro": {
+          "$path": "Faro.client.luau"
+        }
+      }
+    },
+    "Workspace": {
+      "Deck": {
+        "$className": "Part",
+        "$properties": {
+          "Size": [
+            72,
+            1,
+            72
+          ],
+          "Position": [
+            0,
+            0,
+            0
+          ],
+          "Anchored": true,
+          "Color": [
+            0.06,
+            0.19,
+            0.26
+          ]
+        }
+      },
+      "Spawn": {
+        "$className": "SpawnLocation",
+        "$properties": {
+          "Anchored": true,
+          "Neutral": true,
+          "Position": [
+            0,
+            1,
+            0
+          ],
+          "Transparency": 1
+        }
+      }
+    }
+  }
+}
