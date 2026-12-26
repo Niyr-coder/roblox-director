@@ -4,11 +4,11 @@
 
 <h1 align="center">Roblox Director</h1>
 
-<p align="center">Un plugin para Codex con 74 skills en español para diseñar, construir y mejorar juegos de Roblox.</p>
+<p align="center">Un plugin para Codex con 75 skills en español para diseñar, construir y mejorar juegos de Roblox.</p>
 
 <p align="center">
   <img alt="Versión 1.0" src="https://img.shields.io/badge/versi%C3%B3n-1.0-ED5942">
-  <img alt="74 skills" src="https://img.shields.io/badge/skills-74-16354D">
+  <img alt="75 skills" src="https://img.shields.io/badge/skills-75-16354D">
   <img alt="En español" src="https://img.shields.io/badge/idioma-espa%C3%B1ol-2E8B7A">
   <a href="LICENSE"><img alt="Licencia CC BY 4.0" src="https://img.shields.io/badge/licencia-CC%20BY%204.0-F4B438"></a>
 </p>
@@ -41,6 +41,12 @@ Roblox Director le da a tu agente de IA guías especializadas para trabajar en u
     <td align="center"><b>Lumen</b>, con su archivo de Blender, FBX y GLB</td>
   </tr>
 </table>
+
+<p align="center">
+  <img src="plugins/roblox-director/skills/block-forge/assets/KatanaJade/salida/fotos/hoja.png" alt="Katana Jade, una espada por bloques con un dragón verde que sube por la hoja, vista desde seis ángulos" width="100%">
+</p>
+
+<p align="center"><b>Katana Jade</b>, hecha con la forja de bloques. Incluye el modelo en código, el GLB y un lugar de Studio</p>
 
 ## Instalación
 
@@ -82,7 +88,7 @@ La [portada](INICIO.md) reúne las guías principales.
 
 **Arte, animación y audio**
 
-[`art`](plugins/roblox-director/skills/art/SKILL.md) · [`art-direction`](plugins/roblox-director/skills/art-direction/SKILL.md) · [`character-design`](plugins/roblox-director/skills/character-design/SKILL.md) · [`blender-engineering`](plugins/roblox-director/skills/blender-engineering/SKILL.md) · [`technical-art`](plugins/roblox-director/skills/technical-art/SKILL.md) · [`sprite-engineering`](plugins/roblox-director/skills/sprite-engineering/SKILL.md) · [`roblox-pixel`](plugins/roblox-director/skills/roblox-pixel/SKILL.md) · [`roblox-references`](plugins/roblox-director/skills/roblox-references/SKILL.md) · [`advanced-animation`](plugins/roblox-director/skills/advanced-animation/SKILL.md) · [`animation-direction`](plugins/roblox-director/skills/animation-direction/SKILL.md) · [`effects-audio`](plugins/roblox-director/skills/effects-audio/SKILL.md) · [`interactive-audio`](plugins/roblox-director/skills/interactive-audio/SKILL.md) · [`game-juiciness`](plugins/roblox-director/skills/game-juiciness/SKILL.md) · [`cinematic-production`](plugins/roblox-director/skills/cinematic-production/SKILL.md) · [`content-pipeline`](plugins/roblox-director/skills/content-pipeline/SKILL.md)
+[`art`](plugins/roblox-director/skills/art/SKILL.md) · [`art-direction`](plugins/roblox-director/skills/art-direction/SKILL.md) · [`character-design`](plugins/roblox-director/skills/character-design/SKILL.md) · [`blender-engineering`](plugins/roblox-director/skills/blender-engineering/SKILL.md) · [`block-forge`](plugins/roblox-director/skills/block-forge/SKILL.md) · [`technical-art`](plugins/roblox-director/skills/technical-art/SKILL.md) · [`sprite-engineering`](plugins/roblox-director/skills/sprite-engineering/SKILL.md) · [`roblox-pixel`](plugins/roblox-director/skills/roblox-pixel/SKILL.md) · [`roblox-references`](plugins/roblox-director/skills/roblox-references/SKILL.md) · [`advanced-animation`](plugins/roblox-director/skills/advanced-animation/SKILL.md) · [`animation-direction`](plugins/roblox-director/skills/animation-direction/SKILL.md) · [`effects-audio`](plugins/roblox-director/skills/effects-audio/SKILL.md) · [`interactive-audio`](plugins/roblox-director/skills/interactive-audio/SKILL.md) · [`game-juiciness`](plugins/roblox-director/skills/game-juiciness/SKILL.md) · [`cinematic-production`](plugins/roblox-director/skills/cinematic-production/SKILL.md) · [`content-pipeline`](plugins/roblox-director/skills/content-pipeline/SKILL.md)
 
 **Mundos e interfaz**
 
@@ -100,7 +106,7 @@ La [portada](INICIO.md) reúne las guías principales.
 
 | Carpeta o archivo | Contenido |
 |---|---|
-| [`plugins/roblox-director`](plugins/roblox-director) | El plugin con sus 74 skills |
+| [`plugins/roblox-director`](plugins/roblox-director) | El plugin con sus 75 skills |
 | [`manuales`](manuales) | Manuales ilustrados en HTML. Descárgalos y ábrelos en el navegador |
 | [`Laboratorio`](Laboratorio) | Lugares de ejemplo `.rbxl` para abrir en Roblox Studio |
 | [`INICIO.md`](INICIO.md) | Portada con las guías principales |

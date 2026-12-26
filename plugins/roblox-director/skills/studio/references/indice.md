@@ -87,6 +87,7 @@ Aplicar [protocolo](protocolo.md) y [permisos](permisos.md). Elegir por la pregu
 | 20, 23, 35 | [art](../../art/SKILL.md) | Coordinar identidad audiovisual | Referencia común y decisiones por disciplina |
 | 20, 27 | [roblox-references](../../roblox-references/SKILL.md) | Investigar referencias visuales, movimiento, forma y autor original | Dossier de evidencia visual y derechos |
 | 27 | [roblox-pixel](../../roblox-pixel/SKILL.md) | Crear o reconstruir pixel art desde referencias | Silueta anatómica, oclusión, paleta y pivotes |
+| 21 | [block-forge](../../block-forge/SKILL.md) | Objetos por bloques, armas, mascotas y props con texeles | Modelo en código, textura, fotos revisadas y GLB por piezas |
 | 14, 16, 21 | [technical-art](../../technical-art/SKILL.md) | Optimizar geometría, materiales y variantes LOD | Coste por escena y detalle mínimo legible |
 | 23, 28 | [animation-direction](../../animation-direction/SKILL.md) | Definir intención temporal, poses y ritmo | Hoja de poses y tiempos |
 | 24, 35 | [game-juiciness](../../game-juiciness/SKILL.md) | Definir intensidad y prioridad de respuesta sensorial | Jerarquía de señales y límites |

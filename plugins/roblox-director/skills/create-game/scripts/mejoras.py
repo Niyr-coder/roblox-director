@@ -73,7 +73,7 @@ def progress(items, state=None):
     rows=[]
     mapping={"Diseño":{"game-mechanics","design","game-psychology","game-loops","game-progression","game-balance","reward-systems","player-retention","roblox-ftue"},
              "Código":{"advanced-luau","data-persistence","network-replication","systems-integration","inventory-equipment","security-admin"},
-             "Arte":{"art-direction","character-design","sprite-engineering","roblox-pixel","blender-engineering","advanced-animation","effects-audio"},
+             "Arte":{"art-direction","character-design","sprite-engineering","roblox-pixel","blender-engineering","block-forge","advanced-animation","effects-audio"},
              "UI":{"interface-systems","ui","ui-architecture","global-access"},
              "Rendimiento":{"performance-engineering","performance","technical-art"},
              "Monetización":{"monetization","economy","trade-integrity"}}

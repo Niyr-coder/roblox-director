@@ -1,0 +1,15 @@
+{
+  "name": "KatanaJade",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "Armar": { "$path": "../../scripts/Armar.luau" },
+      "KatanaJade": { "$className": "Folder", "$path": "salida/studio" }
+    },
+    "Lighting": { "$properties": { "ClockTime": 14.5, "Brightness": 2.4, "Ambient": [0.42, 0.4, 0.5], "OutdoorAmbient": [0.45, 0.45, 0.55], "GlobalShadows": true, "Technology": "Future" } },
+    "Workspace": {
+      "Piso": { "$className": "Part", "$properties": { "Anchored": true, "Size": [80, 1, 80], "Position": [0, -0.5, 0], "Color": [0.13, 0.19, 0.22], "Material": "SmoothPlastic", "TopSurface": "Smooth" } },
+      "Aparicion": { "$className": "SpawnLocation", "$properties": { "Anchored": true, "Size": [6, 0.2, 6], "Position": [0, 0.1, 14], "Color": [0.3, 0.6, 0.48], "Material": "SmoothPlastic", "Duration": 0 } }
+    }
+  }
+}

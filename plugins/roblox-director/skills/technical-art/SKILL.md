@@ -16,6 +16,7 @@ Consulta solo si cambia esta decisión. Vuelve con la restricción aplicable y e
 
 - Presupuesto global → [performance-engineering](../performance-engineering/SKILL.md).
 - Versión del activo → [content-pipeline](../content-pipeline/SKILL.md).
+- Objetos por bloques → [block-forge](../block-forge/SKILL.md).
 - Retopología → [blender-engineering](../blender-engineering/SKILL.md).
 
 ## Criterio común

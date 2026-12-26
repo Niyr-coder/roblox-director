@@ -791,6 +791,10 @@
         {
           "target": "technical-art",
           "when": "coste"
+        },
+        {
+          "target": "block-forge",
+          "when": "objetos por bloques"
         }
       ],
       "boundary": "Decide dentro de su dominio. Devuelve el contrato al solicitante.",
@@ -816,6 +820,10 @@
         {
           "target": "content-pipeline",
           "when": "importación"
+        },
+        {
+          "target": "block-forge",
+          "when": "objetos por bloques"
         }
       ],
       "boundary": "Decide dentro de su dominio. Devuelve el contrato al solicitante.",
@@ -1843,6 +1851,31 @@
       "entry": "roblox-pixel/SKILL.md"
     },
     {
+      "slug": "block-forge",
+      "role": "Técnica especializada",
+      "areas": [
+        "21"
+      ],
+      "intent": "Objetos por bloques, armas, mascotas y props con texeles",
+      "output": "Modelo en código, textura, fotos revisadas y GLB por piezas",
+      "consult": [
+        {
+          "target": "art-direction",
+          "when": "mundo y paleta"
+        },
+        {
+          "target": "blender-engineering",
+          "when": "cuerpos con esqueleto"
+        },
+        {
+          "target": "content-pipeline",
+          "when": "importación"
+        }
+      ],
+      "boundary": "Decide el diseño del objeto. Devuelve el contrato al solicitante.",
+      "entry": "block-forge/SKILL.md"
+    },
+    {
       "slug": "technical-art",
       "role": "Disciplina transversal",
       "areas": [
@@ -1864,6 +1897,10 @@
         {
           "target": "blender-engineering",
           "when": "retopología"
+        },
+        {
+          "target": "block-forge",
+          "when": "objetos por bloques"
         }
       ],
       "boundary": "Preservar variantes, silueta y medición por escena. No reducir a atajo.",

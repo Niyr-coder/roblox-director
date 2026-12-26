@@ -14,6 +14,7 @@ Principal · 20 · [Índice](../studio/references/indice.md)
 
 Consulta solo si cambia esta decisión. Vuelve con la restricción aplicable y evita reabrir la misma consulta.
 
+- Objetos por bloques → [block-forge](../block-forge/SKILL.md).
 - Investigación de formas → [roblox-references](../roblox-references/SKILL.md).
 - Contraste → [global-access](../global-access/SKILL.md).
 - Coste → [technical-art](../technical-art/SKILL.md).

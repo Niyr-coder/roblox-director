@@ -16,6 +16,7 @@ Consulta solo si cambia esta decisión. Vuelve con la restricción aplicable y e
 
 - Anatomía → [character-design](../character-design/SKILL.md).
 - Deformación → [advanced-animation](../advanced-animation/SKILL.md).
+- Objetos por bloques → [block-forge](../block-forge/SKILL.md).
 - Importación → [content-pipeline](../content-pipeline/SKILL.md).
 
 ## Criterio común
